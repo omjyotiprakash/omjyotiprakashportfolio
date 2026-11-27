@@ -46,7 +46,10 @@ function Tip({
       style={{
         width: 40 * scale,
         height: 40 * scale,
-        transition: 'width 260ms cubic-bezier(0.34,1.56,0.64,1), height 260ms cubic-bezier(0.34,1.56,0.64,1)',
+        // Rise as it grows, so magnified buttons lift out of the dock.
+        transform: `translateY(${-(scale - 1) * 30}px)`,
+        transition:
+          'width 260ms cubic-bezier(0.34,1.56,0.64,1), height 260ms cubic-bezier(0.34,1.56,0.64,1), transform 260ms cubic-bezier(0.34,1.56,0.64,1)',
       }}
     >
       {children}
