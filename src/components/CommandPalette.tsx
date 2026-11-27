@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router'
+import { toggleTheme as flipTheme } from '@/lib/theme'
 import {
   Search,
   Home,
@@ -51,12 +52,8 @@ export function CommandPalette({ open, onClose, onOpenTerminal }: CommandPalette
   }, [open])
 
   const toggleTheme = () => {
-    const isDark = document.documentElement.classList.contains('dark')
-    document.documentElement.classList.toggle('dark', !isDark)
-    try {
-      localStorage.setItem('theme', !isDark ? 'dark' : 'light')
-    } catch {}
-    toast.success(`Theme switched to ${!isDark ? 'Dark' : 'Light'} Mode`)
+    const next = flipTheme()
+    toast.success(`Theme switched to ${next === 'dark' ? 'Dark' : 'Light'} Mode`)
     onClose()
   }
 

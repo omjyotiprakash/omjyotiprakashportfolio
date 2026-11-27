@@ -2,6 +2,7 @@ import { useState, useRef, useEffect, type FormEvent } from 'react'
 import { Terminal as TerminalIcon, X, Maximize2, Minimize2, CornerDownLeft } from 'lucide-react'
 import { useNavigate } from 'react-router'
 import { site, projects, skills, experience, currentlyExploring } from '@/data/site'
+import { toggleTheme } from '@/lib/theme'
 
 interface TerminalModalProps {
   open: boolean
@@ -257,12 +258,7 @@ export function TerminalModal({ open, onClose }: TerminalModalProps) {
         break
 
       case 'theme': {
-        const isDark = document.documentElement.classList.contains('dark')
-        const next = !isDark
-        document.documentElement.classList.toggle('dark', next)
-        try {
-          localStorage.setItem('theme', next ? 'dark' : 'light')
-        } catch {}
+        const next = toggleTheme() === 'dark'
         newOutputs.push({
           type: 'response',
           text: `Theme switched to: ${next ? 'Dark' : 'Light'} Mode.`,

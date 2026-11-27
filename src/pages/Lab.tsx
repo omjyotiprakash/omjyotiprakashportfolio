@@ -227,7 +227,7 @@ export default function Lab() {
                     Interactive REST API Explorer
                   </h2>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Simulate real HTTP requests against endpoints from QuickNote, Food Delivery, and System Health.
+                    Simulated requests with sample responses, modelled on the QuickNote and Food Delivery APIs.
                   </p>
                 </div>
 
@@ -270,7 +270,7 @@ export default function Lab() {
                 </span>
 
                 <div className="flex h-10 flex-1 items-center rounded-lg border border-border bg-secondary/30 px-3 font-mono text-xs text-foreground">
-                  https://api.omjyotiprakash.dev{selectedEndpoint.path}
+                  https://api.example.com{selectedEndpoint.path}
                 </div>
 
                 <button

@@ -37,7 +37,24 @@ export function SmoothScroll() {
     const observer = new MutationObserver(syncLock)
     observer.observe(document.body, { attributes: true, attributeFilter: ['data-scroll-locked'] })
 
+    // Same-page "#section" links glide instead of jumping. Links that handle
+    // themselves (HashLink) call preventDefault first and are left alone.
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+      const link = (e.target as Element | null)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null
+      if (!link || (link.target && link.target !== '_self')) return
+      const url = new URL(link.href)
+      if (url.origin !== location.origin || url.pathname !== location.pathname || url.hash.length < 2) return
+      const el = document.getElementById(decodeURIComponent(url.hash.slice(1)))
+      if (!el) return
+      e.preventDefault()
+      history.replaceState(history.state, '', url.hash)
+      scrollToElement(el)
+    }
+    document.addEventListener('click', onClick)
+
     return () => {
+      document.removeEventListener('click', onClick)
       observer.disconnect()
       lenis.destroy()
       lenisRef.current = instance = null
@@ -63,8 +80,11 @@ export function SmoothScroll() {
   return null
 }
 
-/* Smoothly scroll to an element, through Lenis when it is running. */
+/* Smoothly scroll to an element, through Lenis when it is running, and move
+   keyboard focus there too (what a native jump does), so skip links still work. */
 export function scrollToElement(el: HTMLElement) {
   if (instance) instance.scrollTo(el, { offset: ANCHOR_OFFSET })
   else el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (!el.matches('a[href], button, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1')
+  el.focus({ preventScroll: true })
 }

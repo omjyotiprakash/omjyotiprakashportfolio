@@ -20,7 +20,7 @@ export const mockEndpoints: MockEndpoint[] = [
     description: 'Fetch authenticated user notes with pagination and sorting',
     category: 'QuickNote',
     defaultHeaders: {
-      Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjY0YWEy...',
+      Authorization: 'Bearer <token>',
       Accept: 'application/json',
     },
     responseStatus: 200,
@@ -72,7 +72,7 @@ export const mockEndpoints: MockEndpoint[] = [
     description: 'Create a new note with tags and privacy status',
     category: 'QuickNote',
     defaultHeaders: {
-      Authorization: 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...',
+      Authorization: 'Bearer <token>',
       'Content-Type': 'application/json',
     },
     defaultBody: JSON.stringify(
@@ -145,32 +145,6 @@ export const mockEndpoints: MockEndpoint[] = [
       ],
     },
   },
-  {
-    id: 'health-check',
-    method: 'GET',
-    path: '/api/system/health',
-    description: 'Service uptime, database connection state, and memory metrics',
-    category: 'System Diagnostics',
-    defaultHeaders: {
-      Accept: 'application/json',
-    },
-    responseStatus: 200,
-    responseLatencyMs: 38,
-    responseHeaders: {
-      'Content-Type': 'application/json; charset=utf-8',
-      'X-Service-Region': 'ap-south-1',
-    },
-    responseBody: {
-      status: 'healthy',
-      timestamp: '2024-11-04T17:30:00.000Z',
-      uptimeSeconds: 84210,
-      environment: 'production',
-      services: {
-        database: { status: 'connected', latencyMs: 14, poolSize: 8 },
-        memory: { heapUsedMB: 48.2, heapTotalMB: 64.5, rssMB: 92.1 },
-      },
-    },
-  },
 ]
 
 export const sampleJsonStrings = {
@@ -190,9 +164,9 @@ export const sampleJsonStrings = {
 }`,
   orderPayload: `{
   "customer": {
-    "name": "Om Jyoti Prakash",
-    "phone": "+91 98765 43210",
-    "address": "Bhubaneswar, Odisha"
+    "name": "Asha Rao",
+    "phone": "+91 90000 00000",
+    "address": "12 Example Street, Sample City"
   },
   "items": [
     { "foodId": "6501a11f9d3b1e001f4c7811", "quantity": 2 },

@@ -213,6 +213,11 @@
     outline-offset: 2px;
   }
 
+  /* Sections that receive focus from a "#section" link (tabindex -1) need no ring. */
+  [tabindex='-1']:focus-visible {
+    outline: none;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

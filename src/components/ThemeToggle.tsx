@@ -1,46 +1,24 @@
 import { useEffect, useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
 import { cn } from '@/lib/utils'
-
-type Theme = 'light' | 'dark'
-
-const KEY = 'ojp-theme'
+import { applyTheme, currentTheme, onThemeChange, storedTheme, toggleTheme, type Theme } from '@/lib/theme'
 
 /* The visitor's choice is theirs: it is stored, and it survives a reload. With
-   nothing stored the site stays on the light scheme it was designed around —
-   the OS setting colours the first paint only through index.css. */
-function read(): Theme | null {
-  try {
-    const v = localStorage.getItem(KEY)
-    return v === 'dark' || v === 'light' ? v : null
-  } catch {
-    return null
-  }
-}
-
-function apply(theme: Theme) {
-  const root = document.documentElement
-  root.classList.toggle('dark', theme === 'dark')
-  root.style.colorScheme = theme
-}
-
+   nothing stored the site stays on the light scheme it was designed around.
+   index.html applies a stored choice before first paint; this keeps the icon in
+   sync when the palette or terminal switches the theme too. */
 export function ThemeToggle({ className }: { className?: string }) {
-  const [theme, setTheme] = useState<Theme>(
-    () => read() ?? (document.documentElement.classList.contains('dark') ? 'dark' : 'light'),
-  )
+  const [theme, setThemeState] = useState<Theme>(() => storedTheme() ?? currentTheme())
 
   useEffect(() => {
-    apply(theme)
-  }, [theme])
+    // Fallback in case the inline script in index.html did not run.
+    if (currentTheme() !== theme) applyTheme(theme)
+    return onThemeChange(setThemeState)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   function toggle() {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
-    try {
-      localStorage.setItem(KEY, next)
-    } catch {
-      /* Private mode: the choice still holds for this visit. */
-    }
+    setThemeState(toggleTheme())
   }
 
   const target = theme === 'dark' ? 'light' : 'dark'

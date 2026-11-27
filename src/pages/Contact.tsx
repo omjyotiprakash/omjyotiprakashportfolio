@@ -3,15 +3,10 @@ import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2, Mail, MessageCircle, 
 import { Meta } from '@/components/Meta'
 import { QuoteCard } from '@/components/QuoteCard'
 import { site } from '@/data/site'
+import { sendMessage } from '@/lib/sendMessage'
 import { cn } from '@/lib/utils'
 
-/* Contact page. Messages are delivered straight to the inbox through FormSubmit
-   (https://formsubmit.co) — no server of our own and no email app needed.
-   The very first submission triggers a one-time activation email to that inbox;
-   click the link in it and every message after that arrives directly.
-   After activating, you can swap the address below for the random alias
-   FormSubmit gives you, so the address is not visible in the page source. */
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${site.email}`
+/* Contact page. Messages go straight to the inbox — see src/lib/sendMessage.ts. */
 
 const MAX = 1000
 
@@ -95,22 +90,14 @@ export default function Contact() {
 
     setStatus('sending')
     try {
-      const res = await fetch(FORM_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: f.name.trim(),
-          phone: f.phone.trim(),
-          email: f.email.trim(),
-          message: f.message.trim(),
-          _subject: `Portfolio enquiry from ${f.name.trim()}`,
-          _replyto: f.email.trim(),
-          _template: 'table',
-          _captcha: 'false',
-        }),
+      await sendMessage({
+        name: f.name.trim(),
+        phone: f.phone.trim(),
+        email: f.email.trim(),
+        message: f.message.trim(),
+        subject: `Portfolio enquiry from ${f.name.trim()}`,
+        page: 'Contact page',
       })
-      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean }
-      if (!res.ok || String(data.success) !== 'true') throw new Error('Send failed')
       setStatus('sent')
       setF({ name: '', phone: '', email: '', message: '' })
     } catch {

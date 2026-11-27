@@ -1,6 +1,7 @@
 import { ArrowUpRight, Check, X, Minus } from 'lucide-react'
 import { Link } from 'react-router'
 import { ContactForm } from '@/components/ContactForm'
+import { Meta } from '@/components/Meta'
 import { site } from '@/data/site'
 
 const letter = [
@@ -59,6 +60,10 @@ const questions = [
 export default function Studio() {
   return (
     <main>
+      <Meta
+        title="Hire Om Jyoti Prakash — Full-Stack Developer"
+        description="Hire Om Jyoti Prakash to build your app: full-stack or frontend, React and TypeScript with Node, Express and MongoDB or SQL. Send a brief and get a reply within a day or two."
+      />
       <a
         href="#brief"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"

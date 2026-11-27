@@ -15,8 +15,26 @@
       property="og:description"
       content="I build software that makes complex things feel simple. Full-stack web applications, thoughtful digital products, and intelligent experiences."
     />
-    <meta property="og:image" content="/images/journal-and-pen.webp" />
+    <meta property="og:site_name" content="Om Jyoti Prakash" />
+    <meta property="og:image" content="/images/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Om Jyoti Prakash — Full-Stack Developer &amp; Software Engineer" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/images/og.jpg" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- Apply a stored dark theme before the first paint, so returning visitors who
+         chose dark never see a white flash. Same key as src/lib/theme.ts. -->
+    <script>
+      try {
+        var t = localStorage.getItem('ojp-theme') || localStorage.getItem('theme')
+        if (t === 'dark') {
+          document.documentElement.classList.add('dark')
+          document.documentElement.style.colorScheme = 'dark'
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0a0a0a')
+        }
+      } catch (e) {}
+    </script>
     <meta name="twitter:title" content="OM JYOTI PRAKASH — Full-Stack Developer &amp; Software Engineer" />
     <meta
       name="twitter:description"
