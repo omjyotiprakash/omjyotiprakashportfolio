@@ -18,6 +18,15 @@ const levelClass = [
   'bg-indigo-700 dark:bg-indigo-300 dark:shadow-[0_0_8px_rgba(165,180,252,0.8)]',
 ]
 
+// Number colour inside each square, picked for contrast against that level's fill.
+const levelText = [
+  'text-transparent',
+  'text-indigo-900 dark:text-indigo-300',
+  'text-white dark:text-indigo-100',
+  'text-white dark:text-white',
+  'text-white dark:text-indigo-950',
+]
+
 const localDate = (d: Date) => {
   const p = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
@@ -192,40 +201,67 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
         {days && (
           <div ref={wrap} className="relative" onMouseLeave={() => setTip(null)}>
             <div className="overflow-x-auto pb-1 [scrollbar-width:none]">
-              <div className="mx-auto flex w-max gap-2">
-                <div className="grid grid-rows-[14px_repeat(7,10px)] gap-[3px] pr-1 text-[9px] leading-[10px] text-neutral-400">
-                  <span />
-                  {['', 'Mon', '', 'Wed', '', 'Fri', ''].map((d, i) => (
-                    <span key={i}>{d}</span>
-                  ))}
-                </div>
-                <div className="flex gap-[3px]">
-                  {weeks.map((w, col) => (
-                    <div key={col} className="grid grid-rows-[14px_repeat(7,10px)] gap-[3px]">
-                      <span className="relative text-[9px] leading-none text-neutral-400">
-                        {months[col] && <span className="absolute top-0 left-0 whitespace-nowrap">{months[col]}</span>}
+              {/* Fluid grid: the week columns share the full card width, so each square is as
+                  large as possible and the number inside scales with it (cqw = container width). */}
+              <div className="@container min-w-[640px]">
+                <div
+                  className="grid gap-[2px]"
+                  style={{ gridTemplateColumns: `auto repeat(${weeks.length}, minmax(0, 1fr))` }}
+                >
+                  {/* month labels — row 1 */}
+                  <span style={{ gridColumn: 1, gridRow: 1 }} className="h-4" />
+                  {weeks.map((_, col) =>
+                    months[col] && col < weeks.length - 2 ? (
+                      <span key={`m${col}`} style={{ gridColumn: col + 2, gridRow: 1 }} className="relative h-4">
+                        <span className="absolute top-0 left-0 text-[10px] whitespace-nowrap text-neutral-400">
+                          {months[col]}
+                        </span>
                       </span>
-                      {Array.from({ length: 7 }, (_, row) => {
-                        const d = w[row]
-                        if (!d) return <span key={row} className="size-[10px]" />
-                        const isRepo = Boolean(reposByDay[d.date])
-                        return (
-                          <span
-                            key={row}
-                            onMouseEnter={(e) => show(e, d)}
-                            aria-label={`${d.count} contributions on ${prettyDate(d.date)}`}
-                            style={view.seen ? { animationDelay: `${col * 14 + row * 6}ms` } : undefined}
-                            className={cn(
-                              'size-[10px] rounded-[2px] transition-transform duration-100 hover:scale-[1.6]',
-                              view.seen ? 'cell-in' : 'opacity-0',
-                              levelClass[d.level],
-                              isRepo && 'ring-[1.5px] ring-amber-400 ring-offset-1 ring-offset-background',
-                            )}
-                          />
-                        )
-                      })}
-                    </div>
+                    ) : null,
+                  )}
+
+                  {/* weekday labels — column 1 */}
+                  {['Mon', 'Wed', 'Fri'].map((label, i) => (
+                    <span
+                      key={label}
+                      style={{ gridColumn: 1, gridRow: i * 2 + 3 }}
+                      className="flex items-center pr-1.5 text-[9px] leading-none text-neutral-400"
+                    >
+                      {label}
+                    </span>
                   ))}
+
+                  {/* day squares with the count inside */}
+                  {weeks.flatMap((w, col) =>
+                    w.map((d, row) => {
+                      if (!d) return null
+                      const isRepo = Boolean(reposByDay[d.date])
+                      return (
+                        <span
+                          key={d.date}
+                          onMouseEnter={(e) => show(e, d)}
+                          aria-label={`${d.count} contributions on ${prettyDate(d.date)}`}
+                          style={{
+                            gridColumn: col + 2,
+                            gridRow: row + 2,
+                            ...(view.seen ? { animationDelay: `${col * 14 + row * 6}ms` } : {}),
+                          }}
+                          className={cn(
+                            'relative flex aspect-square items-center justify-center rounded-[2px] font-semibold tabular-nums leading-none transition-transform duration-100 select-none hover:z-10 hover:scale-[1.8]',
+                            d.count >= 100
+                              ? 'text-[length:clamp(4px,0.78cqw,7px)]'
+                              : 'text-[length:clamp(5px,1.08cqw,9px)]',
+                            view.seen ? 'cell-in' : 'opacity-0',
+                            levelClass[d.level],
+                            levelText[d.level],
+                            isRepo && 'ring-[1.5px] ring-amber-400 ring-offset-1 ring-offset-background',
+                          )}
+                        >
+                          {d.count > 0 ? d.count : ''}
+                        </span>
+                      )
+                    }),
+                  )}
                 </div>
               </div>
             </div>
