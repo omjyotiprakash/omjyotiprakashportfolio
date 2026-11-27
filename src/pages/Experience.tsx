@@ -56,26 +56,42 @@ export default function Experience() {
               </div>
 
               {/* Title & Organization */}
-              <div className="mt-4">
-                <h2 className="font-display text-2xl text-foreground">
-                  {item.role}
-                </h2>
-                <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-                  <span className="font-medium text-foreground">{item.organization}</span>
-                  <span>·</span>
-                  <span className="flex items-center gap-1 text-xs">
-                    <MapPin className="size-3 text-primary" />
-                    {item.location}
-                  </span>
+              <div className="mt-4 flex items-start gap-4">
+                {item.logo && (
+                  <img
+                    src={item.logo}
+                    alt={`${item.organization} logo`}
+                    loading="lazy"
+                    onError={(ev) => ((ev.currentTarget as HTMLImageElement).style.display = 'none')}
+                    className="size-14 shrink-0 rounded-[3px] bg-white object-contain p-1 shadow-sm ring-1 ring-neutral-200 dark:ring-neutral-700"
+                  />
+                )}
+                <div className="min-w-0">
+                  <h2 className="font-display text-2xl text-foreground">
+                    {item.role}
+                  </h2>
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                    <span className="font-medium text-foreground">{item.organization}</span>
+                    {item.location && (
+                      <>
+                        <span>·</span>
+                        <span className="flex items-center gap-1 text-xs">
+                          <MapPin className="size-3 text-primary" />
+                          {item.location}
+                        </span>
+                      </>
+                    )}
+                  </div>
                 </div>
               </div>
 
               {/* Summary */}
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                {item.summary}
-              </p>
+              {item.summary && (
+                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{item.summary}</p>
+              )}
 
               {/* Responsibilities list */}
+              {item.responsibilities.length > 0 && (
               <div className="mt-5 space-y-2">
                 <p className="font-semibold text-xs text-foreground uppercase tracking-wider">
                   Key Scope &amp; Learnings:
@@ -89,8 +105,10 @@ export default function Experience() {
                   ))}
                 </ul>
               </div>
+              )}
 
               {/* Technologies */}
+              {item.technologies.length > 0 && (
               <div className="mt-6 flex flex-wrap gap-1.5 border-t border-border pt-4">
                 {item.technologies.map((tech) => (
                   <span
@@ -101,6 +119,7 @@ export default function Experience() {
                   </span>
                 ))}
               </div>
+              )}
             </div>
           ))}
 
