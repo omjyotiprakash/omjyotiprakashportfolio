@@ -22,6 +22,7 @@ import { profile, simpleIcon } from '@/data/profile'
 import { experience, projects, site } from '@/data/site'
 import { articles } from '@/data/articles'
 import { cn } from '@/lib/utils'
+import { canHover } from '@/lib/canHover'
 import type { Project } from '@/types'
 
 const sectionTitle = 'mt-7 font-serif font-semibold italic text-3xl sm:text-4xl flex items-center gap-2'
@@ -668,7 +669,7 @@ function Tools() {
           return (
             <div
               key={t.name}
-              onMouseEnter={() => setHover(i)}
+              onMouseEnter={() => canHover() && setHover(i)}
               className="relative flex flex-col items-center"
               style={{
                 transform: `translateY(${(1 - s) * 22}px) scale(${s})`,

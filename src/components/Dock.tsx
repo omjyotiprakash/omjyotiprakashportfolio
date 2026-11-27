@@ -5,6 +5,7 @@ import { ThemeToggle } from '@/components/ThemeToggle'
 import { CommandPalette } from '@/components/CommandPalette'
 import { TerminalModal } from '@/components/TerminalModal'
 import { cn } from '@/lib/utils'
+import { canHover } from '@/lib/canHover'
 
 const items = [
   { to: '/', label: 'Home', icon: House },
@@ -111,7 +112,7 @@ export function Dock() {
           {items.map(({ to, label, icon: Icon }, i) => {
             const active = to === '/' ? pathname === '/' : pathname.startsWith(to)
             return (
-              <Tip key={to} label={label} active={active} scale={scaleFor(i)} onHover={() => setHoverIdx(i)}>
+              <Tip key={to} label={label} active={active} scale={scaleFor(i)} onHover={() => canHover() && setHoverIdx(i)}>
                 <Link
                   to={to}
                   aria-label={label}
@@ -125,7 +126,7 @@ export function Dock() {
           })}
         </div>
         <div className="h-full w-[1.5px] shrink-0 bg-linear-to-b from-transparent via-neutral-300 to-transparent dark:via-neutral-600" />
-        <Tip label="Theme" scale={scaleFor(items.length)} onHover={() => setHoverIdx(items.length)}>
+        <Tip label="Theme" scale={scaleFor(items.length)} onHover={() => canHover() && setHoverIdx(items.length)}>
           <ThemeToggle className={cn(dockButton, 'size-full rounded-full border-0 [&>span]:size-[45%] [&_svg]:!size-full')} />
         </Tip>
       </nav>

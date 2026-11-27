@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Route, Routes } from 'react-router'
 import Home from '@/pages/Home'
 import { Dock } from '@/components/Dock'
@@ -6,20 +6,45 @@ import { SiteFooter } from '@/components/SiteFooter'
 import { SmoothScroll } from '@/components/SmoothScroll'
 import { Toaster } from '@/components/ui/sonner'
 
-// Code-split pages for high performance and reduced initial bundle weight
-const About = lazy(() => import('@/pages/About'))
-const Projects = lazy(() => import('@/pages/Projects'))
-const ProjectCaseStudy = lazy(() => import('@/pages/ProjectCaseStudy'))
-const Engineering = lazy(() => import('@/pages/Engineering'))
-const Writing = lazy(() => import('@/pages/Writing'))
-const ArticleDetail = lazy(() => import('@/pages/ArticleDetail'))
-const Lab = lazy(() => import('@/pages/Lab'))
-const Now = lazy(() => import('@/pages/Now'))
-const Experience = lazy(() => import('@/pages/Experience'))
-const Uses = lazy(() => import('@/pages/Uses'))
-const Contact = lazy(() => import('@/pages/Contact'))
-const Studio = lazy(() => import('@/pages/Studio'))
+// Code-split pages: the first visit only downloads the home page…
+const pages = {
+  About: () => import('@/pages/About'),
+  Projects: () => import('@/pages/Projects'),
+  ProjectCaseStudy: () => import('@/pages/ProjectCaseStudy'),
+  Engineering: () => import('@/pages/Engineering'),
+  Writing: () => import('@/pages/Writing'),
+  ArticleDetail: () => import('@/pages/ArticleDetail'),
+  Lab: () => import('@/pages/Lab'),
+  Now: () => import('@/pages/Now'),
+  Experience: () => import('@/pages/Experience'),
+  Uses: () => import('@/pages/Uses'),
+  Contact: () => import('@/pages/Contact'),
+  Studio: () => import('@/pages/Studio'),
+}
+const About = lazy(pages.About)
+const Projects = lazy(pages.Projects)
+const ProjectCaseStudy = lazy(pages.ProjectCaseStudy)
+const Engineering = lazy(pages.Engineering)
+const Writing = lazy(pages.Writing)
+const ArticleDetail = lazy(pages.ArticleDetail)
+const Lab = lazy(pages.Lab)
+const Now = lazy(pages.Now)
+const Experience = lazy(pages.Experience)
+const Uses = lazy(pages.Uses)
+const Contact = lazy(pages.Contact)
+const Studio = lazy(pages.Studio)
 const NotFound = lazy(() => import('@/pages/NotFound'))
+
+// …then, once the browser is idle, every other page is fetched in the
+// background so tapping a link switches instantly (no loading screen).
+function usePrefetchPages() {
+  useEffect(() => {
+    const run = () => Object.values(pages).forEach((load) => load().catch(() => {}))
+    const w = window as Window & { requestIdleCallback?: (cb: () => void) => number }
+    if (w.requestIdleCallback) w.requestIdleCallback(run)
+    else setTimeout(run, 1500)
+  }, [])
+}
 
 function RouteFallback() {
   return (
@@ -33,6 +58,7 @@ function RouteFallback() {
 }
 
 export default function App() {
+  usePrefetchPages()
   return (
     <div className="mx-auto flex min-h-dvh max-w-[110rem] flex-col bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary">
       {/* Skip to Content for Accessibility */}
