@@ -252,9 +252,9 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
                               ? 'text-[length:clamp(4px,0.78cqw,7px)]'
                               : 'text-[length:clamp(5px,1.08cqw,9px)]',
                             view.seen ? 'cell-in' : 'opacity-0',
-                            levelClass[d.level],
-                            levelText[d.level],
-                            isRepo && 'ring-[1.5px] ring-amber-400 ring-offset-1 ring-offset-background',
+                            isRepo
+                              ? 'bg-red-500 text-white shadow-[0_0_8px_rgba(239,68,68,0.55)] dark:bg-red-500'
+                              : [levelClass[d.level], levelText[d.level]],
                           )}
                         >
                           {d.count > 0 ? d.count : ''}
@@ -281,7 +281,7 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
                 More
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="size-[10px] rounded-[2px] bg-neutral-300 ring-[1.5px] ring-amber-400 ring-offset-1 ring-offset-background dark:bg-neutral-700" />
+                <span className="size-[10px] rounded-[2px] bg-red-500" />
                 New repo
               </span>
               </span>
@@ -299,7 +299,7 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
                 </p>
                 {tip.repos.map((r) => (
                   <p key={r.name} className="mt-1 flex items-center gap-1.5">
-                    <span className="size-1.5 rounded-full bg-amber-400" />
+                    <span className="size-1.5 rounded-[1px] bg-red-500" />
                     Created <b>{r.name}</b>
                     <span className="flex items-center gap-0.5 opacity-60">
                       <Star className="size-3" /> {r.stars}
