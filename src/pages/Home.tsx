@@ -416,7 +416,7 @@ function FeaturedProject({ p }: { p: Project }) {
   )
 }
 
-function ProjectCard({ p, index }: { p: Project; index: number }) {
+export function ProjectCard({ p, index }: { p: Project; index: number }) {
   return (
     <article className="group w-full">
       <Cover p={p} index={index} className="aspect-[16/10]" />
@@ -443,7 +443,7 @@ function ProjectCard({ p, index }: { p: Project; index: number }) {
 }
 
 /* Order on the home page: first one is the big featured card. */
-const projectOrder = ['quicknote', 'amdox-erp', 'bookmymeals']
+export const projectOrder = ['quicknote', 'amdox-erp', 'bookmymeals']
 
 function ProjectsSection() {
   const shown = projectOrder
