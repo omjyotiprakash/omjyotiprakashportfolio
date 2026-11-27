@@ -1,1 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Poppins:wght@300;400;500;600;700&display=swap");
+/* Web fonts are loaded by a <link> in index.html, next to the preconnects,
+   so the browser starts fetching them right away instead of after this CSS
+   bundle has downloaded (an @import here chained the two requests). */

@@ -210,7 +210,7 @@ export const experience: ExperienceItem[] = [
     period: 'Nov 2025 – Nov 2026',
     role: 'MERN Full Stack Development Course',
     organization: 'Qspiders',
-    logo: '/images/logos/qspiders.png',
+    logo: '/images/logos/qspiders.webp',
     location: '',
     type: 'course',
     summary: 'Professional training in MERN full-stack development, along with TypeScript and SQL.',
@@ -221,7 +221,7 @@ export const experience: ExperienceItem[] = [
     period: '2021 – 2025',
     role: 'B.Tech in Computer Science and Engineering',
     organization: 'Biju Patnaik University of Technology (BPUT)',
-    logo: '/images/logos/bput.png',
+    logo: '/images/logos/bput.webp',
     location: 'Odisha',
     type: 'education',
     summary:

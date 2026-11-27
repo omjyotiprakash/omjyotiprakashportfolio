@@ -120,6 +120,7 @@ function BannerVideo({ src, onError }: { src: string; onError: () => void }) {
       loop
       playsInline
       preload="auto"
+      poster={profile.bannerPoster}
       aria-hidden="true"
       onError={onError}
       style={{ objectPosition: profile.bannerPosition }}
@@ -316,6 +317,8 @@ function ProjectCover({ p }: { p: Project }) {
       <img
         src={`/images/projects/${p.slug}.${exts[i]}`}
         alt={`${p.title} project preview`}
+        loading="lazy"
+        decoding="async"
         onError={() => setI((n) => n + 1)}
         className="absolute inset-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
       />

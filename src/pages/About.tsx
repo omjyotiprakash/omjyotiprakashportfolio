@@ -113,7 +113,7 @@ export default function About() {
             {/* Portrait — round photo with name, role and location */}
             <figure className="flex flex-col items-center rounded-2xl border border-border bg-card px-6 py-8 text-center shadow-sm">
               <img
-                src="/images/portrait.jpg"
+                src="/images/portrait.webp"
                 alt="Om Jyoti Prakash"
                 loading="lazy"
                 className="size-40 rounded-full object-cover object-[center_35%] shadow-xl ring-4 ring-background"

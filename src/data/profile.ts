@@ -9,7 +9,9 @@ export const profile = {
   banner: '/images/gif.mp4',
   /* Which part of the banner stays visible when it is cropped (CSS object-position). */
   bannerPosition: 'center 40%',
-  avatar: '/images/avatar.jpg',
+  /* First frame of the banner video, shown until the video starts playing. */
+  bannerPoster: '/images/gif-poster.webp',
+  avatar: '/images/avatar.webp',
   initials: 'OJP',
 
   displayName: 'Om Jyoti Prakash',
