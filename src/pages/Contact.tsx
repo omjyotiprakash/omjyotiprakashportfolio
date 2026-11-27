@@ -1,14 +1,21 @@
 import { useState, type ReactNode } from 'react'
-import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, Phone, UserRound } from 'lucide-react'
+import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2, Mail, MessageCircle, Phone, UserRound } from 'lucide-react'
 import { Meta } from '@/components/Meta'
 import { QuoteCard } from '@/components/QuoteCard'
 import { site } from '@/data/site'
 import { cn } from '@/lib/utils'
 
-/* Contact page. Sending opens the visitor's email app with everything they
-   typed (a mailto link) — there is no server, so nothing is stored. */
+/* Contact page. Messages are delivered straight to the inbox through FormSubmit
+   (https://formsubmit.co) — no server of our own and no email app needed.
+   The very first submission triggers a one-time activation email to that inbox;
+   click the link in it and every message after that arrives directly.
+   After activating, you can swap the address below for the random alias
+   FormSubmit gives you, so the address is not visible in the page source. */
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${site.email}`
 
 const MAX = 1000
+
+type Status = 'idle' | 'sending' | 'sent' | 'error'
 
 type Fields = { name: string; phone: string; email: string; message: string }
 type Errors = Partial<Record<keyof Fields, string>>
@@ -67,7 +74,8 @@ const inputCls =
 export default function Contact() {
   const [f, setF] = useState<Fields>({ name: '', phone: '', email: '', message: '' })
   const [errors, setErrors] = useState<Errors>({})
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState<Status>('idle')
+  const [honey, setHoney] = useState('')
 
   const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const value = k === 'message' ? e.target.value.slice(0, MAX) : e.target.value
@@ -75,16 +83,44 @@ export default function Contact() {
     if (errors[k]) setErrors((prev) => ({ ...prev, [k]: undefined }))
   }
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (status === 'sending') return
     const found = validate(f)
     setErrors(found)
     if (Object.keys(found).length) return
-    const subject = `Portfolio enquiry from ${f.name.trim()}`
-    const body = `${f.message.trim()}\n\n—\nName: ${f.name.trim()}\nPhone: ${f.phone.trim()}\nEmail: ${f.email.trim()}`
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+
+    // Bots fill the hidden field; pretend it worked and send nothing.
+    if (honey) return setStatus('sent')
+
+    setStatus('sending')
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: f.name.trim(),
+          phone: f.phone.trim(),
+          email: f.email.trim(),
+          message: f.message.trim(),
+          _subject: `Portfolio enquiry from ${f.name.trim()}`,
+          _replyto: f.email.trim(),
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      })
+      const data = (await res.json().catch(() => ({}))) as { success?: string | boolean }
+      if (!res.ok || String(data.success) !== 'true') throw new Error('Send failed')
+      setStatus('sent')
+      setF({ name: '', phone: '', email: '', message: '' })
+    } catch {
+      setStatus('error')
+    }
   }
+
+  const mailtoFallback = `mailto:${site.email}?subject=${encodeURIComponent(
+    `Portfolio enquiry from ${f.name.trim() || 'your site'}`,
+  )}&body=${encodeURIComponent(f.message.trim())}`
 
   return (
     <>
@@ -109,28 +145,35 @@ export default function Contact() {
             Share a few details about what you&apos;re working on. I usually reply within a day.
           </p>
 
-          {sent ? (
-            <div className="mt-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-6">
+          {status === 'sent' ? (
+            <div role="status" className="mt-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-6">
               <p className="flex items-center gap-2 font-semibold">
-                <CheckCircle2 className="size-5 text-emerald-500" /> Your email app should be open now
+                <CheckCircle2 className="size-5 text-emerald-500" /> Message sent
               </p>
               <p className="mt-2 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
-                Your message is ready to send from there. If nothing opened, write to me directly at{' '}
-                <a href={`mailto:${site.email}`} className="font-medium text-foreground underline underline-offset-2">
-                  {site.email}
-                </a>
-                .
+                Thanks for reaching out. It&apos;s in my inbox now, and I usually reply within a day.
               </p>
               <button
                 type="button"
-                onClick={() => setSent(false)}
+                onClick={() => setStatus('idle')}
                 className="mt-4 text-sm font-medium text-neutral-500 underline-offset-2 hover:text-foreground hover:underline"
               >
-                Edit message
+                Send another message
               </button>
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate className="mt-8 space-y-6">
+              {/* Spam trap: hidden from people, filled in by bots. */}
+              <input
+                type="text"
+                name="_honey"
+                value={honey}
+                onChange={(e) => setHoney(e.target.value)}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
               <div className="grid gap-6 sm:grid-cols-2">
                 <Field label="Name" error={errors.name} icon={<UserRound />}>
                   <input
@@ -191,12 +234,30 @@ export default function Contact() {
                 />
               </Field>
 
+              {status === 'error' && (
+                <p role="alert" className="flex items-start gap-2 rounded-xl border border-red-500/30 bg-red-500/5 p-4 text-sm leading-6">
+                  <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-500" />
+                  <span>
+                    Couldn&apos;t send that just now. Please try again, or{' '}
+                    <a href={mailtoFallback} className="font-medium underline underline-offset-2">
+                      email me directly
+                    </a>
+                    .
+                  </span>
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="group flex h-14 w-full items-center justify-between rounded-xl bg-neutral-900 px-6 text-[15px] font-medium text-white transition-all hover:bg-neutral-800 active:translate-y-px dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100"
+                disabled={status === 'sending'}
+                className="group flex h-14 w-full items-center justify-between rounded-xl bg-neutral-900 px-6 text-[15px] font-medium text-white transition-all hover:bg-neutral-800 active:translate-y-px disabled:cursor-wait disabled:opacity-70 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100"
               >
-                Write the email
-                <ArrowUpRight className="size-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                {status === 'sending' ? 'Sending…' : 'Send message'}
+                {status === 'sending' ? (
+                  <Loader2 className="size-5 animate-spin" />
+                ) : (
+                  <ArrowUpRight className="size-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                )}
               </button>
             </form>
           )}
