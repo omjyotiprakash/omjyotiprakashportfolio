@@ -40,7 +40,7 @@ const questions = [
   },
   {
     q: 'How much experience do you have?',
-    a: 'I graduated in computer science from Biju Patnaik University of Technology (Nalanda Institute of Technology, Bhubaneswar), interned as a web developer at Zidio Development, and trained in MERN full-stack development, TypeScript and SQL at Qspiders. The projects on the home page are where most of my experience comes from: each was built, run and broken at least once.',
+    a: 'I graduated in computer science from Biju Patnaik University of Technology (BPUT), Odisha, interned as a web developer at Zidio Development, and trained in MERN full-stack development, TypeScript and SQL at Qspiders. The projects on the home page are where most of my experience comes from: each was built, run and broken at least once.',
   },
   {
     q: 'Which parts are you strongest at?',
@@ -111,7 +111,7 @@ export default function Studio() {
             <dl className="grid grid-cols-2 overflow-hidden rounded-xl border border-border bg-card">
               {[
                 ['Education', site.degree],
-                ['Institute', 'Nalanda Institute of Technology'],
+                ['University', 'Biju Patnaik University of Technology (BPUT)'],
                 ['Stack', 'MERN — React, Node, MongoDB'],
                 ['Looking for', 'Full-time / internship'],
               ].map(([k, v], i) => (

@@ -12,7 +12,7 @@ export default function About() {
     <>
       <Meta
         title="About Om Jyoti Prakash — Software Engineer & Full-Stack Developer"
-        description="Learn about Om Jyoti Prakash: educational background at Nalanda Institute of Technology, development journey, technical philosophy, and creative pursuits in cinema and storytelling."
+        description="Learn about Om Jyoti Prakash: educational background at Biju Patnaik University of Technology (BPUT), development journey, technical philosophy, and creative pursuits in cinema and storytelling."
       />
 
       <main className="mx-auto max-w-content px-gutter py-12 md:py-20">
@@ -40,7 +40,7 @@ export default function About() {
               </h2>
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                 My journey into software engineering began during my Bachelor of Technology program in Computer Science and Engineering at{' '}
-                <strong className="text-foreground">Nalanda Institute of Technology, Bhubaneswar</strong>. While academic courses laid down the mathematical and theoretical bedrock — data structures, object-oriented design in Java and C++, relational database normalization, and operating system scheduling — I quickly realized that theoretical knowledge only becomes truly valuable when translated into software that real people can use.
+                <strong className="text-foreground">Biju Patnaik University of Technology (BPUT), Odisha</strong>. While academic courses laid down the mathematical and theoretical bedrock — data structures, object-oriented design in Java and C++, relational database normalization, and operating system scheduling — I quickly realized that theoretical knowledge only becomes truly valuable when translated into software that real people can use.
               </p>
               <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
                 I spent hours building outside the curriculum: taking ideas from a blank text editor, wrestling with asynchronous JavaScript closures, deciphering HTTP response headers, and learning how database queries behave under real network latency.

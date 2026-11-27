@@ -13,10 +13,10 @@ export const site = {
   linkedin: 'https://linkedin.com/in/omjyotiprakash',
   availability: 'Available for full-time engineering roles, internships & builds',
   degree: 'Bachelor of Technology in Computer Science and Engineering',
-  college: 'Nalanda Institute of Technology, Bhubaneswar',
+  college: 'Biju Patnaik University of Technology (BPUT), Odisha',
   education: {
     degree: 'Bachelor of Technology in Computer Science and Engineering',
-    institution: 'Nalanda Institute of Technology, Bhubaneswar',
+    institution: 'Biju Patnaik University of Technology (BPUT), Odisha',
     location: 'Bhubaneswar, Odisha',
     status: 'Graduated',
     focus: 'Data Structures, Algorithms, DBMS, Operating Systems, Computer Networks, Software Engineering',
@@ -222,7 +222,7 @@ export const experience: ExperienceItem[] = [
     role: 'B.Tech in Computer Science and Engineering',
     organization: 'Biju Patnaik University of Technology (BPUT)',
     logo: '/images/logos/bput.png',
-    location: 'Nalanda Institute of Technology, Bhubaneswar',
+    location: 'Odisha',
     type: 'education',
     summary:
       'Completed a four-year engineering degree with a focus on computing fundamentals, algorithmic thinking, software engineering methodologies, and database systems.',

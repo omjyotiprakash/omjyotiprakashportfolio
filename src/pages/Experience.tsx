@@ -13,7 +13,7 @@ export default function Experience() {
     <>
       <Meta
         title="Experience & Education — Om Jyoti Prakash"
-        description="Educational qualifications at Nalanda Institute of Technology, a web developer internship at Zidio Development, MERN full-stack training at Qspiders, and verified engineering competencies of Om Jyoti Prakash."
+        description="Educational qualifications at Biju Patnaik University of Technology (BPUT), a web developer internship at Zidio Development, MERN full-stack training at Qspiders, and verified engineering competencies of Om Jyoti Prakash."
       />
 
       <main className="mx-auto max-w-content px-gutter py-12 md:py-20">
@@ -129,7 +129,7 @@ export default function Experience() {
               Core Computer Science Curriculum
             </h3>
             <p className="text-xs text-muted-foreground leading-relaxed sm:text-sm">
-              Academic coursework completed at Nalanda Institute of Technology, Bhubaneswar providing rigorous computer science foundations:
+              Academic coursework completed at Biju Patnaik University of Technology (BPUT), Odisha, providing rigorous computer science foundations:
             </p>
             <div className="grid gap-3 sm:grid-cols-2 pt-2 text-xs text-muted-foreground">
               <div className="rounded-lg border border-border bg-card p-3">

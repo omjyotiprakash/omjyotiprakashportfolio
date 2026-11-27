@@ -2,7 +2,7 @@
 
 > **"I build software that makes complex things feel simple."**  
 > Full-Stack Developer · Software Engineer · AI Integration Enthusiast  
-> Odisha, India · Graduate of Nalanda Institute of Technology, Bhubaneswar
+> Odisha, India · Graduate of Biju Patnaik University of Technology (BPUT), Odisha
 
 ---
 
@@ -37,7 +37,7 @@ This repository houses the personal engineering website and technical headquarte
    - Currently exploring radar and recent technical articles
 
 2. **About (`/about`)**:
-   - Editorial journey: B.Tech in CSE at Nalanda Institute of Technology, Bhubaneswar
+   - Editorial journey: B.Tech in CSE at Biju Patnaik University of Technology (BPUT), Odisha
    - Transition to full-stack web engineering with the MERN stack
    - Pragmatic AI integration mindset
    - *Beyond the Code*: Storytelling, pacing, and narrative craft in cinema
@@ -81,7 +81,7 @@ This repository houses the personal engineering website and technical headquarte
    - Derek Sivers-inspired snapshot of current builds, active learning tracks, and literature list.
 
 9. **Experience (`/experience`)**:
-   - Verified timeline of B.Tech CSE degree at Nalanda Institute of Technology and a web developer internship at Zidio Development.
+   - Verified timeline of B.Tech CSE degree at Biju Patnaik University of Technology (BPUT) and a web developer internship at Zidio Development.
 
 10. **Uses (`/uses`)**:
     - Hardware workstation, VS Code setup, terminal workflow, database tools, and cloud platforms.
