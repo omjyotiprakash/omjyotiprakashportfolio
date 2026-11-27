@@ -203,7 +203,7 @@ export default function Contact() {
           )}
         </section>
 
-        <QuoteCard className="mt-20" />
+        <QuoteCard page="contact" className="mt-20" />
       </main>
     </>
   )

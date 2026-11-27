@@ -18,8 +18,11 @@ export const profile = {
   rotatingRoles: ['Software Engineer', 'AI Integrator', 'Problem Solver', 'MERN Builder'],
   tagline: 'I build software that makes complex things feel simple.',
 
-  /* Quote card at the bottom of the Projects page. */
-  quote: { text: 'First, solve the problem. Then, write the code.', author: 'John Johnson' },
+  /* Quote cards — one per page. Change any text/author freely. */
+  quotes: {
+    projects: { text: 'First, solve the problem. Then, write the code.', author: 'John Johnson' },
+    contact: { text: 'Alone we can do so little; together we can do so much.', author: 'Helen Keller' },
+  },
 
   githubUsername: 'omjyotiprakash',
 

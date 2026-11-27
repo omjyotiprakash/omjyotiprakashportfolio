@@ -36,7 +36,7 @@ export default function Projects() {
           ))}
         </div>
 
-        <QuoteCard className="mt-24" />
+        <QuoteCard page="projects" className="mt-24" />
       </main>
     </>
   )

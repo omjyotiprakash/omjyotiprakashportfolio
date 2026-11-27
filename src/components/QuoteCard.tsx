@@ -2,8 +2,9 @@ import { profile } from '@/data/profile'
 import { cn } from '@/lib/utils'
 
 /* Quote card used at the bottom of the Projects and Contact pages.
-   Edit the text in src/data/profile.ts → quote. */
-export function QuoteCard({ className }: { className?: string }) {
+   Each page has its own quote — edit them in src/data/profile.ts → quotes. */
+export function QuoteCard({ page, className }: { page: keyof typeof profile.quotes; className?: string }) {
+  const quote = profile.quotes[page]
   return (
     <figure
       className={cn(
@@ -18,10 +19,10 @@ export function QuoteCard({ className }: { className?: string }) {
         &ldquo;
       </span>
       <blockquote className="relative text-center font-serif text-2xl italic sm:pl-28 sm:text-left sm:text-3xl">
-        &ldquo;{profile.quote.text}&rdquo;
+        &ldquo;{quote.text}&rdquo;
       </blockquote>
       <figcaption className="relative mt-4 text-center font-hand text-2xl text-neutral-500 sm:text-right">
-        — {profile.quote.author}
+        — {quote.author}
       </figcaption>
     </figure>
   )
