@@ -102,7 +102,6 @@ export function Dock() {
   return (
     <>
       <ScrollProgress />
-      <CursorDot />
       <nav
         aria-label="Main navigation"
         onMouseLeave={() => setHoverIdx(null)}
@@ -167,47 +166,3 @@ function ScrollProgress() {
   )
 }
 
-/* The white dot that trails the pointer and inverts whatever is under it. */
-function CursorDot() {
-  const dot = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    if (!window.matchMedia('(pointer: fine)').matches) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let x = -100,
-      y = -100,
-      cx = -100,
-      cy = -100,
-      size = 16,
-      target = 16,
-      raf = 0
-    const move = (e: PointerEvent) => {
-      x = e.clientX
-      y = e.clientY
-      const el = e.target as HTMLElement | null
-      target = el?.closest('a,button,[role="button"],input,textarea,select,label') ? 40 : 16
-    }
-    const tick = () => {
-      cx += (x - cx) * 0.18
-      cy += (y - cy) * 0.18
-      size += (target - size) * 0.2
-      if (dot.current) {
-        dot.current.style.width = dot.current.style.height = `${size}px`
-        dot.current.style.transform = `translate3d(${cx - size / 2}px, ${cy - size / 2}px, 0)`
-      }
-      raf = requestAnimationFrame(tick)
-    }
-    window.addEventListener('pointermove', move)
-    raf = requestAnimationFrame(tick)
-    return () => {
-      window.removeEventListener('pointermove', move)
-      cancelAnimationFrame(raf)
-    }
-  }, [])
-  return (
-    <div
-      ref={dot}
-      aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-[9999] hidden rounded-full bg-white mix-blend-difference md:block"
-    />
-  )
-}
