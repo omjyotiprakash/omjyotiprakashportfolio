@@ -43,16 +43,17 @@ export const profile = {
     { name: 'Vite', slug: 'vite' },
   ],
 
-  /* "Tools — What I make things in" */
+  /* "Tools — What I make things in": app-icon tiles.
+     `slug` is a https://simpleicons.org slug, `bg` the tile colour, `fg` the logo colour. */
   tools: [
-    { name: 'GitHub', slug: 'github', invertInDark: true },
-    { name: 'Git', slug: 'git' },
-    { name: 'Postman', slug: 'postman' },
-    { name: 'Vercel', slug: 'vercel', invertInDark: true },
-    { name: 'Render', slug: 'render', invertInDark: true },
-    { name: 'MongoDB Atlas', slug: 'mongodb' },
-    { name: 'Vite', slug: 'vite' },
-    { name: 'Notion', slug: 'notion', invertInDark: true },
+    { name: 'GitHub', slug: 'github', bg: '#181717', fg: '#ffffff' },
+    { name: 'Git', slug: 'git', bg: '#F05032', fg: '#ffffff' },
+    { name: 'Postman', slug: 'postman', bg: '#FF6C37', fg: '#ffffff' },
+    { name: 'Vercel', slug: 'vercel', bg: '#000000', fg: '#ffffff' },
+    { name: 'Render', slug: 'render', bg: '#ffffff', fg: '#000000' },
+    { name: 'MongoDB Atlas', slug: 'mongodb', bg: '#001E2B', fg: '#00ED64' },
+    { name: 'Vite', slug: 'vite', bg: '#646CFF', fg: '#ffffff' },
+    { name: 'Notion', slug: 'notion', bg: '#ffffff', fg: '#000000' },
   ],
 
   /* Link-card groups near the bottom of the home page. */

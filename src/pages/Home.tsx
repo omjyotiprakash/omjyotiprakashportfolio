@@ -644,24 +644,65 @@ function WritingSection() {
 
 /* ─────────────────────────── Tools ─────────────────────────── */
 
+/* App-icon tiles that magnify like a dock: the hovered icon grows most,
+   its neighbours a little, and a white label pops up above it. */
 function Tools() {
+  const [hover, setHover] = useState<number | null>(null)
+  const scaleFor = (i: number) => {
+    if (hover === null) return 1
+    const d = Math.abs(i - hover)
+    return d === 0 ? 1.35 : d === 1 ? 1.15 : 1
+  }
   return (
     <section className="mx-auto my-10 mb-20 w-full max-w-3xl">
       <div className="flex items-end justify-between">
         <h2 className="mt-7 font-serif text-3xl font-semibold italic sm:text-4xl">Tools</h2>
         <p className="mt-2 text-base text-neutral-500">What I make things in</p>
       </div>
-      <div className="mt-10 flex flex-wrap items-center justify-center gap-5">
-        {profile.tools.map((t) => (
-          <div
-            key={t.name}
-            title={t.name}
-            className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-neutral-100 p-2 ring ring-neutral-200 transition-transform hover:-translate-y-1 hover:scale-110 dark:bg-neutral-900 dark:ring-neutral-800"
-          >
-            <BrandIcon slug={t.slug} name={t.name} invertInDark={t.invertInDark} className="size-full object-contain" />
-            <span className="sr-only">{t.name}</span>
-          </div>
-        ))}
+      <div
+        className="mt-12 flex flex-wrap items-end justify-center gap-x-4 gap-y-6 sm:gap-x-5"
+        onMouseLeave={() => setHover(null)}
+      >
+        {profile.tools.map((t, i) => {
+          const s = scaleFor(i)
+          return (
+            <div
+              key={t.name}
+              onMouseEnter={() => setHover(i)}
+              className="relative flex flex-col items-center"
+              style={{
+                transform: `translateY(${(1 - s) * 22}px) scale(${s})`,
+                transformOrigin: 'bottom center',
+                transition: 'transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+                zIndex: hover === i ? 10 : 0,
+              }}
+            >
+              <span
+                className={cn(
+                  'pointer-events-none absolute -top-9 rounded-full bg-white px-3 py-1 text-xs font-medium whitespace-nowrap text-neutral-900 shadow-lg ring-1 ring-neutral-200 transition-all duration-150 dark:ring-0',
+                  hover === i ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0',
+                )}
+                style={{ transform: `scale(${1 / s})` }}
+              >
+                {t.name}
+              </span>
+              <div
+                className="relative flex size-12 items-center justify-center overflow-hidden rounded-[13px] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] ring-1 ring-black/10 dark:ring-white/10"
+                style={{ background: t.bg }}
+              >
+                {/* glossy top highlight */}
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent" />
+                <img
+                  src={`https://cdn.simpleicons.org/${t.slug}/${t.fg.replace('#', '')}`}
+                  alt=""
+                  loading="lazy"
+                  className="relative size-[56%] object-contain"
+                />
+              </div>
+              <span className="sr-only">{t.name}</span>
+            </div>
+          )
+        })}
       </div>
     </section>
   )
