@@ -110,29 +110,26 @@ export default function About() {
 
           {/* Sidebar Factsheet & Portrait */}
           <aside className="space-y-8">
-            {/* Editorial Portrait Frame Placeholder */}
-            <div className="overflow-hidden rounded-2xl border border-border bg-card p-4 shadow-sm">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-gradient-to-b from-secondary via-secondary/70 to-card flex flex-col items-center justify-center p-6 text-center border border-border/60">
-                <div className="flex size-20 items-center justify-center rounded-full bg-primary/10 text-primary font-display text-3xl font-bold">
-                  OP
-                </div>
-                <div className="mt-4">
-                  <p className="font-display text-lg text-foreground font-semibold">
-                    Om Jyoti Prakash
-                  </p>
-                  <p className="mt-0.5 text-xs text-muted-foreground">
-                    Software Engineer · Full-Stack Developer
-                  </p>
-                </div>
-                <div className="mt-6 flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 font-mono text-[0.6875rem] text-muted-foreground">
-                  <MapPin className="size-3 text-primary" />
-                  <span>Odisha, India</span>
-                </div>
-                <p className="mt-4 text-[0.6875rem] text-muted-foreground/80 italic">
-                  [Photograph placeholder · Replaceable with official portrait]
-                </p>
+            {/* Portrait */}
+            <figure className="group overflow-hidden rounded-2xl border border-border bg-card p-3 shadow-sm">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl">
+                <img
+                  src="/images/portrait.jpg"
+                  alt="Om Jyoti Prakash"
+                  loading="lazy"
+                  className="absolute inset-0 size-full object-cover object-[center_30%] transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
+                <figcaption className="absolute inset-x-0 bottom-0 p-5 text-white">
+                  <p className="font-serif text-3xl leading-none italic">Om Jyoti Prakash</p>
+                  <p className="mt-2 text-xs text-white/75">Software Engineer · Full-Stack Developer</p>
+                  <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[0.6875rem] text-white/85 backdrop-blur">
+                    <MapPin className="size-3" />
+                    Odisha, India
+                  </span>
+                </figcaption>
               </div>
-            </div>
+            </figure>
 
             {/* Quick Facts Card */}
             <div className="rounded-2xl border border-border bg-card p-6 space-y-5">
