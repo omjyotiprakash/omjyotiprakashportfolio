@@ -541,6 +541,7 @@ export default function ProjectCaseStudy() {
                   </ul>
                 </div>
 
+                {study.lessonsLearned.length > 0 && (
                 <div className="rounded-xl border border-border bg-card p-5 space-y-3">
                   <h3 className="font-semibold text-xs text-emerald-500 uppercase tracking-wider">
                     What I Learned
@@ -554,6 +555,7 @@ export default function ProjectCaseStudy() {
                     ))}
                   </ul>
                 </div>
+                )}
               </div>
             </section>
 

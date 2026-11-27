@@ -54,7 +54,7 @@ export const projects: Project[] = [
   {
     slug: 'quicknote',
     title: 'QuickNote',
-    tagline: '[fill in]',
+    tagline: 'A social platform for movie, TV and book fans',
     category: 'Full-Stack',
     stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'Express', 'MongoDB', 'Socket.IO'],
     featured: true,

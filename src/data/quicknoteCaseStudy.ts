@@ -5,9 +5,9 @@ import type { CaseStudy } from '@/types'
 export const quicknote: CaseStudy = {
   slug: 'quicknote',
   title: 'QuickNote',
-  subtitle: '[fill in]',
+  subtitle: 'A social platform for movie, TV and book fans',
   period: 'May 2026 – present',
-  role: '[fill in]',
+  role: 'Full-Stack Developer',
   category: 'Full-Stack',
   stack: [
     'Next.js 16',
@@ -29,7 +29,7 @@ export const quicknote: CaseStudy = {
     'Fans usually spread their activity across several apps: one to log what they watched, one for news and release dates, and general social networks to talk about it. QuickNote brings tracking, reviewing, discovery and discussion into one place, with a catalogue tuned to Indian cinema and streaming platforms.',
 
   whyIBuiltIt:
-    '[fill in your own motivation]. The design focuses on three things: running reliably on a small budget, strong SEO so public pages appear in search results, and security from day one.',
+    'The design focuses on three things: running reliably on a small budget, strong SEO so public pages appear in search results, and security from day one.',
 
   technicalRequirements: [
     'Accounts: email sign-up with a verification code, Google sign-in, password reset and bot protection',
@@ -246,7 +246,7 @@ export const quicknote: CaseStudy = {
     'Frontend: React Query caching, lazy-loaded components, server-drawn skeletons, a preloaded font and CDN images',
   ],
 
-  lessonsLearned: ['[fill in]'],
+  lessonsLearned: [],
 
   futureImprovements: [
     'One shared validation layer for all endpoints (Zod)',

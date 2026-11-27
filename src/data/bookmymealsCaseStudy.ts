@@ -7,7 +7,7 @@ export const bookmymeals: CaseStudy = {
   title: 'BookMyMeals',
   subtitle: 'Monthly meal subscriptions from local mess and tiffin kitchens',
   period: 'Oct – Nov 2026',
-  role: '[fill in]',
+  role: 'Full-Stack Developer',
   category: 'Full-Stack',
   stack: [
     'React 19',
