@@ -1,5 +1,5 @@
 import { Meta } from '@/components/Meta'
-import { ProjectCard, projectOrder } from '@/pages/Home'
+import { FeaturedProject, ProjectCard, projectOrder } from '@/pages/Home'
 import { projects } from '@/data/site'
 import { profile } from '@/data/profile'
 import type { Project } from '@/types'
@@ -24,9 +24,15 @@ export default function Projects() {
           <p className="mt-4 text-lg text-neutral-500">A few products I&apos;ve built and shipped end-to-end.</p>
         </header>
 
-        <div className="mt-10 grid grid-cols-1 gap-x-6 gap-y-14 md:grid-cols-2">
-          {ordered.map((p, i) => (
-            <ProjectCard key={p.slug} p={p} index={i + 1} />
+        {/* Same layout as the home page: one featured card, the rest two per row. */}
+        {ordered[0] && (
+          <div className="mt-10">
+            <FeaturedProject p={ordered[0]} />
+          </div>
+        )}
+        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-6">
+          {ordered.slice(1).map((p, i) => (
+            <ProjectCard key={p.slug} p={p} index={i + 2} />
           ))}
         </div>
 

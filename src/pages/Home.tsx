@@ -391,7 +391,7 @@ function ReadMore({ p }: { p: Project }) {
 }
 
 /* Big card: screenshot on the left, details on the right (stacked on mobile). */
-function FeaturedProject({ p }: { p: Project }) {
+export function FeaturedProject({ p }: { p: Project }) {
   return (
     <article className="group grid gap-6 rounded-3xl border border-neutral-200 bg-neutral-50 p-3 md:grid-cols-[1.35fr_1fr] md:items-center md:p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
       <Cover p={p} index={1} className="aspect-[16/10]" />
