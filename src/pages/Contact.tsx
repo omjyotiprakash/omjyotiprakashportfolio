@@ -95,19 +95,18 @@ export default function Contact() {
 
       <main className="mx-auto w-full max-w-3xl px-4 pt-14 pb-28 md:px-6 md:pt-20 lg:px-0">
         <header className="border-b border-neutral-200 pb-10 dark:border-neutral-800">
-          <h1 className="font-serif text-6xl leading-none italic sm:text-7xl">Contact</h1>
-          <p className="mt-4 text-lg text-neutral-500">Have something in mind? Let&apos;s talk.</p>
+          <h1 className="font-serif text-6xl leading-none italic sm:text-7xl">Say Hello</h1>
+          <p className="mt-4 text-lg text-neutral-500">Roles, freelance builds or a quick question, my inbox is open.</p>
         </header>
 
         <section className="mt-6 rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-10 dark:border-neutral-800 dark:bg-neutral-900">
           <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.2em] text-neutral-500 uppercase">
             <span className="size-2 rounded-full bg-emerald-500" />
-            Get in touch
+            Inbox open
           </p>
-          <h2 className="mt-4 font-sans text-3xl font-bold tracking-tight not-italic sm:text-4xl">Send me a message</h2>
+          <h2 className="mt-4 font-sans text-3xl font-bold tracking-tight not-italic sm:text-4xl">Let&apos;s build something useful</h2>
           <p className="mt-3 max-w-xl text-[15px] leading-7 text-neutral-500 dark:text-neutral-400">
-            Have a project in mind or just want to say hello? Fill out the form below and I&apos;ll get back to you
-            soon.
+            Share a few details about what you&apos;re working on. I usually reply within a day.
           </p>
 
           {sent ? (
@@ -138,7 +137,7 @@ export default function Contact() {
                     className={inputCls}
                     value={f.name}
                     onChange={set('name')}
-                    placeholder="Your full name"
+                    placeholder="What should I call you?"
                     autoComplete="name"
                     maxLength={80}
                     aria-invalid={Boolean(errors.name)}
@@ -149,7 +148,7 @@ export default function Contact() {
                     className={inputCls}
                     value={f.phone}
                     onChange={set('phone')}
-                    placeholder="+91 98765 43210"
+                    placeholder="Number with country code"
                     type="tel"
                     autoComplete="tel"
                     inputMode="tel"
@@ -164,7 +163,7 @@ export default function Contact() {
                   className={inputCls}
                   value={f.email}
                   onChange={set('email')}
-                  placeholder="you@example.com"
+                  placeholder="Where should I reply?"
                   type="email"
                   autoComplete="email"
                   maxLength={120}
@@ -186,7 +185,7 @@ export default function Contact() {
                   className={cn(inputCls, 'h-auto min-h-40 resize-y py-4 leading-6')}
                   value={f.message}
                   onChange={set('message')}
-                  placeholder="Tell me about your project, idea, or just say hello..."
+                  placeholder="What are you building, and where could I help?"
                   rows={6}
                   aria-invalid={Boolean(errors.message)}
                 />
@@ -196,7 +195,7 @@ export default function Contact() {
                 type="submit"
                 className="group flex h-14 w-full items-center justify-between rounded-xl bg-neutral-900 px-6 text-[15px] font-medium text-white transition-all hover:bg-neutral-800 active:translate-y-px dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100"
               >
-                Send Message
+                Write the email
                 <ArrowUpRight className="size-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
             </form>

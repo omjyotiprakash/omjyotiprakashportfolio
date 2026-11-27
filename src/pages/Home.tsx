@@ -52,7 +52,7 @@ export default function Home() {
         <EducationSection />
         <GithubActivity
           user={profile.githubUsername}
-          title={<SectionTitle icon={<SocialGlyph icon="github" />}>Github Activity</SectionTitle>}
+          title={<SectionTitle icon={<SocialGlyph icon="github" />}>Commit Log</SectionTitle>}
         />
         <WritingSection />
         <Tools />
@@ -139,13 +139,13 @@ function Hero() {
           </div>
         </div>
 
-        {/* Desktop: HIRE ME scribble */}
+        {/* Desktop: handwritten call-to-action */}
         <div className="absolute -bottom-5 -left-30 z-30 hidden -rotate-12 flex-col items-center lg:flex">
           <a
             href={`mailto:${site.email}`}
             className="hire-me-shake font-hand text-2xl text-muted-foreground hover:text-accent-foreground"
           >
-            HIRE ME
+            let&apos;s build!
           </a>
           <ScribbleArrow className="text-muted-foreground" />
         </div>
@@ -167,7 +167,7 @@ function Hero() {
           <VerifiedBadge />
         </div>
         <p className="my-2 text-center text-sm text-neutral-500 md:text-left md:text-xl">
-          I&apos;m a
+          Mostly a
           <span className="relative mx-2 border border-blue-600 px-1 py-0.5 text-foreground">
             <span className="absolute -top-0.5 -left-0.5 size-1 bg-blue-500" />
             <span className="absolute -top-0.5 -right-0.5 size-1 bg-blue-500" />
@@ -175,7 +175,7 @@ function Hero() {
             <span className="absolute -right-0.5 -bottom-0.5 size-1 bg-blue-500" />
             {profile.primaryRole}
           </span>
-          &amp; <RotatingRole />
+          sometimes a <RotatingRole />
         </p>
         <p className="my-2 text-center text-sm md:text-left md:text-base">{profile.tagline}</p>
         <div className="mx-auto my-3 flex w-fit items-center justify-center gap-2 md:mx-0 md:justify-start">
@@ -223,7 +223,7 @@ function TechStack() {
   const list = [...profile.techStack, ...profile.techStack]
   return (
     <section className="mx-auto w-full max-w-3xl">
-      <SectionTitle icon={<Cpu />}>Tech Stack</SectionTitle>
+      <SectionTitle icon={<Cpu />}>Stack I Trust</SectionTitle>
       <div className="marquee-pause group relative w-full overflow-hidden py-8">
         <div className="animate-marquee flex w-max items-center gap-3">
           {list.map((t, i) => (
@@ -455,9 +455,9 @@ function ProjectsSection() {
     <section className="mx-auto w-full max-w-3xl">
       <div className="flex items-end justify-between">
         <SectionTitle icon={<FolderGit2 />} className="mt-2">
-          Projects
+          Selected Work
         </SectionTitle>
-        <p className="text-sm text-neutral-500">Things I&apos;ve built end-to-end</p>
+        <p className="text-sm text-neutral-500">Shipped, used, still improving</p>
       </div>
       <div className="mt-6">
         <FeaturedProject p={first} />
@@ -469,7 +469,7 @@ function ProjectsSection() {
       </div>
       <div className="mt-7 flex justify-center">
         <Link to="/projects" className={cn(outlineButton, 'my-5')}>
-          Show all projects
+          Browse every project
         </Link>
       </div>
     </section>
@@ -481,7 +481,7 @@ function ProjectsSection() {
 function ExperienceSection() {
   return (
     <Timeline
-      title="Experience"
+      title="Where I&apos;ve Worked"
       icon={<Briefcase />}
       items={experience.filter((e) => e.type === 'internship' || e.type === 'project')}
     />
@@ -491,7 +491,7 @@ function ExperienceSection() {
 function EducationSection() {
   return (
     <Timeline
-      title="Education"
+      title="Where I Learned"
       icon={<GraduationCap />}
       items={experience.filter((e) => e.type === 'education' || e.type === 'course')}
     />
@@ -606,7 +606,7 @@ function Timeline({ title, icon, items }: { title: string; icon: ReactNode; item
 function WritingSection() {
   return (
     <section className="mx-auto mt-10 w-full max-w-3xl">
-      <SectionTitle icon={<BookOpenText />}>Writing</SectionTitle>
+      <SectionTitle icon={<BookOpenText />}>Notes &amp; Essays</SectionTitle>
       <div className="flex flex-col gap-10 md:gap-0">
         {articles.slice(0, 3).map((a) => (
           <Link
@@ -627,7 +627,7 @@ function WritingSection() {
               </p>
             </div>
             <div className="flex shrink-0 items-center gap-1 text-xs text-neutral-500 transition-colors group-hover:text-foreground sm:text-sm">
-              <span className="whitespace-nowrap">Read More</span>
+              <span className="whitespace-nowrap">Read note</span>
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </div>
           </Link>
@@ -635,7 +635,7 @@ function WritingSection() {
       </div>
       <div className="mt-7 flex justify-center">
         <Link to="/writing" className={cn(outlineButton, 'my-5')}>
-          Show all writing
+          All notes
         </Link>
       </div>
     </section>
@@ -656,8 +656,8 @@ function Tools() {
   return (
     <section className="mx-auto my-10 mb-20 w-full max-w-3xl">
       <div className="flex items-end justify-between">
-        <h2 className="mt-7 font-serif text-3xl font-semibold italic sm:text-4xl">Tools</h2>
-        <p className="mt-2 text-base text-neutral-500">What I make things in</p>
+        <h2 className="mt-7 font-serif text-3xl font-semibold italic sm:text-4xl">Daily Drivers</h2>
+        <p className="mt-2 text-base text-neutral-500">The apps behind the work</p>
       </div>
       <div
         className="mt-12 flex flex-wrap items-end justify-center gap-x-4 gap-y-6 sm:gap-x-5"
@@ -713,7 +713,7 @@ function Tools() {
 function LinkGroup({ title, links }: (typeof profile.linkGroups)[number]) {
   return (
     <section className="mx-auto w-full max-w-3xl">
-      <SectionTitle icon={title === 'Personal' ? <UserRound /> : title === 'Development' ? <Wrench /> : <Compass />}>
+      <SectionTitle icon={title === 'Beyond the Code' ? <UserRound /> : title === 'Behind the Code' ? <Wrench /> : <Compass />}>
         {title}
       </SectionTitle>
       <div className="my-5 flex flex-col gap-3">

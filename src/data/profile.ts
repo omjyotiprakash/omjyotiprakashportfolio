@@ -26,7 +26,7 @@ export const profile = {
 
   githubUsername: 'omjyotiprakash',
 
-  /* Icon row under the hero + "Elsewhere" in the footer.
+  /* Icon row under the hero + "Find me on" in the footer.
      Supported `icon` values: github, linkedin, x, youtube, instagram, medium, email. */
   socials: [
     { label: 'GitHub', icon: 'github', href: 'https://github.com/omjyotiprakash' },
@@ -34,7 +34,7 @@ export const profile = {
     { label: 'Email', icon: 'email', href: 'mailto:omjyotiprakash4@gmail.com' },
   ] as { label: string; icon: SocialIcon; href: string }[],
 
-  /* Scrolling "Tech Stack" strip. `slug` is a https://simpleicons.org slug;
+  /* Scrolling "Stack I Trust" strip. `slug` is a https://simpleicons.org slug;
      `invertInDark` flips black logos to white on the dark theme. */
   techStack: [
     { name: 'React', slug: 'react' },
@@ -49,7 +49,7 @@ export const profile = {
     { name: 'Vite', slug: 'vite' },
   ],
 
-  /* "Tools — What I make things in": app-icon tiles.
+  /* "Daily Drivers": app-icon tiles.
      `slug` is a https://simpleicons.org slug, `bg` the tile colour, `fg` the logo colour. */
   tools: [
     { name: 'GitHub', slug: 'github', bg: '#181717', fg: '#ffffff' },
@@ -65,7 +65,7 @@ export const profile = {
   /* Link-card groups near the bottom of the home page. */
   linkGroups: [
     {
-      title: 'Development',
+      title: 'Behind the Code',
       links: [
         { title: 'Engineering', description: 'How I think about architecture, trade-offs and systems.', to: '/engineering' },
         { title: 'Lab', description: 'Interactive tools and experiments built along the way.', to: '/lab' },
@@ -73,7 +73,7 @@ export const profile = {
       ],
     },
     {
-      title: 'Personal',
+      title: 'Beyond the Code',
       links: [
         { title: 'About', description: 'The longer story — education, journey and values.', to: '/about' },
         { title: 'Now', description: 'What I am learning, reading and exploring right now.', to: '/now' },

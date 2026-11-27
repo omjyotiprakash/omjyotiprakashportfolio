@@ -110,25 +110,22 @@ export default function About() {
 
           {/* Sidebar Factsheet & Portrait */}
           <aside className="space-y-8">
-            {/* Portrait */}
-            <figure className="group overflow-hidden rounded-2xl border border-border bg-card p-3 shadow-sm">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl">
-                <img
-                  src="/images/portrait.jpg"
-                  alt="Om Jyoti Prakash"
-                  loading="lazy"
-                  className="absolute inset-0 size-full object-cover object-[center_30%] transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/10 to-transparent" />
-                <figcaption className="absolute inset-x-0 bottom-0 p-5 text-white">
-                  <p className="font-serif text-3xl leading-none italic">Om Jyoti Prakash</p>
-                  <p className="mt-2 text-xs text-white/75">Software Engineer · Full-Stack Developer</p>
-                  <span className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 font-mono text-[0.6875rem] text-white/85 backdrop-blur">
-                    <MapPin className="size-3" />
-                    Odisha, India
-                  </span>
-                </figcaption>
-              </div>
+            {/* Portrait — round photo with name, role and location */}
+            <figure className="flex flex-col items-center rounded-2xl border border-border bg-card px-6 py-8 text-center shadow-sm">
+              <img
+                src="/images/portrait.jpg"
+                alt="Om Jyoti Prakash"
+                loading="lazy"
+                className="size-40 rounded-full object-cover object-[center_35%] shadow-xl ring-4 ring-background"
+              />
+              <figcaption className="mt-5">
+                <p className="font-serif text-2xl italic">Om Jyoti Prakash</p>
+                <p className="mt-1 text-xs text-muted-foreground">Software Engineer · Full-Stack Developer</p>
+                <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border bg-background px-3 py-1 font-mono text-[0.6875rem] text-muted-foreground">
+                  <MapPin className="size-3" />
+                  Odisha, India
+                </span>
+              </figcaption>
             </figure>
 
             {/* Quick Facts Card */}

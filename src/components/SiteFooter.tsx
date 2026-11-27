@@ -23,17 +23,17 @@ export function SiteFooter() {
       <section className="mx-auto w-full max-w-3xl px-5 pt-16 pb-8 sm:pt-24">
         <div className="flex flex-col justify-between gap-10 md:flex-row md:items-end">
           <div>
-            <p className="mb-5 font-mono text-xs tracking-[0.2em] text-neutral-500 uppercase">Have a project in mind?</p>
+            <p className="mb-5 font-mono text-xs tracking-[0.2em] text-neutral-500 uppercase">Got an idea worth building?</p>
             <Link
               to="/contact"
               className="group inline-flex shrink-0 items-start gap-2 text-5xl leading-none tracking-tight sm:text-7xl"
             >
-              Let&apos;s talk
+              Say hello
               <ArrowUpRight className="size-8 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 sm:size-12" strokeWidth={1.5} />
             </Link>
           </div>
           <p className="max-w-3xs text-sm leading-6 text-neutral-500">
-            Building software for the web, exploring ideas, and figuring things out along the way.
+            Full-stack developer from Odisha, turning messy real-world problems into calm, reliable software.
           </p>
         </div>
 
@@ -41,7 +41,7 @@ export function SiteFooter() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <p className="mb-4 font-mono text-xs tracking-widest text-neutral-500 uppercase">Explore</p>
+            <p className="mb-4 font-mono text-xs tracking-widest text-neutral-500 uppercase">Pages</p>
             <nav className="flex flex-wrap gap-x-5 gap-y-3">
               {explore.map((l) => (
                 <Link
@@ -55,7 +55,7 @@ export function SiteFooter() {
             </nav>
           </div>
           <div className="sm:justify-self-end">
-            <p className="mb-4 font-mono text-xs tracking-widest text-neutral-500 uppercase">Elsewhere</p>
+            <p className="mb-4 font-mono text-xs tracking-widest text-neutral-500 uppercase">Find me on</p>
             <div className="grid grid-cols-5 items-center gap-4">
               {profile.socials.map((s) => (
                 <a
@@ -76,7 +76,7 @@ export function SiteFooter() {
 
         <div className="mt-12 flex flex-col gap-3 border-t border-neutral-200 pt-6 text-sm text-neutral-600 sm:flex-row sm:items-center sm:justify-between dark:border-neutral-800">
           <span>© {new Date().getFullYear()} {profile.displayName}. All rights reserved.</span>
-          <span>Designed &amp; built with intention.</span>
+          <span>Hand-built in Odisha with React &amp; Tailwind.</span>
         </div>
       </section>
     </footer>

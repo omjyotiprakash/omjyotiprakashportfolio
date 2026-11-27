@@ -2,8 +2,8 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, Star } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-/* GitHub section: title + "<user>'s proof of progress" on the left,
-   View Profile + yearly total on the right, then an animated heatmap
+/* GitHub section: title + "a year of commits from <user>" on the left,
+   Open GitHub + status on the right, then an animated heatmap
    (amber rings = days a new public repo was created) with a hover card. */
 
 type Day = { date: string; count: number; level: 0 | 1 | 2 | 3 | 4 }
@@ -156,10 +156,10 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(0,0,0,0.05)_1px,transparent_1px)] bg-[size:16px_16px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)] dark:bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)]" />
 
           <div className="relative">
-            {/* header row — matches "<user>'s proof of progress / View Profile / status" */}
+            {/* header row: intro line, GitHub link and live status */}
             <div className="flex items-start justify-between gap-4">
               <p className="text-base sm:text-lg">
-                <b>{user}</b>&apos;s proof of progress
+                A year of commits from <b>{user}</b>
               </p>
               <a
                 href={`https://github.com/${user}`}
@@ -168,7 +168,7 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
                 className="group relative inline-flex shrink-0 items-center gap-1 text-sm font-semibold sm:text-lg"
               >
                 <span className="relative">
-                  View Profile
+                  Open GitHub
                   <span className="absolute bottom-0 left-0 h-0.5 w-full origin-right scale-x-0 bg-current transition-transform duration-200 group-hover:origin-left group-hover:scale-x-100" />
                 </span>
                 <ArrowUpRight className="size-4" />

@@ -20,8 +20,8 @@ export default function Projects() {
 
       <main className="mx-auto w-full max-w-3xl px-4 pt-14 pb-28 md:px-6 md:pt-20 lg:px-0">
         <header className="border-b border-neutral-200 pb-10 dark:border-neutral-800">
-          <h1 className="font-serif text-6xl leading-none italic sm:text-7xl">Projects</h1>
-          <p className="mt-4 text-lg text-neutral-500">A few products I&apos;ve built and shipped end-to-end.</p>
+          <h1 className="font-serif text-6xl leading-none italic sm:text-7xl">Work</h1>
+          <p className="mt-4 text-lg text-neutral-500">Real products for real people, designed, built and deployed end to end.</p>
         </header>
 
         {/* Same layout as the home page: one featured card, the rest two per row. */}
