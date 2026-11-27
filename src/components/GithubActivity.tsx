@@ -50,7 +50,7 @@ function useInView<T extends Element>() {
   return { ref, seen }
 }
 
-type Tip = { x: number; y: number; day: Day; repos: Repo[] }
+type Tip = { x: number; y: number; align: 'left' | 'center' | 'right'; day: Day; repos: Repo[] }
 
 export function GithubActivity({ user, title }: { user: string; title: ReactNode }) {
   const [days, setDays] = useState<Day[] | null>(null)
@@ -115,7 +115,10 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
     const box = wrap.current?.getBoundingClientRect()
     const cell = e.currentTarget.getBoundingClientRect()
     if (!box) return
-    setTip({ x: cell.left - box.left + cell.width / 2, y: cell.top - box.top, day, repos: reposByDay[day.date] ?? [] })
+    const x = cell.left - box.left + cell.width / 2
+    // Keep the hover card inside the card: open leftwards near the right edge, rightwards near the left edge.
+    const align = x > box.width - 150 ? 'right' : x < 150 ? 'left' : 'center'
+    setTip({ x, y: cell.top - box.top, align, day, repos: reposByDay[day.date] ?? [] })
   }
 
   // Status line (stands in for the "Offline in Cursor / Yesterday worked" line).
@@ -290,8 +293,17 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
             {tip && (
               <div
                 role="tooltip"
-                className="pointer-events-none absolute z-30 -translate-x-1/2 -translate-y-full rounded-lg bg-neutral-900 px-3 py-2 text-xs whitespace-nowrap text-white shadow-xl dark:bg-white dark:text-neutral-900"
-                style={{ left: tip.x, top: tip.y - 6 }}
+                className="pointer-events-none absolute z-30 rounded-lg bg-neutral-900 px-3 py-2 text-xs whitespace-nowrap text-white shadow-xl dark:bg-white dark:text-neutral-900"
+                style={{
+                  left: tip.x,
+                  top: tip.y - 6,
+                  transform:
+                    tip.align === 'right'
+                      ? 'translate(calc(-100% + 14px), -100%)'
+                      : tip.align === 'left'
+                        ? 'translate(-14px, -100%)'
+                        : 'translate(-50%, -100%)',
+                }}
               >
                 <p>
                   <b>{plural(tip.day.count, 'contribution')}</b>
