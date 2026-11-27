@@ -1,297 +1,209 @@
-import { useState } from 'react'
-import {
-  MapPin,
-  Copy,
-  Check,
-  Send,
-  ArrowUpRight,
-} from 'lucide-react'
-import { GithubIcon, LinkedinIcon } from '@/components/Icons'
-import { site } from '@/data/site'
+import { useState, type ReactNode } from 'react'
+import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, Phone, UserRound } from 'lucide-react'
 import { Meta } from '@/components/Meta'
-import { toast } from 'sonner'
+import { QuoteCard } from '@/components/QuoteCard'
+import { site } from '@/data/site'
+import { cn } from '@/lib/utils'
+
+/* Contact page. Sending opens the visitor's email app with everything they
+   typed (a mailto link) — there is no server, so nothing is stored. */
+
+const MAX = 1000
+
+type Fields = { name: string; phone: string; email: string; message: string }
+type Errors = Partial<Record<keyof Fields, string>>
+
+function validate(f: Fields): Errors {
+  const e: Errors = {}
+  if (f.name.trim().length < 2) e.name = 'Please enter your name.'
+  const digits = f.phone.replace(/[^\d]/g, '')
+  if (digits.length < 7 || digits.length > 15 || !/^\+?[\d\s()-]+$/.test(f.phone.trim())) e.phone = 'Enter a valid phone number.'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Enter a valid email address.'
+  if (f.message.trim().length < 10) e.message = 'Tell me a little more (at least 10 characters).'
+  return e
+}
+
+const fieldBox =
+  'flex items-center gap-3 rounded-xl border bg-neutral-50 px-4 transition-colors focus-within:border-neutral-400 focus-within:ring-2 focus-within:ring-neutral-900/5 dark:bg-neutral-800/60 dark:focus-within:border-neutral-500 dark:focus-within:ring-white/5'
+
+function Field({
+  label,
+  error,
+  icon,
+  right,
+  children,
+}: {
+  label: string
+  error?: string
+  icon: ReactNode
+  right?: ReactNode
+  children: ReactNode
+}) {
+  return (
+    <label className="block">
+      <span className="mb-2 flex items-center justify-between text-sm font-semibold">
+        <span>
+          {label} <span className="text-red-500">*</span>
+        </span>
+        {right}
+      </span>
+      <span
+        className={cn(
+          fieldBox,
+          error ? 'border-red-500/70' : 'border-neutral-200 dark:border-neutral-700/70',
+        )}
+      >
+        <span className="shrink-0 self-start pt-[17px] text-neutral-400 [&>svg]:size-4">{icon}</span>
+        {children}
+      </span>
+      {error && <span className="mt-1.5 block text-xs text-red-500">{error}</span>}
+    </label>
+  )
+}
+
+const inputCls =
+  'h-14 w-full min-w-0 bg-transparent text-[15px] outline-none placeholder:text-neutral-400 dark:placeholder:text-neutral-500'
 
 export default function Contact() {
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
-  const [subject, setSubject] = useState('')
-  const [message, setMessage] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSent, setIsSent] = useState(false)
-  const [copiedEmail, setCopiedEmail] = useState(false)
-  const [formErrors, setFormErrors] = useState<Record<string, string>>({})
+  const [f, setF] = useState<Fields>({ name: '', phone: '', email: '', message: '' })
+  const [errors, setErrors] = useState<Errors>({})
+  const [sent, setSent] = useState(false)
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(site.email)
-      setCopiedEmail(true)
-      toast.success('Email copied to clipboard: ' + site.email)
-      setTimeout(() => setCopiedEmail(false), 2000)
-    } catch {
-      toast.error('Failed to copy email address')
-    }
+  const set = (k: keyof Fields) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const value = k === 'message' ? e.target.value.slice(0, MAX) : e.target.value
+    setF((prev) => ({ ...prev, [k]: value }))
+    if (errors[k]) setErrors((prev) => ({ ...prev, [k]: undefined }))
   }
 
-  const validate = () => {
-    const errors: Record<string, string> = {}
-    if (!name.trim()) errors.name = 'Please enter your name.'
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      errors.email = 'Please provide a valid email address.'
-    }
-    if (!subject.trim()) errors.subject = 'Please enter a subject.'
-    if (message.trim().length < 10) {
-      errors.message = 'Please write at least 10 characters so I know how to help.'
-    }
-    setFormErrors(errors)
-    return Object.keys(errors).length === 0
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
+  function onSubmit(e: React.FormEvent) {
     e.preventDefault()
-    if (!validate()) return
-
-    setIsSubmitting(true)
-
-    // Simulate sending with network delay, then offer fallback mailto
-    setTimeout(() => {
-      setIsSubmitting(false)
-      setIsSent(true)
-      toast.success('Message drafted! Opening email client...')
-
-      // Generate mailto link
-      const mailBody = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
-      const mailtoUrl = `mailto:${site.email}?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(mailBody)}`
-
-      window.location.href = mailtoUrl
-    }, 700)
+    const found = validate(f)
+    setErrors(found)
+    if (Object.keys(found).length) return
+    const subject = `Portfolio enquiry from ${f.name.trim()}`
+    const body = `${f.message.trim()}\n\n—\nName: ${f.name.trim()}\nPhone: ${f.phone.trim()}\nEmail: ${f.email.trim()}`
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    setSent(true)
   }
 
   return (
     <>
       <Meta
-        title="Contact Om Jyoti Prakash — Software Engineer"
-        description="Get in touch with Om Jyoti Prakash for full-time software engineering roles, internships, or select product development projects."
+        title="Contact — Om Jyoti Prakash"
+        description="Get in touch with Om Jyoti Prakash for full-stack roles, freelance projects or collaborations."
       />
 
-      <main className="mx-auto max-w-content px-gutter py-12 md:py-20">
-        {/* Header */}
-        <div className="border-b border-border pb-10">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">
-            Initiate Conversation
+      <main className="mx-auto w-full max-w-3xl px-4 pt-14 pb-28 md:px-6 md:pt-20 lg:px-0">
+        <header className="border-b border-neutral-200 pb-10 dark:border-neutral-800">
+          <h1 className="font-serif text-6xl leading-none italic sm:text-7xl">Contact</h1>
+          <p className="mt-4 text-lg text-neutral-500">Have something in mind? Let&apos;s talk.</p>
+        </header>
+
+        <section className="mt-6 rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-10 dark:border-neutral-800 dark:bg-neutral-900">
+          <p className="flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.2em] text-neutral-500 uppercase">
+            <span className="size-2 rounded-full bg-emerald-500" />
+            Get in touch
           </p>
-          <h1 className="mt-3 font-display text-[clamp(2.4rem,1.8rem+3vw,4.25rem)] text-foreground">
-            Get in Touch
-          </h1>
-          <p className="mt-3 max-w-2xl text-base text-muted-foreground leading-relaxed">
-            I am currently open to full-time junior and mid-level software engineering roles, internships, and selective product builds. Feel free to send a message or connect directly.
+          <h2 className="mt-4 font-sans text-3xl font-bold tracking-tight not-italic sm:text-4xl">Send me a message</h2>
+          <p className="mt-3 max-w-xl text-[15px] leading-7 text-neutral-500 dark:text-neutral-400">
+            Have a project in mind or just want to say hello? Fill out the form below and I&apos;ll get back to you
+            soon.
           </p>
-        </div>
 
-        {/* Two-Column Grid */}
-        <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-          {/* Left Column: Direct Info & Availability */}
-          <div className="space-y-8">
-            <div className="rounded-2xl border border-border bg-card p-6 md:p-8 space-y-6">
-              <h2 className="font-display text-xl text-foreground">
-                Direct Contact &amp; Profiles
-              </h2>
-
-              <div className="space-y-4 text-xs sm:text-sm">
-                <div>
-                  <span className="text-muted-foreground font-mono text-xs">Direct Email:</span>
-                  <div className="mt-1 flex items-center gap-2">
-                    <a
-                      href={`mailto:${site.email}`}
-                      className="font-medium text-foreground hover:text-primary transition-colors underline underline-offset-4 decoration-border hover:decoration-primary"
-                    >
-                      {site.email}
-                    </a>
-                    <button
-                      type="button"
-                      onClick={handleCopyEmail}
-                      className="inline-flex size-7 items-center justify-center rounded border border-border bg-secondary text-muted-foreground hover:text-foreground"
-                      title="Copy email address"
-                    >
-                      {copiedEmail ? (
-                        <Check className="size-3.5 text-emerald-500" />
-                      ) : (
-                        <Copy className="size-3.5" />
-                      )}
-                    </button>
-                  </div>
-                </div>
-
-                <div>
-                  <span className="text-muted-foreground font-mono text-xs">Physical Location:</span>
-                  <p className="mt-1 flex items-center gap-1.5 font-medium text-foreground">
-                    <MapPin className="size-4 text-primary" />
-                    <span>{site.location} (Open to remote roles &amp; relocation)</span>
-                  </p>
-                </div>
-
-                <div>
-                  <span className="text-muted-foreground font-mono text-xs">Profiles:</span>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    <a
-                      href={site.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-secondary/50 px-3 py-1.5 text-xs text-foreground hover:bg-secondary"
-                    >
-                      <GithubIcon className="size-3.5" />
-                      <span>GitHub</span>
-                      <ArrowUpRight className="size-3" />
-                    </a>
-                    <a
-                      href={site.linkedin}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-secondary/50 px-3 py-1.5 text-xs text-foreground hover:bg-secondary"
-                    >
-                      <LinkedinIcon className="size-3.5" />
-                      <span>LinkedIn</span>
-                      <ArrowUpRight className="size-3" />
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Opportunities Scope Box */}
-              <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 text-xs text-foreground/90 space-y-2">
-                <p className="font-semibold text-primary">
-                  Opportunities Welcomed:
-                </p>
-                <ul className="space-y-1.5 text-muted-foreground">
-                  <li>✔ Full-time Frontend, Backend, or Full-Stack Engineer roles</li>
-                  <li>✔ Software Engineering internships with real production scope</li>
-                  <li>✔ Architecture consulting or select freelance web builds</li>
-                </ul>
-              </div>
+          {sent ? (
+            <div className="mt-8 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 p-6">
+              <p className="flex items-center gap-2 font-semibold">
+                <CheckCircle2 className="size-5 text-emerald-500" /> Your email app should be open now
+              </p>
+              <p className="mt-2 text-sm leading-6 text-neutral-500 dark:text-neutral-400">
+                Your message is ready to send from there. If nothing opened, write to me directly at{' '}
+                <a href={`mailto:${site.email}`} className="font-medium text-foreground underline underline-offset-2">
+                  {site.email}
+                </a>
+                .
+              </p>
+              <button
+                type="button"
+                onClick={() => setSent(false)}
+                className="mt-4 text-sm font-medium text-neutral-500 underline-offset-2 hover:text-foreground hover:underline"
+              >
+                Edit message
+              </button>
             </div>
-          </div>
-
-          {/* Right Column: Contact Form */}
-          <div className="rounded-2xl border border-border bg-card p-6 md:p-8">
-            <h2 className="font-display text-xl text-foreground">
-              Send a Direct Message
-            </h2>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Fill out the form below; the message will also be handed to your default email client for your records.
-            </p>
-
-            {isSent ? (
-              <div className="mt-8 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-6 text-center space-y-4">
-                <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-500">
-                  <Check className="size-6" />
-                </div>
-                <h3 className="font-display text-lg text-foreground font-semibold">
-                  Thank You for Reaching Out
-                </h3>
-                <p className="text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
-                  Your email client has been prepared with your message. If it didn't open automatically, write directly to <a href={`mailto:${site.email}`} className="text-primary underline">{site.email}</a>.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setIsSent(false)}
-                  className="inline-flex rounded-full border border-border px-4 py-1.5 font-label text-xs hover:bg-secondary"
-                >
-                  Send another message
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label htmlFor="contact-name" className="font-mono text-xs text-muted-foreground">
-                      Your Name *
-                    </label>
-                    <input
-                      id="contact-name"
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Sarah Jenkins"
-                      className="mt-1 h-11 w-full rounded-lg border border-border bg-secondary/30 px-3 text-xs text-foreground outline-none focus:border-primary"
-                    />
-                    {formErrors.name && (
-                      <p className="mt-1 text-[0.6875rem] text-rose-500">{formErrors.name}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <label htmlFor="contact-email" className="font-mono text-xs text-muted-foreground">
-                      Your Email *
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="e.g. sarah@company.com"
-                      className="mt-1 h-11 w-full rounded-lg border border-border bg-secondary/30 px-3 text-xs text-foreground outline-none focus:border-primary"
-                    />
-                    {formErrors.email && (
-                      <p className="mt-1 text-[0.6875rem] text-rose-500">{formErrors.email}</p>
-                    )}
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="contact-subject" className="font-mono text-xs text-muted-foreground">
-                    Subject *
-                  </label>
+          ) : (
+            <form onSubmit={onSubmit} noValidate className="mt-8 space-y-6">
+              <div className="grid gap-6 sm:grid-cols-2">
+                <Field label="Name" error={errors.name} icon={<UserRound />}>
                   <input
-                    id="contact-subject"
-                    type="text"
-                    value={subject}
-                    onChange={(e) => setSubject(e.target.value)}
-                    placeholder="e.g. Full-Stack Engineer Role / Project Discussion"
-                    className="mt-1 h-11 w-full rounded-lg border border-border bg-secondary/30 px-3 text-xs text-foreground outline-none focus:border-primary"
+                    className={inputCls}
+                    value={f.name}
+                    onChange={set('name')}
+                    placeholder="Your full name"
+                    autoComplete="name"
+                    maxLength={80}
+                    aria-invalid={Boolean(errors.name)}
                   />
-                  {formErrors.subject && (
-                    <p className="mt-1 text-[0.6875rem] text-rose-500">{formErrors.subject}</p>
-                  )}
-                </div>
-
-                <div>
-                  <label htmlFor="contact-message" className="font-mono text-xs text-muted-foreground">
-                    Message *
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    rows={5}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tell me about the role, team, project, or what you'd like to discuss..."
-                    className="mt-1 w-full rounded-lg border border-border bg-secondary/30 p-3 text-xs text-foreground outline-none focus:border-primary leading-relaxed"
+                </Field>
+                <Field label="Phone" error={errors.phone} icon={<Phone />}>
+                  <input
+                    className={inputCls}
+                    value={f.phone}
+                    onChange={set('phone')}
+                    placeholder="+91 98765 43210"
+                    type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    maxLength={20}
+                    aria-invalid={Boolean(errors.phone)}
                   />
-                  {formErrors.message && (
-                    <p className="mt-1 text-[0.6875rem] text-rose-500">{formErrors.message}</p>
-                  )}
-                </div>
+                </Field>
+              </div>
 
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-foreground font-label text-xs font-semibold text-background transition-all hover:bg-primary disabled:opacity-50"
-                  >
-                    {isSubmitting ? (
-                      <span>Sending...</span>
-                    ) : (
-                      <>
-                        <Send className="size-3.5" />
-                        <span>Send Message</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              </form>
-            )}
-          </div>
-        </div>
+              <Field label="Email" error={errors.email} icon={<Mail />}>
+                <input
+                  className={inputCls}
+                  value={f.email}
+                  onChange={set('email')}
+                  placeholder="you@example.com"
+                  type="email"
+                  autoComplete="email"
+                  maxLength={120}
+                  aria-invalid={Boolean(errors.email)}
+                />
+              </Field>
+
+              <Field
+                label="Message"
+                error={errors.message}
+                icon={<MessageCircle />}
+                right={
+                  <span className="text-xs font-normal text-neutral-500 tabular-nums">
+                    {f.message.length}/{MAX}
+                  </span>
+                }
+              >
+                <textarea
+                  className={cn(inputCls, 'h-auto min-h-40 resize-y py-4 leading-6')}
+                  value={f.message}
+                  onChange={set('message')}
+                  placeholder="Tell me about your project, idea, or just say hello..."
+                  rows={6}
+                  aria-invalid={Boolean(errors.message)}
+                />
+              </Field>
+
+              <button
+                type="submit"
+                className="group flex h-14 w-full items-center justify-between rounded-xl bg-neutral-900 px-6 text-[15px] font-medium text-white transition-all hover:bg-neutral-800 active:translate-y-px dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100"
+              >
+                Send Message
+                <ArrowUpRight className="size-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </button>
+            </form>
+          )}
+        </section>
+
+        <QuoteCard className="mt-20" />
       </main>
     </>
   )
