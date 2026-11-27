@@ -124,7 +124,22 @@ function Hero() {
       <div className="relative">
         <div className="relative z-0 mx-auto my-5 h-42 w-full overflow-hidden rounded-2xl shadow-xl sm:h-72 md:h-80">
           {profile.banner && banner.ok ? (
-            <img src={profile.banner} alt="" onError={banner.onError} style={{ objectPosition: profile.bannerPosition }} className="absolute inset-0 size-full object-cover" />
+            /\.(mp4|webm)$/i.test(profile.banner) ? (
+              <video
+                src={profile.banner}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-hidden="true"
+                onError={banner.onError}
+                style={{ objectPosition: profile.bannerPosition }}
+                className="absolute inset-0 size-full object-cover"
+              />
+            ) : (
+              <img src={profile.banner} alt="" onError={banner.onError} style={{ objectPosition: profile.bannerPosition }} className="absolute inset-0 size-full object-cover" />
+            )
           ) : (
             <CodeBanner name={profile.displayName} />
           )}

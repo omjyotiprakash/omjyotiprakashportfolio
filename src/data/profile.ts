@@ -4,10 +4,11 @@
 export const profile = {
   /* Drop your own files into /public/images with these names.
      Until they exist, a neutral banner and your initials are shown. */
-  /* Hero banner: NASA/JWST "Cosmic Cliffs" (public domain). Leave '' for the animated code-editor banner. */
-  banner: '/images/banner.jpg',
+  /* Hero banner: an image (.jpg/.png/.webp) or a looping video (.mp4/.webm, plays muted).
+     Leave '' for the animated code-editor banner. */
+  banner: '/images/gif.mp4',
   /* Which part of the banner stays visible when it is cropped (CSS object-position). */
-  bannerPosition: 'center 35%',
+  bannerPosition: 'center 40%',
   avatar: '/images/avatar.jpg',
   initials: 'OJP',
 
