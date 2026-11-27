@@ -159,8 +159,8 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
       >
         <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-white p-5 sm:p-6 dark:bg-neutral-950">
           {/* ambient glow + dot texture */}
-          <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-indigo-500/15 blur-3xl dark:bg-indigo-500/20" />
-          <div className="pointer-events-none absolute -bottom-28 -left-20 size-64 rounded-full bg-amber-400/10 blur-3xl" />
+          <div className="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-[radial-gradient(closest-side,rgb(99_102_241/0.15),transparent)] dark:bg-[radial-gradient(closest-side,rgb(99_102_241/0.2),transparent)]" />
+          <div className="pointer-events-none absolute -bottom-28 -left-20 size-64 rounded-full bg-[radial-gradient(closest-side,rgb(251_191_36/0.1),transparent)]" />
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(0,0,0,0.05)_1px,transparent_1px)] bg-[size:16px_16px] [mask-image:linear-gradient(to_bottom,black,transparent_70%)] dark:bg-[radial-gradient(rgba(255,255,255,0.05)_1px,transparent_1px)]" />
 
           <div className="relative">

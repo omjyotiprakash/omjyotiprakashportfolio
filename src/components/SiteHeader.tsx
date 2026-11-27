@@ -146,7 +146,7 @@ export function SiteHeader() {
               <Brand />
             </div>
 
-            <nav aria-label="Mobile navigation" className="flex flex-1 flex-col overflow-y-auto px-4 py-4">
+            <nav aria-label="Mobile navigation" data-lenis-prevent className="flex flex-1 flex-col overflow-y-auto px-4 py-4">
               <div className="space-y-1">
                 {navLinks.map((l, i) => (
                   <SheetClose asChild key={l.to}>

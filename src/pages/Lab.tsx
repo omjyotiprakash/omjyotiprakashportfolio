@@ -310,7 +310,7 @@ export default function Lab() {
                   </span>
                 </div>
 
-                <div className="mt-4 max-h-96 overflow-y-auto font-mono text-xs leading-relaxed text-[#c9d1d9]">
+                <div data-lenis-prevent className="mt-4 max-h-96 overflow-y-auto font-mono text-xs leading-relaxed text-[#c9d1d9]">
                   <pre>{JSON.stringify(apiResponse, null, 2)}</pre>
                 </div>
               </div>

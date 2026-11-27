@@ -118,19 +118,18 @@
   }
 }
 
-/* Status dot: a lit bead with a slow, soft halo — breathes instead of pinging. */
+/* Status dot: a lit bead with a slow, soft halo — breathes instead of pinging.
+   The halo animates only transform/opacity, so it runs on the compositor without repaints. */
 @keyframes live-breathe {
   0%,
   100% {
-    box-shadow:
-      0 0 0 1px color-mix(in oklab, currentColor 22%, transparent),
-      0 0 4px 0 color-mix(in oklab, currentColor 40%, transparent);
+    opacity: 0.35;
+    transform: scale(1);
   }
 
   50% {
-    box-shadow:
-      0 0 0 4px color-mix(in oklab, currentColor 10%, transparent),
-      0 0 12px 2px color-mix(in oklab, currentColor 50%, transparent);
+    opacity: 0.8;
+    transform: scale(2.1);
   }
 }
 
@@ -148,13 +147,31 @@
 
 @layer components {
   .live-dot {
+    position: relative;
     display: inline-block;
     flex-shrink: 0;
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 9999px;
-    background: radial-gradient(circle at 35% 30%, color-mix(in oklab, currentColor 45%, white) 0%, currentColor 65%);
+  }
+
+  /* ::before is the halo, ::after the bead painted on top of it. */
+  .live-dot::before,
+  .live-dot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .live-dot::before {
+    background: radial-gradient(closest-side, color-mix(in oklab, currentColor 55%, transparent), transparent);
     animation: live-breathe 2.8s var(--ease-water) infinite;
+  }
+
+  .live-dot::after {
+    background: radial-gradient(circle at 35% 30%, color-mix(in oklab, currentColor 45%, white) 0%, currentColor 65%);
+    box-shadow: 0 0 4px color-mix(in oklab, currentColor 45%, transparent);
   }
 
   .sheen {

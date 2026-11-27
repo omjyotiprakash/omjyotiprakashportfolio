@@ -106,7 +106,7 @@ export function Dock() {
       <nav
         aria-label="Main navigation"
         onMouseLeave={() => setHoverIdx(null)}
-        className="fixed bottom-4 left-1/2 z-[999] flex h-14 w-max -translate-x-1/2 scale-[0.85] items-center gap-3 rounded-3xl bg-white/90 p-2 text-neutral-900 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.25)] ring ring-neutral-200 backdrop-blur-xl md:bottom-8 md:scale-100 dark:bg-neutral-900/90 dark:text-neutral-100 dark:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] dark:ring-white/10"
+        className="fixed bottom-4 left-1/2 z-[999] flex h-14 w-max -translate-x-1/2 scale-[0.85] items-center gap-3 rounded-3xl bg-white/95 p-2 text-neutral-900 shadow-[0_12px_32px_-12px_rgba(0,0,0,0.25)] ring ring-neutral-200 md:bottom-8 md:scale-100 dark:bg-neutral-900/95 dark:text-neutral-100 dark:shadow-[0_12px_40px_-12px_rgba(0,0,0,0.8)] dark:ring-white/10"
       >
         <div className="flex items-center gap-3">
           {items.map(({ to, label, icon: Icon }, i) => {
@@ -144,17 +144,25 @@ export function Dock() {
 function ScrollProgress() {
   const bar = useRef<HTMLDivElement>(null)
   useEffect(() => {
+    // Measure the page height only when it changes, so scrolling never forces a layout read.
+    let max = 0
+    const measure = () => {
+      max = document.documentElement.scrollHeight - window.innerHeight
+      update()
+    }
     const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight
-      const p = max > 0 ? window.scrollY / max : 0
+      const p = max > 0 ? Math.min(1, window.scrollY / max) : 0
       if (bar.current) bar.current.style.transform = `scaleX(${p})`
     }
-    update()
+    const ro = new ResizeObserver(measure)
+    ro.observe(document.documentElement)
+    measure()
     window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
+    window.addEventListener('resize', measure)
     return () => {
+      ro.disconnect()
       window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
+      window.removeEventListener('resize', measure)
     }
   }, [])
   return (

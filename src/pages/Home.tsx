@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import {
   ArrowRight,
@@ -97,6 +97,37 @@ function StatusBadge() {
   )
 }
 
+/* Looping muted banner video that pauses once scrolled out of view,
+   so it is not decoding frames while the rest of the page scrolls. */
+function BannerVideo({ src, onError }: { src: string; onError: () => void }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => {})
+      else v.pause()
+    })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <video
+      ref={ref}
+      src={src}
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+      aria-hidden="true"
+      onError={onError}
+      style={{ objectPosition: profile.bannerPosition }}
+      className="absolute inset-0 size-full object-cover"
+    />
+  )
+}
+
 function RotatingRole() {
   const roles = profile.rotatingRoles
   const [i, setI] = useState(0)
@@ -122,18 +153,7 @@ function Hero() {
         <div className="relative z-0 mx-auto my-5 h-42 w-full overflow-hidden rounded-2xl shadow-xl sm:h-72 md:h-80">
           {profile.banner && banner.ok ? (
             /\.(mp4|webm)$/i.test(profile.banner) ? (
-              <video
-                src={profile.banner}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                aria-hidden="true"
-                onError={banner.onError}
-                style={{ objectPosition: profile.bannerPosition }}
-                className="absolute inset-0 size-full object-cover"
-              />
+              <BannerVideo src={profile.banner} onError={banner.onError} />
             ) : (
               <img src={profile.banner} alt="" onError={banner.onError} style={{ objectPosition: profile.bannerPosition }} className="absolute inset-0 size-full object-cover" />
             )
@@ -282,6 +302,7 @@ const stackSlug: Record<string, { slug: string; invertInDark?: boolean }> = {
 function statusOf(p: Project) {
   const s = p.status.toLowerCase()
   if (s.includes('concept')) return { label: 'Concept', tone: 'amber' as const }
+  if (/\b(building|in development|in progress|wip)\b/.test(s)) return { label: 'Building', tone: 'amber' as const }
   if (/\b(deployed|live)\b/.test(s) || /\bactive\b/.test(s)) return { label: 'Live', tone: 'green' as const }
   return { label: 'Built', tone: 'green' as const }
 }
@@ -366,7 +387,7 @@ function CoverLinks({ p }: { p: Project }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`View ${p.title} GitHub repository`}
-          className="flex size-10 items-center justify-center rounded-full border border-white/20 bg-black/60 text-white backdrop-blur-md transition-colors hover:bg-black"
+          className="flex size-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition-colors hover:bg-black"
         >
           <SocialGlyph icon="github" />
         </a>
@@ -385,7 +406,7 @@ function Cover({ p, index, className }: { p: Project; index: number; className?:
     >
       <ProjectCover p={p} />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-70" />
-      <span className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/60 px-2.5 py-0.5 font-mono text-[11px] text-white backdrop-blur-md">
+      <span className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/70 px-2.5 py-0.5 font-mono text-[11px] text-white">
         {String(index).padStart(2, '0')}
       </span>
       <CoverLinks p={p} />

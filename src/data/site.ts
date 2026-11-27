@@ -86,7 +86,7 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'Prisma'],
     featured: true,
     year: '2026',
-    status: 'Deployed & Active',
+    status: 'In Development',
     summary:
       'A three-sided marketplace connecting customers with local tiffin kitchens: monthly plans with per-meal tracking, automatic monthly statements, one-time plate orders, live support chat and a tamper-proof history for settling disputes.',
     problem:

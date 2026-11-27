@@ -19,12 +19,13 @@ export function SmoothScroll() {
     const lenis = new Lenis({
       // lerp (no fixed duration): every wheel tick eases toward its target, so scrolling
       // flows and keeps gliding briefly after you stop, like moving through water.
-      lerp: 0.075,
+      // 0.1 still glides but follows the wheel closely enough not to feel delayed.
+      lerp: 0.1,
       wheelMultiplier: 1,
       // Touch keeps the phone's native momentum, which already feels right and avoids iOS jank.
       syncTouch: false,
-      // Lists, menus and code panes with their own scrollbar scroll themselves first.
-      allowNestedScroll: true,
+      // Inner scroll areas opt out with data-lenis-prevent instead of allowNestedScroll,
+      // which reads computed styles up the DOM on every wheel tick.
       autoRaf: true,
     })
 
