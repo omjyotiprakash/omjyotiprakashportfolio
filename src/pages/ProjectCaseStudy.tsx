@@ -170,9 +170,9 @@ export default function ProjectCaseStudy() {
         </header>
 
         {/* Two-Column Layout: Main Content + Sticky TOC */}
-        <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_260px]">
+        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_260px]">
           {/* Main Content Sections */}
-          <div className="space-y-16">
+          <div className="min-w-0 space-y-16">
             {/* 1. OVERVIEW & CONTEXT */}
             <section id="overview" className="scroll-mt-24 space-y-4">
               <h2 className="font-display text-2xl text-foreground">

@@ -245,7 +245,7 @@ export default function Lab() {
                         setApiLatency(found.responseLatencyMs)
                       }
                     }}
-                    className="h-9 rounded-lg border border-border bg-secondary/60 px-3 font-mono text-xs text-foreground outline-none focus:border-primary"
+                    className="h-9 w-full min-w-0 max-w-full rounded-lg border border-border bg-secondary/60 px-3 font-mono text-xs text-foreground sm:w-auto outline-none focus:border-primary"
                   >
                     {mockEndpoints.map((ep) => (
                       <option key={ep.id} value={ep.id}>
@@ -295,10 +295,10 @@ export default function Lab() {
 
               {/* Response Inspector */}
               <div className="mt-8 rounded-xl border border-border bg-[#0d1117] p-5 text-[#e6edf3]">
-                <div className="flex items-center justify-between border-b border-[#30363d] pb-3 text-xs">
-                  <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[#30363d] pb-3 text-xs">
+                  <div className="flex flex-wrap items-center gap-3">
                     <span className="font-mono text-[#8b949e]">Status:</span>
-                    <span className="rounded bg-emerald-500/20 px-2 py-0.5 font-mono text-emerald-400 font-bold">
+                    <span className="rounded bg-emerald-500/20 px-2 py-0.5 font-mono whitespace-nowrap text-emerald-400 font-bold">
                       {apiStatus} {apiStatus === 200 ? 'OK' : 'Created'}
                     </span>
                     <span className="font-mono text-[#8b949e]">Latency:</span>
@@ -472,7 +472,7 @@ export default function Lab() {
                       const snippet = safePlaygroundSnippets.find((s) => s.name === e.target.value)
                       if (snippet) setPlaygroundCode(snippet.code)
                     }}
-                    className="h-9 rounded-lg border border-border bg-secondary/60 px-3 font-mono text-xs text-foreground outline-none"
+                    className="h-9 w-full min-w-0 max-w-full rounded-lg border border-border bg-secondary/60 px-3 font-mono text-xs text-foreground sm:w-auto outline-none"
                   >
                     {safePlaygroundSnippets.map((s) => (
                       <option key={s.name} value={s.name}>

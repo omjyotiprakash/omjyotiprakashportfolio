@@ -33,17 +33,17 @@ export function CodeBlock({
   return (
     <div className="group relative my-5 overflow-hidden rounded-xl border border-border bg-[#0d1117] text-[#e6edf3] shadow-raised">
       {/* Chrome header */}
-      <div className="flex items-center justify-between border-b border-border/40 bg-[#161b22] px-4 py-2.5 text-xs text-muted-foreground">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-3 border-b border-border/40 bg-[#161b22] px-4 py-2.5 text-xs text-muted-foreground">
+        <div className="flex min-w-0 items-center gap-2">
           <span className="size-2.5 rounded-full bg-red-500/70" />
           <span className="size-2.5 rounded-full bg-yellow-500/70" />
           <span className="size-2.5 rounded-full bg-green-500/70" />
           {filename && (
-            <span className="ml-2 font-mono text-[0.75rem] text-[#c9d1d9]">{filename}</span>
+            <span className="ml-2 truncate font-mono text-[0.75rem] text-[#c9d1d9]">{filename}</span>
           )}
         </div>
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-[#8b949e]">
+        <div className="flex shrink-0 items-center gap-3">
+          <span className="font-mono text-[0.6875rem] uppercase tracking-wider text-[#8b949e] max-sm:hidden">
             {language}
           </span>
           <button

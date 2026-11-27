@@ -109,7 +109,7 @@ function RotatingRole() {
     return () => clearInterval(t)
   }, [roles.length])
   return (
-    <span className="relative mt-3 inline-grid h-[1.5em] min-w-[11ch] text-left align-bottom font-medium text-neutral-900 md:mt-0 md:h-auto dark:text-neutral-100">
+    <span className="relative inline-grid min-w-[11ch] text-left align-bottom font-medium text-neutral-900 dark:text-neutral-100">
       <span key={i} className="role-in col-start-1 row-start-1 whitespace-nowrap">
         {roles[i]}
       </span>
@@ -167,16 +167,21 @@ function Hero() {
           <h1 className="font-serif text-3xl font-bold italic">{profile.displayName}</h1>
           <VerifiedBadge />
         </div>
-        <p className="my-2 text-center text-sm text-neutral-500 md:text-left md:text-xl">
-          Mostly a
-          <span className="relative mx-2 border border-blue-600 px-1 py-0.5 text-foreground">
-            <span className="absolute -top-0.5 -left-0.5 size-1 bg-blue-500" />
-            <span className="absolute -top-0.5 -right-0.5 size-1 bg-blue-500" />
-            <span className="absolute -bottom-0.5 -left-0.5 size-1 bg-blue-500" />
-            <span className="absolute -right-0.5 -bottom-0.5 size-1 bg-blue-500" />
-            {profile.primaryRole}
+        {/* Two phrases that each stay on one line; on phones they stack neatly. */}
+        <p className="my-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-sm text-neutral-500 md:justify-start md:text-xl">
+          <span className="whitespace-nowrap">
+            Mostly a
+            <span className="relative ml-2 border border-blue-600 px-1 py-0.5 text-foreground">
+              <span className="absolute -top-0.5 -left-0.5 size-1 bg-blue-500" />
+              <span className="absolute -top-0.5 -right-0.5 size-1 bg-blue-500" />
+              <span className="absolute -bottom-0.5 -left-0.5 size-1 bg-blue-500" />
+              <span className="absolute -right-0.5 -bottom-0.5 size-1 bg-blue-500" />
+              {profile.primaryRole}
+            </span>
           </span>
-          sometimes a <RotatingRole />
+          <span className="whitespace-nowrap">
+            sometimes a <RotatingRole />
+          </span>
         </p>
         <p className="my-2 text-center text-sm md:text-left md:text-base">{profile.tagline}</p>
         <div className="mx-auto my-3 flex w-fit items-center justify-center gap-2 md:mx-0 md:justify-start">
@@ -454,7 +459,7 @@ function ProjectsSection() {
   if (!first) return null
   return (
     <section className="mx-auto w-full max-w-3xl">
-      <div className="flex items-end justify-between">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <SectionTitle icon={<FolderGit2 />} className="mt-2">
           Selected Work
         </SectionTitle>
@@ -656,7 +661,7 @@ function Tools() {
   }
   return (
     <section className="mx-auto my-10 mb-20 w-full max-w-3xl">
-      <div className="flex items-end justify-between">
+      <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <h2 className="mt-7 font-serif text-3xl font-semibold italic sm:text-4xl">Daily Drivers</h2>
         <p className="mt-2 text-base text-neutral-500">The apps behind the work</p>
       </div>

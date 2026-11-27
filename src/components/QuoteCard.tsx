@@ -14,11 +14,11 @@ export function QuoteCard({ page, className }: { page: keyof typeof profile.quot
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute -top-6 left-4 font-serif text-[11rem] leading-none text-neutral-200 select-none sm:left-10 sm:text-[13rem] dark:text-neutral-800"
+        className="pointer-events-none absolute top-3 left-4 font-serif text-[6rem] leading-none text-neutral-200 select-none sm:-top-6 sm:left-10 sm:text-[13rem] dark:text-neutral-800"
       >
         &ldquo;
       </span>
-      <blockquote className="relative text-center font-serif text-2xl italic sm:pl-28 sm:text-left sm:text-3xl">
+      <blockquote className="relative pt-6 text-center font-serif text-2xl italic sm:pt-0 sm:pl-28 sm:text-left sm:text-3xl">
         &ldquo;{quote.text}&rdquo;
       </blockquote>
       <figcaption className="relative mt-4 text-center font-hand text-2xl text-neutral-500 sm:text-right">

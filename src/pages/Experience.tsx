@@ -74,8 +74,7 @@ export default function Experience() {
                     <span className="font-medium text-foreground">{item.organization}</span>
                     {item.location && (
                       <>
-                        <span>·</span>
-                        <span className="flex items-center gap-1 text-xs">
+                        <span className="flex items-center gap-1 whitespace-nowrap text-xs">
                           <MapPin className="size-3 text-primary" />
                           {item.location}
                         </span>
