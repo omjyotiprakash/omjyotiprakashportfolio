@@ -8,7 +8,7 @@ export const profile = {
   banner: '/images/banner.jpg',
   /* Which part of the banner stays visible when it is cropped (CSS object-position). */
   bannerPosition: 'center 35%',
-  avatar: '/images/portrait.jpg',
+  avatar: '/images/avatar.jpg',
   initials: 'OJP',
 
   displayName: 'Om Jyoti Prakash',
