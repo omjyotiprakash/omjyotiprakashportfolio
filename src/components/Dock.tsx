@@ -18,7 +18,7 @@ const items = [
 /* Dock buttons: soft inset tile; on hover the ring lights up, the tile springs
    up a touch and the icon turns two-tone (coloured outline + filled body). */
 export const dockButton = cn(
-  'group flex size-full shrink-0 items-center justify-center rounded-2xl bg-white text-neutral-500 ring ring-neutral-200',
+  'group flex size-full shrink-0 items-center justify-center rounded-full bg-white text-neutral-500 ring ring-neutral-200',
   'shadow-[inset_1px_1px_4px_rgba(0,0,0,0.1)] transition-[color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)]',
   'hover:text-orange-500 hover:ring-2 hover:ring-orange-400 hover:shadow-[0_8px_18px_-6px_rgba(249,115,22,0.45)]',
   '[&_svg]:transition-[fill] [&_svg]:duration-200 hover:[&_svg]:fill-amber-200',
@@ -127,7 +127,7 @@ export function Dock() {
         </div>
         <div className="h-full w-[1.5px] shrink-0 bg-linear-to-b from-transparent via-neutral-300 to-transparent dark:via-neutral-600" />
         <Tip label="Theme" scale={scaleFor(items.length)} onHover={() => setHoverIdx(items.length)}>
-          <ThemeToggle className={cn(dockButton, 'size-full rounded-2xl border-0 [&>span]:size-[45%] [&_svg]:!size-full')} />
+          <ThemeToggle className={cn(dockButton, 'size-full rounded-full border-0 [&>span]:size-[45%] [&_svg]:!size-full')} />
         </Tip>
       </nav>
 
