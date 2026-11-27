@@ -264,6 +264,7 @@ export function CommandPalette({ open, onClose, onOpenTerminal }: CommandPalette
       role="dialog"
       aria-modal="true"
       aria-labelledby="command-palette-title"
+      data-lenis-prevent
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-4 pt-16 backdrop-blur-sm sm:pt-24"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()

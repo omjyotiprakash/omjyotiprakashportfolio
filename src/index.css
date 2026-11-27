@@ -118,7 +118,61 @@
   }
 }
 
+/* Status dot: a lit bead with a slow, soft halo — breathes instead of pinging. */
+@keyframes live-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, currentColor 22%, transparent),
+      0 0 4px 0 color-mix(in oklab, currentColor 40%, transparent);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 4px color-mix(in oklab, currentColor 10%, transparent),
+      0 0 12px 2px color-mix(in oklab, currentColor 50%, transparent);
+  }
+}
+
+/* A thin band of light that glides across a pill now and then. */
+@keyframes sheen {
+  0%,
+  72% {
+    transform: translateX(-130%);
+  }
+
+  100% {
+    transform: translateX(130%);
+  }
+}
+
 @layer components {
+  .live-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, color-mix(in oklab, currentColor 45%, white) 0%, currentColor 65%);
+    animation: live-breathe 2.8s var(--ease-water) infinite;
+  }
+
+  .sheen {
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 30%, color-mix(in oklab, var(--foreground) 12%, transparent) 50%, transparent 70%);
+    transform: translateX(-130%);
+    animation: sheen 7s var(--ease-water) infinite;
+  }
+
   .hire-me-shake:hover {
     animation: hire-me-shake 0.3s ease-in-out;
   }

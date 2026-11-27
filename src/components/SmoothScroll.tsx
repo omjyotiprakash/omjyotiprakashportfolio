@@ -3,59 +3,67 @@ import { useLocation } from 'react-router'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 
+/* The single Lenis instance, so in-page jumps (HashLink) glide with the same feel. */
+let instance: Lenis | null = null
+export const getLenis = () => instance
+
+/* Header height to leave above a section when jumping to it. */
+const ANCHOR_OFFSET = -70
+
 export function SmoothScroll() {
   const { pathname, hash } = useLocation()
   const lenisRef = useRef<Lenis | null>(null)
 
   useEffect(() => {
-    // Check if visitor prefers reduced motion
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) return
-
+    // Lenis honours prefers-reduced-motion itself (respectReducedMotion), falling back to native scroll.
     const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
+      // lerp (no fixed duration): every wheel tick eases toward its target, so scrolling
+      // flows and keeps gliding briefly after you stop, like moving through water.
+      lerp: 0.075,
+      wheelMultiplier: 1,
+      // Touch keeps the phone's native momentum, which already feels right and avoids iOS jank.
+      syncTouch: false,
+      // Lists, menus and code panes with their own scrollbar scroll themselves first.
+      allowNestedScroll: true,
+      autoRaf: true,
     })
 
-    lenisRef.current = lenis
+    lenisRef.current = instance = lenis
 
-    let animationFrameId: number
-
-    function raf(time: number) {
-      lenis.raf(time)
-      animationFrameId = requestAnimationFrame(raf)
-    }
-
-    animationFrameId = requestAnimationFrame(raf)
+    // Radix overlays (mobile menu sheet) lock the page with body[data-scroll-locked];
+    // pause Lenis while that is set so the page behind does not drift.
+    const syncLock = () => (document.body.hasAttribute('data-scroll-locked') ? lenis.stop() : lenis.start())
+    const observer = new MutationObserver(syncLock)
+    observer.observe(document.body, { attributes: true, attributeFilter: ['data-scroll-locked'] })
 
     return () => {
-      cancelAnimationFrame(animationFrameId)
+      observer.disconnect()
       lenis.destroy()
-      lenisRef.current = null
+      lenisRef.current = instance = null
     }
   }, [])
 
-  // Smooth scroll on route change or hash navigation
+  // On navigation: glide to the hash target if there is one, otherwise start the new page at the top.
   useEffect(() => {
-    if (!lenisRef.current) return
+    const lenis = lenisRef.current
+    if (!lenis) return
 
     if (hash) {
-      const target = document.querySelector(hash)
+      const target = document.querySelector<HTMLElement>(hash)
       if (target) {
-        lenisRef.current.scrollTo(target as HTMLElement, { offset: -70, duration: 1.2 })
+        lenis.scrollTo(target, { offset: ANCHOR_OFFSET })
         return
       }
     }
 
-    // On new page navigation, reset scroll to top immediately
-    lenisRef.current.scrollTo(0, { immediate: true })
+    lenis.scrollTo(0, { immediate: true, force: true })
   }, [pathname, hash])
 
   return null
 }
 
+/* Smoothly scroll to an element, through Lenis when it is running. */
+export function scrollToElement(el: HTMLElement) {
+  if (instance) instance.scrollTo(el, { offset: ANCHOR_OFFSET })
+  else el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}

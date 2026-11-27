@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router'
+import { scrollToElement } from '@/components/SmoothScroll'
 
 /* An in-page jump that works from any route: on the page it scrolls normally,
    from elsewhere it navigates to "/" with the hash and lets the browser land. */
@@ -21,11 +22,15 @@ export function HashLink({
     <a
       href={onHome ? to : `/${to}`}
       className={className}
-      onClick={() => {
+      onClick={(e) => {
         onNavigate?.()
         if (onHome) {
-          const id = to.replace('#', '')
-          document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          const el = document.getElementById(to.replace('#', ''))
+          if (!el) return
+          // Skip the browser's instant jump so the glide starts from where you are.
+          e.preventDefault()
+          history.replaceState(history.state, '', to)
+          scrollToElement(el)
         }
       }}
     >

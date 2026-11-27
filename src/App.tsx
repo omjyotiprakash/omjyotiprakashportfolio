@@ -50,7 +50,7 @@ function RouteFallback() {
   return (
     <div className="mx-auto flex min-h-[60vh] max-w-content items-center justify-center px-gutter py-24">
       <div className="flex items-center gap-3 font-mono text-xs text-muted-foreground">
-        <span className="size-2 animate-ping rounded-full bg-primary" />
+        <span className="live-dot text-primary" />
         <span>Loading resource...</span>
       </div>
     </div>

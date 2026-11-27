@@ -190,10 +190,11 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
               ) : (
                 <>
                   <p className="flex items-center justify-end gap-2 font-semibold">
-                    <span className="relative flex size-2">
-                      {status.live && <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-70" />}
-                      <span className={cn('relative size-2 rounded-full', status.live ? 'bg-emerald-500' : 'bg-neutral-400')} />
-                    </span>
+                    {status.live ? (
+                      <span className="live-dot text-emerald-500" />
+                    ) : (
+                      <span className="size-2 rounded-full bg-neutral-400" />
+                    )}
                     {status.label} on GitHub
                   </p>
                   <p className="mt-0.5 text-neutral-500">
