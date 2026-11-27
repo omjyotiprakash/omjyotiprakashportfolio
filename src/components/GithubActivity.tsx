@@ -108,6 +108,11 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
         last = m
       }
     })
+    // Drop a month label when the next one starts within 3 columns, so labels never overlap.
+    const cols = Object.keys(months).map(Number).sort((a, b) => a - b)
+    cols.forEach((c, i) => {
+      if (i < cols.length - 1 && cols[i + 1] - c < 3) delete months[c]
+    })
     return { weeks, months }
   }, [days])
 
@@ -206,17 +211,17 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
             <div className="overflow-x-auto pb-1 [scrollbar-width:none]">
               {/* Fluid grid: the week columns share the full card width, so each square is as
                   large as possible and the number inside scales with it (cqw = container width). */}
-              <div className="@container min-w-[640px]">
+              <div className="@container">
                 <div
-                  className="grid gap-[2px]"
+                  className="grid gap-px sm:gap-[2px]"
                   style={{ gridTemplateColumns: `auto repeat(${weeks.length}, minmax(0, 1fr))` }}
                 >
                   {/* month labels — row 1 */}
-                  <span style={{ gridColumn: 1, gridRow: 1 }} className="h-4" />
+                  <span style={{ gridColumn: 1, gridRow: 1 }} className="h-3 sm:h-4" />
                   {weeks.map((_, col) =>
                     months[col] && col < weeks.length - 2 ? (
-                      <span key={`m${col}`} style={{ gridColumn: col + 2, gridRow: 1 }} className="relative h-4">
-                        <span className="absolute top-0 left-0 text-[10px] whitespace-nowrap text-neutral-400">
+                      <span key={`m${col}`} style={{ gridColumn: col + 2, gridRow: 1 }} className="relative h-3 sm:h-4">
+                        <span className="absolute top-0 left-0 text-[8px] whitespace-nowrap text-neutral-400 sm:text-[10px]">
                           {months[col]}
                         </span>
                       </span>
@@ -228,7 +233,7 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
                     <span
                       key={label}
                       style={{ gridColumn: 1, gridRow: i * 2 + 3 }}
-                      className="flex items-center pr-1.5 text-[9px] leading-none text-neutral-400"
+                      className="flex items-center pr-1.5 text-[9px] leading-none text-neutral-400 max-sm:hidden"
                     >
                       {label}
                     </span>
@@ -250,7 +255,7 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
                             ...(view.seen ? { animationDelay: `${col * 14 + row * 6}ms` } : {}),
                           }}
                           className={cn(
-                            'relative flex aspect-square items-center justify-center rounded-[2px] font-semibold tabular-nums leading-none transition-transform duration-100 select-none hover:z-10 hover:scale-[1.8]',
+                            'relative flex aspect-square w-full self-start items-center justify-center rounded-[2px] max-sm:rounded-[1px] font-semibold tabular-nums leading-none transition-transform duration-100 select-none hover:z-10 hover:scale-[1.8]',
                             d.count >= 100
                               ? 'text-[length:clamp(4px,0.78cqw,7px)]'
                               : 'text-[length:clamp(5px,1.08cqw,9px)]',
@@ -260,7 +265,7 @@ export function GithubActivity({ user, title }: { user: string; title: ReactNode
                               : [levelClass[d.level], levelText[d.level]],
                           )}
                         >
-                          {d.count > 0 ? d.count : ''}
+                          {d.count > 0 && <span className="max-sm:hidden">{d.count}</span>}
                         </span>
                       )
                     }),
