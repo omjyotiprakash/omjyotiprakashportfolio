@@ -11,8 +11,6 @@ const navLinks = [
   { to: '/', label: 'Work', exact: true },
   { to: '/about', label: 'About', exact: false },
   { to: '/projects', label: 'Projects', exact: false },
-  { to: '/engineering', label: 'Engineering', exact: false },
-  { to: '/writing', label: 'Writing', exact: false },
   { to: '/lab', label: 'Lab', exact: false },
   { to: '/now', label: 'Now', exact: false },
   { to: '/experience', label: 'Experience', exact: false },

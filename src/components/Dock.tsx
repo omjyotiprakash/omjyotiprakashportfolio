@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router'
-import { BriefcaseBusiness, FolderGit2, House, Mail, NotebookPen, UserRound } from 'lucide-react'
+import { BriefcaseBusiness, FolderGit2, House, Mail, UserRound } from 'lucide-react'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { CommandPalette } from '@/components/CommandPalette'
 import { TerminalModal } from '@/components/TerminalModal'
@@ -10,7 +10,6 @@ import { canHover } from '@/lib/canHover'
 const items = [
   { to: '/', label: 'Home', icon: House },
   { to: '/projects', label: 'Projects', icon: FolderGit2 },
-  { to: '/writing', label: 'Writing', icon: NotebookPen },
   { to: '/experience', label: 'Experience', icon: BriefcaseBusiness },
   { to: '/about', label: 'About', icon: UserRound },
   { to: '/contact', label: 'Contact', icon: Mail },

@@ -10,6 +10,7 @@ import {
   ChevronDown,
   Compass,
   Cpu,
+  FileText,
   FolderGit2,
   UserRound,
   Wrench,
@@ -231,9 +232,66 @@ function Hero() {
               <SocialGlyph icon={s.icon} />
             </a>
           ))}
+          <ResumeMenu />
         </div>
       </div>
     </section>
+  )
+}
+
+/* Résumé button: opens a small menu with one PDF per role. */
+function ResumeMenu() {
+  const [open, setOpen] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !box.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('mousedown', close)
+    document.addEventListener('keydown', close)
+    return () => {
+      document.removeEventListener('mousedown', close)
+      document.removeEventListener('keydown', close)
+    }
+  }, [open])
+
+  return (
+    <div ref={box} className="relative ml-1">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={() => setOpen((o) => !o)}
+        className={outlineButton}
+      >
+        <FileText className="size-4" />
+        Résumé
+        <ChevronDown className={cn('size-3.5 transition-transform duration-200', open && 'rotate-180')} />
+      </button>
+      {open && (
+        <div
+          role="menu"
+          className="absolute top-full left-1/2 z-30 mt-2 w-40 -translate-x-1/2 overflow-hidden rounded-lg border border-border bg-background p-1 shadow-lg md:left-0 md:translate-x-0"
+        >
+          {profile.resumes.map((r) => (
+            <a
+              key={r.href}
+              role="menuitem"
+              href={r.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between rounded-md px-2.5 py-1.5 text-sm transition-colors hover:bg-muted"
+            >
+              {r.label}
+              <ArrowUpRight className="size-3.5 text-neutral-500" />
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
   )
 }
 

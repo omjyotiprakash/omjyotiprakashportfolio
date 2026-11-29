@@ -202,9 +202,14 @@ export const experience: ExperienceItem[] = [
     logo: '/images/logos/zidio.jpg',
     location: 'Remote',
     type: 'internship',
-    summary: '',
-    responsibilities: [],
-    technologies: [],
+    summary:
+      'Designed and developed AMDox, a full-stack MERN Enterprise Resource Planning (ERP) system, working across the entire application in a remote team.',
+    responsibilities: [
+      'Built responsive user interfaces in React for finance, HR, inventory and project modules.',
+      'Developed RESTful APIs with Node.js and Express, and managed data with MongoDB.',
+      'Delivered an end-to-end business application to industry standards while working remotely.',
+    ],
+    technologies: ['React', 'Node.js', 'Express.js', 'MongoDB'],
   },
   {
     period: 'Nov 2025 – Nov 2026',
