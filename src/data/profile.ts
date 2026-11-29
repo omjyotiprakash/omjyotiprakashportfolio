@@ -29,12 +29,13 @@ export const profile = {
 
   githubUsername: 'omjyotiprakash',
 
-  /* Résumé menu in the hero. Drop the PDFs into /public with these names. */
+  /* Résumé menu in the hero. Drop the PDFs into /public with these names.
+     While the list is empty, the button is hidden. */
   resumes: [
     { label: 'Full Stack', href: '/resume-fullstack.pdf' },
     { label: 'Frontend', href: '/resume-frontend.pdf' },
     { label: 'Backend', href: '/resume-backend.pdf' },
-  ],
+  ] as { label: string; href: string }[],
 
   /* Icon row under the hero + "Find me on" in the footer.
      Supported `icon` values: github, linkedin, x, youtube, instagram, medium, email. */

@@ -7,6 +7,7 @@ import {
   Briefcase,
   GraduationCap,
   Calendar,
+  Lock,
   ChevronDown,
   Compass,
   Cpu,
@@ -257,6 +258,8 @@ function ResumeMenu() {
     }
   }, [open])
 
+  if (!profile.resumes.length) return null
+
   return (
     <div ref={box} className="relative ml-1">
       <button
@@ -360,6 +363,7 @@ const stackSlug: Record<string, { slug: string; invertInDark?: boolean }> = {
 
 function statusOf(p: Project) {
   const s = p.status.toLowerCase()
+  if (s.includes('confidential')) return { label: 'Confidential', tone: 'red' as const }
   if (s.includes('concept')) return { label: 'Concept', tone: 'amber' as const }
   if (/\b(building|in development|in progress|wip)\b/.test(s)) return { label: 'Building', tone: 'amber' as const }
   if (/\b(deployed|live)\b/.test(s) || /\bactive\b/.test(s)) return { label: 'Live', tone: 'green' as const }
@@ -395,19 +399,22 @@ function ProjectCover({ p }: { p: Project }) {
 function StackPill({ name }: { name: string }) {
   const icon = stackSlug[name]
   return (
-    <div className="-ml-2 transition-all duration-300 first:ml-0 group-hover/stack:ml-1 first:group-hover/stack:ml-0">
-      <div className="group/pill flex h-10 items-center overflow-hidden rounded-full border bg-muted dark:bg-accent">
-        <span className="flex size-10 shrink-0 items-center justify-center">
-          {icon ? (
-            <BrandIcon slug={icon.slug} name={name} invertInDark={icon.invertInDark} className="size-5" />
-          ) : (
-            <span className="text-[10px] font-semibold text-neutral-500">{name.slice(0, 2)}</span>
-          )}
-        </span>
-        <span className="max-w-0 overflow-hidden text-xs whitespace-nowrap text-primary transition-all duration-300 group-hover/pill:max-w-40 group-hover/pill:pr-3 dark:text-white">
-          {name}
-        </span>
-      </div>
+    /* Hover never changes layout: the pill lifts (transform only) and its name
+       floats above as a tooltip, so the row and the Case study link stay put. */
+    <div className="group/pill relative -ml-2 first:ml-0 hover:z-10" title={name}>
+      <span className="flex size-10 items-center justify-center rounded-full border bg-muted transition-transform duration-300 ease-out group-hover/pill:-translate-y-1 dark:bg-accent">
+        {icon ? (
+          <BrandIcon slug={icon.slug} name={name} invertInDark={icon.invertInDark} className="size-5" />
+        ) : (
+          <span className="text-[10px] font-semibold text-neutral-500">{name.slice(0, 2)}</span>
+        )}
+      </span>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 rounded-md bg-neutral-900 px-2 py-1 text-xs whitespace-nowrap text-white opacity-0 shadow-lg transition-[opacity,transform] duration-200 group-hover/pill:translate-y-0 group-hover/pill:opacity-100 dark:bg-white dark:text-neutral-900"
+      >
+        {name}
+      </span>
     </div>
   )
 }
@@ -415,6 +422,16 @@ function StackPill({ name }: { name: string }) {
 
 function StatusBadge2({ p }: { p: Project }) {
   const st = statusOf(p)
+  if (st.tone === 'red')
+    return (
+      <div
+        title="Private project: details can't be shared"
+        className="flex items-center gap-1.5 rounded-md border border-red-500 bg-red-500/15 px-2 py-0.5 text-red-600 dark:text-red-400"
+      >
+        <Lock className="size-3.5" />
+        <p className="text-sm font-medium">{st.label}</p>
+      </div>
+    )
   return (
     <div
       className={cn(
@@ -479,7 +496,7 @@ function ReadMore({ p }: { p: Project }) {
   return (
     <Link
       to={`/projects/${p.slug}`}
-      className="group/link inline-flex items-center gap-1 text-sm font-medium text-neutral-500 transition-colors hover:text-foreground"
+      className="group/link inline-flex shrink-0 items-center gap-1 text-sm font-medium whitespace-nowrap text-neutral-500 transition-colors hover:text-foreground"
     >
       <span className="relative">
         Case study
