@@ -17,6 +17,7 @@ import { caseStudies } from '@/data/caseStudies'
 import { projects } from '@/data/site'
 import { ReadingProgress } from '@/components/ReadingProgress'
 import { Meta } from '@/components/Meta'
+import { ProjectVideo } from '@/components/ProjectVideo'
 
 const tableOfContents = [
   { id: 'overview', label: '1. Overview & Context' },
@@ -124,6 +125,12 @@ export default function ProjectCaseStudy() {
           <p className="mt-2 text-xl font-medium text-primary">
             {study.subtitle}
           </p>
+
+          {projectMeta.video && (
+            <div className="mt-8 aspect-video overflow-hidden rounded-2xl border border-border bg-black shadow-xl">
+              <ProjectVideo src={projectMeta.video} title={study.title} />
+            </div>
+          )}
 
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground">
             {study.overview}
