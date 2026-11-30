@@ -16,8 +16,9 @@ import {
 } from 'lucide-react'
 import { Meta } from '@/components/Meta'
 import { CodeBanner } from '@/components/CodeBanner'
+import { DriftScroller } from '@/components/DriftScroller'
 import { GithubActivity } from '@/components/GithubActivity'
-import { SocialGlyph, ScribbleArrow, VegBadge, VerifiedBadge } from '@/components/SocialIcons'
+import { SocialGlyph, ScribbleArrow, VegBadge, VerifiedBadge, FounderBadge } from '@/components/SocialIcons'
 import { profile, simpleIcon } from '@/data/profile'
 import { experience, projects, site } from '@/data/site'
 import { cn } from '@/lib/utils'
@@ -199,6 +200,7 @@ function Hero() {
           <span className="flex items-center gap-2">
             <VerifiedBadge />
             <VegBadge />
+            <FounderBadge />
           </span>
         </div>
         {/* Two phrases that each stay on one line; on phones they stack neatly. */}
@@ -319,12 +321,12 @@ function BrandIcon({ slug, name, invertInDark, className }: { slug: string; name
 }
 
 function TechStack() {
-  const list = [...profile.techStack, ...profile.techStack]
+  const list = [...profile.techStack, ...profile.techStack, ...profile.techStack]
   return (
     <section className="mx-auto w-full max-w-3xl">
       <SectionTitle icon={<Cpu />}>Stack I Trust</SectionTitle>
-      <div className="marquee-pause group relative w-full overflow-hidden py-8">
-        <div className="animate-marquee flex w-max items-center gap-3">
+      <div className="relative w-full">
+        <DriftScroller count={profile.techStack.length}>
           {list.map((t, i) => (
             <div
               key={i}
@@ -335,7 +337,7 @@ function TechStack() {
               <span>{t.name}</span>
             </div>
           ))}
-        </div>
+        </DriftScroller>
         <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 bg-linear-to-r from-background to-transparent sm:w-24" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 bg-linear-to-l from-background to-transparent sm:w-24" />
       </div>

@@ -77,6 +77,30 @@ function VegRosette({ className }: { className: string }) {
   )
 }
 
+/* The same rosette carrying the QuickNote logo: a Q whose tail is a pen nib. */
+function QuickNoteRosette({ className }: { className: string }) {
+  const id = useId()
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fdba74" />
+          <stop offset="0.5" stopColor="#f97316" />
+          <stop offset="1" stopColor="#ea580c" />
+        </linearGradient>
+      </defs>
+      <path fill={`url(#${id})`} d={rosette} transform="translate(.75 -.25)" />
+      {/* drawn on the logo's own 800px grid, then scaled into the rosette */}
+      <g transform="translate(12 12.2) scale(.028) translate(-388 -388)">
+        <circle cx="369.5" cy="369.5" r="178" fill="none" stroke="#fff" strokeWidth="80" />
+        <path fill="#fff" d="M560.5 472.5C576 480 589 488 599 498c16 42 31 90 44.5 136L634 644c-46-13-94-29-136-45-10-10-18-24-25-39z" />
+        <circle cx="561.5" cy="561.5" r="22" fill="#ee640f" />
+        <path d="M561.5 561.5 648 648" stroke="#ee640f" strokeWidth="18" />
+      </g>
+    </svg>
+  )
+}
+
 /* Class names are written out in full so Tailwind can find them. */
 const badgeTones = {
   blue: {
@@ -84,6 +108,12 @@ const badgeTones = {
     card: 'border-sky-500/30 shadow-[0_14px_36px_-12px_rgba(29,155,240,0.55)] dark:border-sky-400/30',
     title: 'from-sky-600 to-blue-600 dark:from-sky-300 dark:to-blue-400',
     pointer: 'border-sky-500/30 dark:border-sky-400/30',
+  },
+  orange: {
+    glow: 'drop-shadow-[0_0_6px_rgba(251,146,60,0.8)]',
+    card: 'border-orange-500/30 shadow-[0_14px_36px_-12px_rgba(249,115,22,0.55)] dark:border-orange-400/30',
+    title: 'from-orange-600 to-red-600 dark:from-orange-300 dark:to-orange-500',
+    pointer: 'border-orange-500/30 dark:border-orange-400/30',
   },
   green: {
     glow: 'drop-shadow-[0_0_6px_rgba(74,222,128,0.75)]',
@@ -169,6 +199,10 @@ export function VerifiedBadge() {
 
 export function VegBadge() {
   return <Badge Icon={VegRosette} tone="green" title="Pure Vegetarian" note="Plant-powered, always" />
+}
+
+export function FounderBadge() {
+  return <Badge Icon={QuickNoteRosette} tone="orange" title="Founder of QuickNote" note="quicknote.co.in" />
 }
 
 /* Hand-drawn curved arrow under "HIRE ME". */
