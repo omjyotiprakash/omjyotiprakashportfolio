@@ -18,6 +18,7 @@ import { Meta } from '@/components/Meta'
 import { CodeBanner } from '@/components/CodeBanner'
 import { DriftScroller } from '@/components/DriftScroller'
 import { ProjectVideo } from '@/components/ProjectVideo'
+import { LockedCaseStudyButton, isConfidential } from '@/components/LockedCaseStudy'
 import { GithubActivity } from '@/components/GithubActivity'
 import { SocialGlyph, ScribbleArrow, VegBadge, VerifiedBadge, FounderBadge } from '@/components/SocialIcons'
 import { profile, simpleIcon } from '@/data/profile'
@@ -439,14 +440,15 @@ function TechStack() {
 
 /* ─────────────────────────── Projects ─────────────────────────── */
 
-const stackSlug: Record<string, { slug: string; invertInDark?: boolean }> = {
-  React: { slug: 'react' },
-  'React.js': { slug: 'react' },
+/* `onWhite` is a darker logo colour for white tiles, where the brand colour is too pale to see */
+const stackSlug: Record<string, { slug: string; invertInDark?: boolean; onWhite?: string }> = {
+  React: { slug: 'react', onWhite: '087EA4' },
+  'React.js': { slug: 'react', onWhite: '087EA4' },
   'Node.js': { slug: 'nodedotjs' },
   Express: { slug: 'express', invertInDark: true },
   MongoDB: { slug: 'mongodb' },
   JWT: { slug: 'jsonwebtokens', invertInDark: true },
-  'Tailwind CSS': { slug: 'tailwindcss' },
+  'Tailwind CSS': { slug: 'tailwindcss', onWhite: '0891B2' },
   TypeScript: { slug: 'typescript' },
   'Next.js': { slug: 'nextdotjs', invertInDark: true },
   'Socket.IO': { slug: 'socketdotio', invertInDark: true },
@@ -586,6 +588,15 @@ function Cover({ p, index, className }: { p: Project; index: number; className?:
 }
 
 function ReadMore({ p }: { p: Project }) {
+  if (isConfidential(p))
+    return (
+      <LockedCaseStudyButton
+        p={p}
+        className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium whitespace-nowrap text-neutral-500 transition-colors hover:text-red-500"
+      >
+        <Lock className="size-3.5" /> Case study
+      </LockedCaseStudyButton>
+    )
   return (
     <Link
       to={`/projects/${p.slug}`}
@@ -603,7 +614,7 @@ function ReadMore({ p }: { p: Project }) {
 /* Big card: screenshot on the left, details on the right (stacked on mobile). */
 export function FeaturedProject({ p }: { p: Project }) {
   return (
-    <article className="group grid gap-6 rounded-3xl border border-neutral-200 bg-neutral-50 p-3 md:grid-cols-[1.35fr_1fr] md:items-center md:p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
+    <article data-lockable className="group relative grid gap-6 rounded-3xl border border-neutral-200 bg-neutral-50 p-3 md:grid-cols-[1.35fr_1fr] md:items-center md:p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
       <Cover p={p} index={1} className="aspect-16/10" />
       <div className="px-2 pb-3 md:px-0 md:pr-3 md:pb-0">
         <div className="flex items-center gap-3">
@@ -628,7 +639,7 @@ export function FeaturedProject({ p }: { p: Project }) {
 
 export function ProjectCard({ p, index }: { p: Project; index: number }) {
   return (
-    <article className="group w-full">
+    <article data-lockable className="group relative w-full rounded-2xl">
       <Cover p={p} index={index} className="aspect-16/10" />
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -659,10 +670,11 @@ export const projectOrder = ['quicknote', 'amdox-erp', 'bookmymeals']
    screenshot tilted off the edge. Cards stick as you scroll, each sliding over
    the one before, shrinking and dimming a little as it is covered. */
 function ShowcaseCard({ p, index, total }: { p: Project; index: number; total: number }) {
-  const confidential = statusOf(p).tone === 'red'
+  const confidential = isConfidential(p)
   return (
     <article
-      className="showcase-card group sticky overflow-hidden rounded-[28px] text-white"
+      data-lockable
+      className="showcase-card group sticky overflow-clip rounded-[28px] text-white"
       style={{ '--accent': p.accent ?? '#737373', top: `calc(1.5rem + ${index} * 1.1rem)` } as CSSProperties}
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] bg-size-[18px_18px] mask-[linear-gradient(to_bottom,black,transparent_75%)]" />
@@ -691,11 +703,11 @@ function ShowcaseCard({ p, index, total }: { p: Project; index: number; total: n
             {p.stack.slice(0, 5).map((s) => {
               const icon = stackSlug[s]
               return (
-                <span key={s} title={s} className="flex size-9 items-center justify-center rounded-[10px] border border-white/10 bg-white/8">
+                <span key={s} title={s} className="flex size-8 items-center justify-center rounded-[4px] bg-white shadow-[0_4px_12px_-4px_rgb(0_0_0/0.6)] ring-1 ring-white/25 transition-transform duration-200 hover:-translate-y-0.5">
                   {icon ? (
-                    <BrandIcon slug={icon.slug} name={s} className={cn('size-4.5', icon.invertInDark && 'invert')} />
+                    <BrandIcon slug={icon.slug} name={s} logoColor={icon.onWhite} className="size-[18px]" />
                   ) : (
-                    <span className="text-[10px] font-semibold text-white/70">{s.slice(0, 2)}</span>
+                    <span className="text-[10px] font-semibold text-neutral-600">{s.slice(0, 2)}</span>
                   )}
                   <span className="sr-only">{s}</span>
                 </span>
@@ -724,17 +736,21 @@ function ShowcaseCard({ p, index, total }: { p: Project; index: number; total: n
                 <SocialGlyph icon="github" />
               </a>
             )}
-            {confidential && (
-              <span className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/12 bg-white/6 px-4 text-sm text-white/70">
-                <Lock className="size-4" /> Private project
-              </span>
+            {confidential ? (
+              <LockedCaseStudyButton
+                p={p}
+                className="inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-white/80 transition-colors hover:text-red-300"
+              >
+                <Lock className="size-4" /> Case study
+              </LockedCaseStudyButton>
+            ) : (
+              <Link
+                to={`/projects/${p.slug}`}
+                className="group/link inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-white/80 transition-colors hover:text-white"
+              >
+                Case study <ArrowRight className="size-4 transition-transform group-hover/link:translate-x-1" />
+              </Link>
             )}
-            <Link
-              to={`/projects/${p.slug}`}
-              className="group/link inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-white/80 transition-colors hover:text-white"
-            >
-              Case study <ArrowRight className="size-4 transition-transform group-hover/link:translate-x-1" />
-            </Link>
           </div>
         </div>
 

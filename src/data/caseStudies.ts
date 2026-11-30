@@ -1,11 +1,9 @@
 import type { CaseStudy } from '@/types'
 import { amdoxErp } from './amdoxCaseStudy'
 import { quicknote } from './quicknoteCaseStudy'
-import { bookmymeals } from './bookmymealsCaseStudy'
 
 export const caseStudies: Record<string, CaseStudy> = {
   quicknote,
-  bookmymeals,
   cinequirk: {
     slug: 'cinequirk',
     title: 'Cinequirk',

@@ -324,6 +324,49 @@
   animation-play-state: paused !important;
 }
 
+/* "Access restricted": a hard shake with a red flash, set by LockedCaseStudy. */
+[data-denied] {
+  animation:
+    denied-shake 0.65s cubic-bezier(0.36, 0.07, 0.19, 0.97) both,
+    denied-flash 1.3s ease-out;
+}
+
+@keyframes denied-shake {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  10% { translate: -18px 0; rotate: -1.4deg; }
+  20% { translate: 16px 0; rotate: 1.2deg; }
+  30% { translate: -14px 0; rotate: -0.9deg; }
+  40% { translate: 11px 0; rotate: 0.6deg; }
+  50% { translate: -8px 0; rotate: -0.3deg; }
+  60% { translate: 6px 0; }
+  70% { translate: -4px 0; }
+  80% { translate: 2px 0; }
+}
+
+@keyframes denied-flash {
+  from { box-shadow: 0 0 0 2px rgb(239 68 68), 0 0 70px -5px rgb(239 68 68 / 0.85); }
+}
+
+.denied-panel {
+  animation: denied-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.denied-lock {
+  animation: denied-lock 0.7s ease-in-out 0.15s;
+}
+
+@keyframes denied-in {
+  from { opacity: 0; scale: 0.94; }
+}
+
+@keyframes denied-lock {
+  0%, 100% { rotate: 0deg; }
+  20% { rotate: -18deg; }
+  40% { rotate: 14deg; }
+  60% { rotate: -9deg; }
+  80% { rotate: 5deg; }
+}
+
 @keyframes stack-card-in {
   from {
     opacity: 0;

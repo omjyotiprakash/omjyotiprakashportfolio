@@ -18,6 +18,7 @@ import { projects } from '@/data/site'
 import { ReadingProgress } from '@/components/ReadingProgress'
 import { Meta } from '@/components/Meta'
 import { ProjectVideo } from '@/components/ProjectVideo'
+import { LockedProjectPage, isConfidential } from '@/components/LockedCaseStudy'
 
 const tableOfContents = [
   { id: 'overview', label: '1. Overview & Context' },
@@ -43,10 +44,11 @@ export default function ProjectCaseStudy() {
   const study = slug ? caseStudies[slug] : null
   const projectMeta = projects.find((p) => p.slug === slug)
 
-  // Find next and previous projects
-  const currentIndex = projects.findIndex((p) => p.slug === slug)
-  const prevProject = currentIndex > 0 ? projects[currentIndex - 1] : null
-  const nextProject = currentIndex < projects.length - 1 ? projects[currentIndex + 1] : null
+  // Find next and previous projects, skipping confidential ones
+  const open = projects.filter((p) => !isConfidential(p))
+  const currentIndex = open.findIndex((p) => p.slug === slug)
+  const prevProject = currentIndex > 0 ? open[currentIndex - 1] : null
+  const nextProject = currentIndex >= 0 && currentIndex < open.length - 1 ? open[currentIndex + 1] : null
 
   // Intersection observer to highlight current TOC section
   useEffect(() => {
@@ -69,6 +71,7 @@ export default function ProjectCaseStudy() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  if (projectMeta && isConfidential(projectMeta)) return <LockedProjectPage p={projectMeta} />
   if (projectMeta && !study) return <ProjectSummary p={projectMeta} />
 
   if (!study || !projectMeta) {
