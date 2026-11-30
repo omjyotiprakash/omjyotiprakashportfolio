@@ -1,15 +1,9 @@
 import { Meta } from '@/components/Meta'
-import { FeaturedProject, ProjectCard, projectOrder } from '@/pages/Home'
-import { projects } from '@/data/site'
+import { Showcase, orderedProjects } from '@/pages/Home'
 import { QuoteCard } from '@/components/QuoteCard'
-import type { Project } from '@/types'
 
 export default function Projects() {
-  // Same order as the home page, then anything not listed there.
-  const ordered = [
-    ...projectOrder.map((slug) => projects.find((p) => p.slug === slug)).filter((p): p is Project => Boolean(p)),
-    ...projects.filter((p) => !projectOrder.includes(p.slug)),
-  ]
+  const ordered = orderedProjects()
 
   return (
     <>
@@ -24,17 +18,8 @@ export default function Projects() {
           <p className="mt-4 text-lg text-neutral-500">Real products for real people, designed, built and deployed end to end.</p>
         </header>
 
-        {/* Same layout as the home page: one featured card, the rest two per row. */}
-        {ordered[0] && (
-          <div className="mt-10">
-            <FeaturedProject p={ordered[0]} />
-          </div>
-        )}
-        <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-6">
-          {ordered.slice(1).map((p, i) => (
-            <ProjectCard key={p.slug} p={p} index={i + 2} />
-          ))}
-        </div>
+        {/* The same stacking cards as the home page. */}
+        <Showcase items={ordered} className="mt-10" />
 
         <QuoteCard page="projects" className="mt-24" />
       </main>

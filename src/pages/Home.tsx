@@ -491,177 +491,7 @@ function ProjectCover({ p }: { p: Project }) {
   )
 }
 
-function StackPill({ name }: { name: string }) {
-  const icon = stackSlug[name]
-  return (
-    /* Hover never changes layout: the pill lifts (transform only) and its name
-       floats above as a tooltip, so the row and the Case study link stay put. */
-    <div className="group/pill relative -ml-2 first:ml-0 hover:z-10" title={name}>
-      <span className="flex size-10 items-center justify-center rounded-full border bg-muted transition-transform duration-300 ease-out group-hover/pill:-translate-y-1 dark:bg-accent">
-        {icon ? (
-          <BrandIcon slug={icon.slug} name={name} invertInDark={icon.invertInDark} className="size-5" />
-        ) : (
-          <span className="text-[10px] font-semibold text-neutral-500">{name.slice(0, 2)}</span>
-        )}
-      </span>
-      <span
-        aria-hidden
-        className="pointer-events-none absolute bottom-full left-1/2 mb-2 -translate-x-1/2 translate-y-1 rounded-md bg-neutral-900 px-2 py-1 text-xs whitespace-nowrap text-white opacity-0 shadow-lg transition-[opacity,transform] duration-200 group-hover/pill:translate-y-0 group-hover/pill:opacity-100 dark:bg-white dark:text-neutral-900"
-      >
-        {name}
-      </span>
-    </div>
-  )
-}
 
-
-function StatusBadge2({ p }: { p: Project }) {
-  const st = statusOf(p)
-  if (st.tone === 'red')
-    return (
-      <div
-        title="Private project: details can't be shared"
-        className="flex items-center gap-1.5 rounded-md border border-red-500 bg-red-500/15 px-2 py-0.5 text-red-600 dark:text-red-400"
-      >
-        <Lock className="size-3.5" />
-        <p className="text-sm font-medium">{st.label}</p>
-      </div>
-    )
-  return (
-    <div
-      className={cn(
-        'flex items-center gap-2 rounded-md border px-2 py-0.5',
-        st.tone === 'green' ? 'border-green-500 bg-green-300/20' : 'border-amber-500 bg-amber-300/20',
-      )}
-    >
-      <span className={cn('size-2 rounded-full', st.tone === 'green' ? 'bg-green-500' : 'bg-amber-500')} />
-      <p className="text-sm">{st.label}</p>
-    </div>
-  )
-}
-
-function CoverLinks({ p }: { p: Project }) {
-  return (
-    <div className="absolute right-3 bottom-3 flex gap-2">
-      {p.liveUrl && (
-        <a
-          href={p.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`View ${p.title} live`}
-          className="flex size-10 items-center justify-center rounded-full bg-white text-black transition-transform hover:scale-105"
-        >
-          <ArrowUpRight className="size-5" />
-        </a>
-      )}
-      {p.githubUrl && (
-        <a
-          href={p.githubUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`View ${p.title} GitHub repository`}
-          className="flex size-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition-colors hover:bg-black"
-        >
-          <SocialGlyph icon="github" />
-        </a>
-      )}
-    </div>
-  )
-}
-
-function Cover({ p, index, className }: { p: Project; index: number; className?: string }) {
-  return (
-    <div
-      className={cn(
-        'relative overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 dark:border-neutral-800 dark:bg-neutral-900',
-        className,
-      )}
-    >
-      <ProjectCover p={p} />
-      <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent opacity-70" />
-      <span className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/70 px-2.5 py-0.5 font-mono text-[11px] text-white">
-        {String(index).padStart(2, '0')}
-      </span>
-      <CoverLinks p={p} />
-    </div>
-  )
-}
-
-function ReadMore({ p }: { p: Project }) {
-  if (isConfidential(p))
-    return (
-      <LockedCaseStudyButton
-        p={p}
-        className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium whitespace-nowrap text-neutral-500 transition-colors hover:text-red-500"
-      >
-        <Lock className="size-3.5" /> Case study
-      </LockedCaseStudyButton>
-    )
-  return (
-    <Link
-      to={`/projects/${p.slug}`}
-      className="group/link inline-flex shrink-0 items-center gap-1 text-sm font-medium whitespace-nowrap text-neutral-500 transition-colors hover:text-foreground"
-    >
-      <span className="relative">
-        Case study
-        <span className="absolute bottom-0 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-200 group-hover/link:origin-left group-hover/link:scale-x-100" />
-      </span>
-      <ArrowRight className="size-4 transition-transform group-hover/link:translate-x-0.5" />
-    </Link>
-  )
-}
-
-/* Big card: screenshot on the left, details on the right (stacked on mobile). */
-export function FeaturedProject({ p }: { p: Project }) {
-  return (
-    <article data-lockable className="group relative grid gap-6 rounded-3xl border border-neutral-200 bg-neutral-50 p-3 md:grid-cols-[1.35fr_1fr] md:items-center md:p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
-      <Cover p={p} index={1} className="aspect-16/10" />
-      <div className="px-2 pb-3 md:px-0 md:pr-3 md:pb-0">
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-[11px] tracking-widest text-neutral-500 uppercase">Featured · {p.year}</span>
-          <StatusBadge2 p={p} />
-        </div>
-        <h3 className="mt-3 font-serif text-3xl font-medium tracking-tight italic sm:text-4xl">{p.title}</h3>
-        <p className="mt-1 text-xs font-medium tracking-wide text-neutral-500">{p.tagline}</p>
-        <p className="mt-3 line-clamp-3 text-sm leading-6 text-neutral-500">{p.summary}</p>
-        <div className="mt-5 flex items-center justify-between gap-3">
-          <div className="group/stack flex items-center pl-2">
-            {p.stack.slice(0, 4).map((s) => (
-              <StackPill key={s} name={s} />
-            ))}
-          </div>
-          <ReadMore p={p} />
-        </div>
-      </div>
-    </article>
-  )
-}
-
-export function ProjectCard({ p, index }: { p: Project; index: number }) {
-  return (
-    <article data-lockable className="group relative w-full rounded-2xl">
-      <Cover p={p} index={index} className="aspect-16/10" />
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h3 className="mt-6 font-serif text-2xl font-medium tracking-tight italic sm:text-3xl">{p.title}</h3>
-          <p className="mt-1 text-xs font-medium tracking-wide text-neutral-500">{p.tagline}</p>
-        </div>
-        <div className="mt-7 shrink-0">
-          <StatusBadge2 p={p} />
-        </div>
-      </div>
-      <p className="mt-3 line-clamp-2 text-sm leading-6 text-neutral-500">{p.summary}</p>
-      <div className="mt-5 flex items-center justify-between gap-3">
-        <div className="group/stack flex items-center pl-2">
-          {p.stack.slice(0, 4).map((s) => (
-            <StackPill key={s} name={s} />
-          ))}
-        </div>
-        <ReadMore p={p} />
-      </div>
-    </article>
-  )
-}
 
 /* Order on the home page: first one is the big featured card. */
 export const projectOrder = ['quicknote', 'amdox-erp', 'bookmymeals']
@@ -789,10 +619,16 @@ function ShowcaseStatus({ p }: { p: Project }) {
   )
 }
 
-function ProjectsSection() {
-  const shown = projectOrder
-    .map((slug) => projects.find((p) => p.slug === slug))
-    .filter((p): p is Project => Boolean(p))
+/* Projects in the home page order, then any not listed there. */
+export function orderedProjects() {
+  return [
+    ...projectOrder.map((slug) => projects.find((p) => p.slug === slug)).filter((p): p is Project => Boolean(p)),
+    ...projects.filter((p) => !projectOrder.includes(p.slug)),
+  ]
+}
+
+/* The stacking project cards, used on the home page and on /projects. */
+export function Showcase({ items, className }: { items: Project[]; className?: string }) {
   const list = useRef<HTMLDivElement>(null)
 
   /* How far each card is covered by the next one, for the shrink and dim.
@@ -847,8 +683,21 @@ function ProjectsSection() {
       sizes.disconnect()
       window.removeEventListener('scroll', onScroll)
     }
-  }, [])
+  }, [items.length])
 
+  return (
+    <div ref={list} className={cn('flex flex-col gap-8', className)}>
+      {items.map((p, i) => (
+        <ShowcaseCard key={p.slug} p={p} index={i} total={items.length} />
+      ))}
+    </div>
+  )
+}
+
+function ProjectsSection() {
+  const shown = projectOrder
+    .map((slug) => projects.find((p) => p.slug === slug))
+    .filter((p): p is Project => Boolean(p))
   if (!shown.length) return null
   return (
     <section className="mx-auto w-full max-w-3xl">
@@ -858,11 +707,7 @@ function ProjectsSection() {
         </SectionTitle>
         <p className="text-sm text-neutral-500">Shipped, used, still improving</p>
       </div>
-      <div ref={list} className="mt-8 flex flex-col gap-8">
-        {shown.map((p, i) => (
-          <ShowcaseCard key={p.slug} p={p} index={i} total={shown.length} />
-        ))}
-      </div>
+      <Showcase items={shown} className="mt-8" />
       <div className="mt-7 flex justify-center">
         <Link to="/projects" className={cn(outlineButton, 'my-5')}>
           Browse every project
