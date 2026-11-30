@@ -57,13 +57,7 @@ function DeniedPanel({ title, onClose }: { title: string; onClose: () => void })
 }
 
 function DeniedLock({ big = false }: { big?: boolean }) {
-  return (
-    <div className={cn('relative grid place-items-center', big ? 'size-24' : 'size-16')}>
-      <span className="absolute inset-0 animate-ping rounded-full bg-red-500/25" />
-      <span className="absolute inset-0 rounded-full bg-red-500/15 shadow-[0_0_44px_rgba(239,68,68,0.6)] ring-1 ring-red-400/50" />
-      <Lock className={cn('denied-lock relative text-red-300', big ? 'size-10' : 'size-7')} />
-    </div>
-  )
+  return <Lock className={cn('denied-lock text-red-300', big ? 'size-12' : 'size-9')} strokeWidth={1.75} />
 }
 
 /* Stands in for the "Case study" link. It must sit inside an element marked
