@@ -148,7 +148,7 @@ function RotatingRole() {
 function Hero() {
   const banner = useImage()
   return (
-    <section className="mx-auto w-full max-w-3xl">
+    <section ref={useOffscreenPause()} className="mx-auto w-full max-w-3xl">
       <div className="relative">
         <div className="relative z-0 mx-auto my-5 h-42 w-full overflow-hidden rounded-2xl shadow-xl sm:h-72 md:h-80">
           {profile.banner && banner.ok ? (
@@ -299,6 +299,20 @@ function ResumeMenu() {
   )
 }
 
+/* Marks a section with data-offscreen while it is out of view, which pauses its
+   CSS animations (see index.css), so off-screen decoration costs nothing. */
+function useOffscreenPause() {
+  const ref = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const seen = new IntersectionObserver(([entry]) => el.toggleAttribute('data-offscreen', !entry.isIntersecting), { rootMargin: '100px' })
+    seen.observe(el)
+    return () => seen.disconnect()
+  }, [])
+  return ref
+}
+
 /* ─────────────────────────── Tech Stack ─────────────────────────── */
 
 function BrandIcon({ slug, name, invertInDark, logoColor, className }: { slug: string; name: string; invertInDark?: boolean; logoColor?: string; className?: string }) {
@@ -366,7 +380,7 @@ function TechStack() {
   }, [open])
 
   return (
-    <section className="mx-auto w-full max-w-3xl">
+    <section ref={useOffscreenPause()} className="mx-auto w-full max-w-3xl">
       <SectionTitle icon={<Cpu />}>Stack I Trust</SectionTitle>
       <div
         ref={wrap}
@@ -640,12 +654,176 @@ export function ProjectCard({ p, index }: { p: Project; index: number }) {
 /* Order on the home page: first one is the big featured card. */
 export const projectOrder = ['quicknote', 'amdox-erp', 'bookmymeals']
 
+/* One card of the home page showcase: tinted in the project's accent, with its
+   screenshot tilted off the edge. Cards stick as you scroll, each sliding over
+   the one before, shrinking and dimming a little as it is covered. */
+function ShowcaseCard({ p, index, total }: { p: Project; index: number; total: number }) {
+  const confidential = statusOf(p).tone === 'red'
+  return (
+    <article
+      className="showcase-card group sticky overflow-hidden rounded-[28px] text-white"
+      style={{ '--accent': p.accent ?? '#737373', top: `calc(1.5rem + ${index} * 1.1rem)` } as CSSProperties}
+    >
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] bg-size-[18px_18px] mask-[linear-gradient(to_bottom,black,transparent_75%)]" />
+      <div className="relative grid md:min-h-[28rem] md:grid-cols-[1fr_1.1fr]">
+        <div className="relative z-10 flex flex-col p-6 sm:p-8">
+          <div className="flex items-center justify-between gap-3">
+            <span className="font-mono text-xs tracking-widest text-white/55">
+              <span className="text-(--accent)">{String(index + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
+              <span className="ml-2 uppercase">· {p.year}</span>
+            </span>
+            <ShowcaseStatus p={p} />
+          </div>
+          <h3 className="mt-5 font-serif text-4xl tracking-tight italic sm:text-5xl">{p.title}</h3>
+          <p className="mt-2 max-w-sm text-sm leading-6 text-white/65">{p.tagline}</p>
+          {p.proof && (
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {p.proof.map((fact) => (
+                <li key={fact} className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/6 px-3 py-1 text-xs text-white/85">
+                  <span className="size-1.5 rounded-full bg-(--accent) shadow-[0_0_8px_var(--accent)]" />
+                  {fact}
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="mt-6 flex items-center gap-1.5 md:mt-auto md:pt-6">
+            {p.stack.slice(0, 5).map((s) => {
+              const icon = stackSlug[s]
+              return (
+                <span key={s} title={s} className="flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/8">
+                  {icon ? (
+                    <BrandIcon slug={icon.slug} name={s} className={cn('size-4.5', icon.invertInDark && 'invert')} />
+                  ) : (
+                    <span className="text-[10px] font-semibold text-white/70">{s.slice(0, 2)}</span>
+                  )}
+                  <span className="sr-only">{s}</span>
+                </span>
+              )
+            })}
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            {p.liveUrl && (
+              <a
+                href={p.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-10 items-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-neutral-900 transition-transform hover:scale-105"
+              >
+                Visit live <ArrowUpRight className="size-4" />
+              </a>
+            )}
+            {p.githubUrl && (
+              <a
+                href={p.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${p.title} on GitHub`}
+                className="flex size-10 items-center justify-center rounded-full border border-white/15 bg-white/8 transition-colors hover:bg-white/15"
+              >
+                <SocialGlyph icon="github" />
+              </a>
+            )}
+            {confidential && (
+              <span className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/12 bg-white/6 px-4 text-sm text-white/70">
+                <Lock className="size-4" /> Private project
+              </span>
+            )}
+            <Link
+              to={`/projects/${p.slug}`}
+              className="group/link inline-flex h-10 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-white/80 transition-colors hover:text-white"
+            >
+              Case study <ArrowRight className="size-4 transition-transform group-hover/link:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+
+        <div className="relative h-56 sm:h-72 md:h-auto">
+          <div className="showcase-shot absolute top-0 -right-8 -bottom-10 left-6 overflow-hidden rounded-xl md:top-10 md:left-0">
+            <ProjectCover p={p} />
+          </div>
+        </div>
+      </div>
+      <div aria-hidden className="showcase-dim pointer-events-none absolute inset-0 bg-black" />
+    </article>
+  )
+}
+
+function ShowcaseStatus({ p }: { p: Project }) {
+  const st = statusOf(p)
+  if (st.tone === 'red')
+    return (
+      <span className="flex items-center gap-1.5 rounded-full border border-red-400/40 bg-red-500/15 px-2.5 py-0.5 text-xs font-medium text-red-300">
+        <Lock className="size-3" /> {st.label}
+      </span>
+    )
+  return (
+    <span className="flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+      <span className="live-dot text-emerald-400" /> {st.label}
+    </span>
+  )
+}
+
 function ProjectsSection() {
   const shown = projectOrder
     .map((slug) => projects.find((p) => p.slug === slug))
     .filter((p): p is Project => Boolean(p))
-  const [first, ...rest] = shown
-  if (!first) return null
+  const list = useRef<HTMLDivElement>(null)
+
+  /* How far each card is covered by the next one, for the shrink and dim.
+     Positions are measured only when sizes change; while scrolling, each frame
+     is arithmetic plus a transform and an opacity, both handled by the GPU. */
+  useEffect(() => {
+    const el = list.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const cards = [...el.children] as HTMLElement[]
+    const dims = cards.map((c) => c.querySelector<HTMLElement>('.showcase-dim'))
+    let tops: number[] = []
+    let heights: number[] = []
+    let stick: number[] = []
+    let shown = cards.map(() => -1)
+    let frame = 0
+
+    const measure = () => {
+      const gap = parseFloat(getComputedStyle(el).rowGap) || 0
+      let y = el.getBoundingClientRect().top + window.scrollY
+      heights = cards.map((c) => c.offsetHeight)
+      tops = heights.map((h) => {
+        const top = y
+        y += h + gap
+        return top
+      })
+      stick = cards.map((c) => parseFloat(getComputedStyle(c).top) || 0)
+      shown = cards.map(() => -1)
+      update()
+    }
+    const update = () => {
+      frame = 0
+      const sy = window.scrollY
+      for (let i = 0; i < cards.length - 1; i++) {
+        const cur = Math.max(tops[i] - sy, stick[i])
+        const next = Math.max(tops[i + 1] - sy, stick[i + 1])
+        const p = Math.round(Math.min(1, Math.max(0, 1 - (next - cur) / heights[i])) * 200) / 200
+        if (p === shown[i]) continue
+        shown[i] = p
+        cards[i].style.transform = `scale(${1 - p * 0.06})`
+        if (dims[i]) dims[i]!.style.opacity = String(p * 0.55)
+      }
+    }
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    measure()
+    const sizes = new ResizeObserver(measure)
+    sizes.observe(el)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => {
+      cancelAnimationFrame(frame)
+      sizes.disconnect()
+      window.removeEventListener('scroll', onScroll)
+    }
+  }, [])
+
+  if (!shown.length) return null
   return (
     <section className="mx-auto w-full max-w-3xl">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
@@ -654,12 +832,9 @@ function ProjectsSection() {
         </SectionTitle>
         <p className="text-sm text-neutral-500">Shipped, used, still improving</p>
       </div>
-      <div className="mt-6">
-        <FeaturedProject p={first} />
-      </div>
-      <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-6">
-        {rest.map((p, i) => (
-          <ProjectCard key={p.slug} p={p} index={i + 2} />
+      <div ref={list} className="mt-8 flex flex-col gap-8">
+        {shown.map((p, i) => (
+          <ShowcaseCard key={p.slug} p={p} index={i} total={shown.length} />
         ))}
       </div>
       <div className="mt-7 flex justify-center">
@@ -815,7 +990,7 @@ function Tools() {
   }, [hover])
 
   return (
-    <section className="mx-auto my-10 mb-20 w-full max-w-3xl">
+    <section ref={useOffscreenPause()} className="mx-auto my-10 mb-20 w-full max-w-3xl">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
         <h2 className="mt-7 font-serif text-3xl font-semibold italic sm:text-4xl">Daily Drivers</h2>
         <p className="mt-2 text-base text-neutral-500">The apps behind the work</p>

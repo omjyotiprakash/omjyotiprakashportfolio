@@ -27,11 +27,19 @@ export function DriftScroller({ count, paused = false, children }: { count: numb
     let drift = 0
     let drag: { x: number; from: number; moved: boolean } | null = null
     let ready = false
+    let running = false
+    // the width of one copy, measured only when the size changes
+    let width = 0
+    const measure = () => {
+      width = (row.children[count] as HTMLElement).offsetLeft - (row.children[0] as HTMLElement).offsetLeft
+    }
+    measure()
+    const sizes = new ResizeObserver(measure)
+    sizes.observe(row)
 
     const tick = (now: number) => {
       const dt = Math.min(now - last, 50)
       last = now
-      const width = (row.children[count] as HTMLElement).offsetLeft - (row.children[0] as HTMLElement).offsetLeft
 
       if (width > 0) {
         if (!ready) {
@@ -50,9 +58,24 @@ export function DriftScroller({ count, paused = false, children }: { count: numb
           row.style.transform = `translate3d(${-drift}px, 0, 0)`
         }
       }
-      frame = requestAnimationFrame(tick)
+      if (running) frame = requestAnimationFrame(tick)
     }
-    frame = requestAnimationFrame(tick)
+
+    // only run while the strip is on screen
+    const seen = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !running) {
+        running = true
+        last = performance.now()
+        frame = requestAnimationFrame(tick)
+      } else if (!entry.isIntersecting && running) {
+        running = false
+        cancelAnimationFrame(frame)
+      running = false
+      seen.disconnect()
+      sizes.disconnect()
+      }
+    })
+    seen.observe(el)
 
     const down = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return

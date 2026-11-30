@@ -15,6 +15,10 @@ export interface Project {
   githubUrl?: string
   liveUrl?: string
   demoNote?: string
+  /** Colour of the project's card on the home page */
+  accent?: string
+  /** Short public facts shown as chips on the home page card */
+  proof?: string[]
 }
 
 export interface CaseStudy {

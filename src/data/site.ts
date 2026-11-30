@@ -47,6 +47,8 @@ export const projects: Project[] = [
     architectureSummary:
       'Next.js on Vercel renders public pages and hosts the React app; an Express REST API with Socket.IO on Render stores data in MongoDB.',
     liveUrl: 'https://quicknote.co.in',
+    accent: '#f97316',
+    proof: ['~330 API endpoints', 'Voice calls & live rooms', 'Installable app'],
   },
   {
     slug: 'bookmymeals',
@@ -73,6 +75,8 @@ export const projects: Project[] = [
     ],
     architectureSummary:
       'React 19 SPA on Vercel calling a layered Express 5 + TypeScript API on Render, with Prisma and PostgreSQL on Neon, Cloudinary for images and Server-Sent Events for live updates.',
+    accent: '#e11d48',
+    proof: ['Three-sided marketplace', 'Automatic monthly billing', 'Tamper-proof history'],
   },
   {
     slug: 'amdox-erp',
@@ -101,6 +105,8 @@ export const projects: Project[] = [
       'React 19 SPA on Vercel calling an Express 5 REST API on Render (routes → controllers → services → Mongoose models), with MongoDB Atlas for storage.',
     githubUrl: 'https://github.com/omjyotiprakash/amdox-erp',
     liveUrl: 'https://amdox-erp-psi.vercel.app/',
+    accent: '#3b82f6',
+    proof: ['120 automated tests', 'Role-based access', 'Installable app'],
   },
 ]
 
