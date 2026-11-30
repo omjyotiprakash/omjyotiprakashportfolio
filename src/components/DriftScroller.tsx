@@ -119,7 +119,7 @@ export function DriftScroller({ count, paused = false, children }: { count: numb
     <div
       ref={view}
       onDragStart={(e) => e.preventDefault()}
-      className="cursor-grab overflow-x-auto overscroll-x-contain py-8 select-none [scrollbar-width:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+      className="cursor-grab overflow-x-auto overscroll-x-contain py-8 select-none scrollbar-none active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
     >
       <div ref={track} className="flex w-max items-center gap-3">
         {children}

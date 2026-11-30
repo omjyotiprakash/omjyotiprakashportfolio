@@ -508,11 +508,11 @@ function ShowcaseCard({ p, index, total }: { p: Project; index: number; total: n
       style={{ '--accent': p.accent ?? '#737373', top: `calc(1.5rem + ${index} * 1.1rem)` } as CSSProperties}
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] bg-size-[18px_18px] mask-[linear-gradient(to_bottom,black,transparent_75%)]" />
-      <div className="relative grid md:min-h-[28rem] md:grid-cols-[1fr_1.1fr]">
+      <div className="relative grid md:min-h-112 md:grid-cols-[1fr_1.1fr]">
         <div className="relative z-10 flex flex-col p-6 sm:p-8">
           <div className="flex items-center justify-between gap-3">
             <span className="font-mono text-xs tracking-widest text-white/55">
-              <span className="text-(--accent)">{String(index + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
+              <span className="text-accent">{String(index + 1).padStart(2, '0')}</span> / {String(total).padStart(2, '0')}
               <span className="ml-2 uppercase">· {p.year}</span>
             </span>
             <ShowcaseStatus p={p} />
@@ -523,7 +523,7 @@ function ShowcaseCard({ p, index, total }: { p: Project; index: number; total: n
             <ul className="mt-5 flex flex-wrap gap-2">
               {p.proof.map((fact) => (
                 <li key={fact} className="flex items-center gap-1.5 rounded-full border border-white/12 bg-white/6 px-3 py-1 text-xs text-white/85">
-                  <span className="size-1.5 rounded-full bg-(--accent) shadow-[0_0_8px_var(--accent)]" />
+                  <span className="size-1.5 rounded-full bg-accent shadow-[0_0_8px_var(--accent)]" />
                   {fact}
                 </li>
               ))}
@@ -533,9 +533,9 @@ function ShowcaseCard({ p, index, total }: { p: Project; index: number; total: n
             {p.stack.slice(0, 5).map((s) => {
               const icon = stackSlug[s]
               return (
-                <span key={s} title={s} className="flex size-8 items-center justify-center rounded-[4px] bg-white shadow-[0_4px_12px_-4px_rgb(0_0_0/0.6)] ring-1 ring-white/25 transition-transform duration-200 hover:-translate-y-0.5">
+                <span key={s} title={s} className="flex size-8 items-center justify-center rounded-lg bg-white shadow-[0_4px_12px_-4px_rgb(0_0_0/0.6)] ring-1 ring-white/25 transition-transform duration-200 hover:-translate-y-0.5">
                   {icon ? (
-                    <BrandIcon slug={icon.slug} name={s} logoColor={icon.onWhite} className="size-[18px]" />
+                    <BrandIcon slug={icon.slug} name={s} logoColor={icon.onWhite} className="size-4.5" />
                   ) : (
                     <span className="text-[10px] font-semibold text-neutral-600">{s.slice(0, 2)}</span>
                   )}
