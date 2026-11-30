@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import {
   ArrowRight,
@@ -691,7 +691,7 @@ function ShowcaseCard({ p, index, total }: { p: Project; index: number; total: n
             {p.stack.slice(0, 5).map((s) => {
               const icon = stackSlug[s]
               return (
-                <span key={s} title={s} className="flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/8">
+                <span key={s} title={s} className="flex size-9 items-center justify-center rounded-[10px] border border-white/10 bg-white/8">
                   {icon ? (
                     <BrandIcon slug={icon.slug} name={s} className={cn('size-4.5', icon.invertInDark && 'invert')} />
                   ) : (
@@ -988,6 +988,20 @@ function Timeline({ title, icon, items }: { title: string; icon: ReactNode; item
 function Tools() {
   const [hover, setHover] = useState<number | null>(null)
   const scaleFor = (i: number) => (hover === i ? 1.35 : 1)
+  const grid = useRef<HTMLDivElement>(null)
+  /* how far to slide the name label so it stays on screen near the edges */
+  const [nudge, setNudge] = useState(0)
+
+  useLayoutEffect(() => {
+    const button = hover === null ? null : (grid.current?.children[hover] as HTMLElement | undefined)
+    const label = button?.firstElementChild as HTMLElement | null | undefined
+    if (!button || !label) return setNudge(0)
+    const box = button.getBoundingClientRect() // its centre doesn't move as it grows
+    const width = label.offsetWidth
+    const left = box.left + box.width / 2 - width / 2
+    const pad = 8
+    setNudge(Math.max(0, pad - left) + Math.min(0, window.innerWidth - pad - (left + width)))
+  }, [hover])
 
   /* a tap anywhere else puts the chosen icon back */
   useEffect(() => {
@@ -1006,6 +1020,7 @@ function Tools() {
         <p className="mt-2 text-base text-neutral-500">The apps behind the work</p>
       </div>
       <div
+        ref={grid}
         className="mx-auto mt-12 flex max-w-116 flex-wrap items-end justify-center gap-x-4 gap-y-6 sm:gap-x-5"
         onMouseLeave={() => setHover(null)}
       >
@@ -1036,7 +1051,8 @@ function Tools() {
                   'pointer-events-none absolute -top-9 rounded-full bg-white px-3 py-1 text-xs font-medium whitespace-nowrap text-neutral-900 shadow-lg ring-1 ring-neutral-200 transition-all duration-150 dark:ring-0',
                   hover === i ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0',
                 )}
-                style={{ transform: `scale(${1 / s})` }}
+                /* the icon is scaled by s, so the slide is divided by it to land exactly */
+                style={{ transform: `scale(${1 / s})`, marginLeft: hover === i ? nudge / s : 0 }}
               >
                 {t.name}
               </span>
