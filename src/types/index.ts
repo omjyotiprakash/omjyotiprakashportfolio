@@ -88,17 +88,6 @@ export interface CaseStudy {
   futureImprovements: string[]
 }
 
-export interface Article {
-  slug: string
-  title: string
-  description: string
-  publishedAt: string
-  readingTime: string
-  category: string
-  tags: string[]
-  content: string
-}
-
 export interface ExperienceItem {
   period: string
   role: string

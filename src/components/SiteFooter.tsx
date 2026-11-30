@@ -7,7 +7,6 @@ const explore = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
-  { to: '/writing', label: 'Writing' },
   { to: '/experience', label: 'Experience' },
   { to: '/engineering', label: 'Engineering' },
   { to: '/lab', label: 'Lab' },

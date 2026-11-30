@@ -118,12 +118,6 @@ export default function Now() {
                   <strong>Deepening Backend Reliability:</strong> Writing resilient Express/Node micro-services with automated unit tests and centralized error pipelines.
                 </span>
               </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary font-bold">3.</span>
-                <span>
-                  <strong>Publishing Regularly:</strong> Documenting debugging breakthroughs and architectural patterns in my <Link to="/writing" className="text-primary underline">Engineering Journal</Link>.
-                </span>
-              </li>
             </ul>
           </section>
 

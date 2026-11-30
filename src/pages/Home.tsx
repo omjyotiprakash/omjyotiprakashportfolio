@@ -3,10 +3,8 @@ import { Link } from 'react-router'
 import {
   ArrowRight,
   ArrowUpRight,
-  BookOpenText,
   Briefcase,
   GraduationCap,
-  Calendar,
   Lock,
   ChevronDown,
   Compass,
@@ -22,7 +20,6 @@ import { GithubActivity } from '@/components/GithubActivity'
 import { SocialGlyph, ScribbleArrow, VerifiedBadge } from '@/components/SocialIcons'
 import { profile, simpleIcon } from '@/data/profile'
 import { experience, projects, site } from '@/data/site'
-import { articles } from '@/data/articles'
 import { cn } from '@/lib/utils'
 import { canHover } from '@/lib/canHover'
 import type { Project } from '@/types'
@@ -57,7 +54,6 @@ export default function Home() {
           user={profile.githubUsername}
           title={<SectionTitle icon={<SocialGlyph icon="github" />}>Commit Log</SectionTitle>}
         />
-        <WritingSection />
         <Tools />
         {profile.linkGroups.map((g) => (
           <LinkGroup key={g.title} {...g} />
@@ -718,58 +714,12 @@ function Timeline({ title, icon, items }: { title: string; icon: ReactNode; item
   )
 }
 
-/* ─────────────────────────── Writing ─────────────────────────── */
-
-function WritingSection() {
-  return (
-    <section className="mx-auto mt-10 w-full max-w-3xl">
-      <SectionTitle icon={<BookOpenText />}>Notes &amp; Essays</SectionTitle>
-      <div className="flex flex-col gap-10 md:gap-0">
-        {articles.slice(0, 3).map((a) => (
-          <Link
-            key={a.slug}
-            to={`/writing/${a.slug}`}
-            className="group flex flex-col gap-4 transition-all duration-300 sm:flex-row sm:items-center sm:justify-between sm:gap-8"
-          >
-            <div className="flex min-w-0 flex-col gap-2">
-              <h3 className="mt-7 font-serif text-lg font-semibold italic transition-colors group-hover:text-neutral-500 sm:text-3xl">
-                {a.title}
-              </h3>
-              <p className="mt-2 line-clamp-1 max-w-xl text-xs text-neutral-500 sm:text-sm">{a.description}</p>
-              <p className="flex items-center gap-1.5 text-xs text-neutral-500 sm:text-sm">
-                <Calendar className="size-4" />
-                <time>{a.publishedAt}</time>
-                <span aria-hidden="true">·</span>
-                {a.readingTime}
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-1 text-xs text-neutral-500 transition-colors group-hover:text-foreground sm:text-sm">
-              <span className="whitespace-nowrap">Read note</span>
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-            </div>
-          </Link>
-        ))}
-      </div>
-      <div className="mt-7 flex justify-center">
-        <Link to="/writing" className={cn(outlineButton, 'my-5')}>
-          All notes
-        </Link>
-      </div>
-    </section>
-  )
-}
-
 /* ─────────────────────────── Tools ─────────────────────────── */
 
-/* App-icon tiles that magnify like a dock: the hovered icon grows most,
-   its neighbours a little, and a white label pops up above it. */
+/* App-icon tiles: only the hovered icon grows, and a white label pops up above it. */
 function Tools() {
   const [hover, setHover] = useState<number | null>(null)
-  const scaleFor = (i: number) => {
-    if (hover === null) return 1
-    const d = Math.abs(i - hover)
-    return d === 0 ? 1.35 : d === 1 ? 1.15 : 1
-  }
+  const scaleFor = (i: number) => (hover === i ? 1.35 : 1)
   return (
     <section className="mx-auto my-10 mb-20 w-full max-w-3xl">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
@@ -777,7 +727,7 @@ function Tools() {
         <p className="mt-2 text-base text-neutral-500">The apps behind the work</p>
       </div>
       <div
-        className="mt-12 flex flex-wrap items-end justify-center gap-x-4 gap-y-6 sm:gap-x-5"
+        className="mx-auto mt-12 flex max-w-[29rem] flex-wrap items-end justify-center gap-x-4 gap-y-6 sm:gap-x-5"
         onMouseLeave={() => setHover(null)}
       >
         {profile.tools.map((t, i) => {
@@ -810,7 +760,7 @@ function Tools() {
                 {/* glossy top highlight */}
                 <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent" />
                 <img
-                  src={`https://cdn.simpleicons.org/${t.slug}/${t.fg.replace('#', '')}`}
+                  src={t.src ?? `https://cdn.simpleicons.org/${t.slug}/${t.fg?.replace('#', '')}`}
                   alt=""
                   loading="lazy"
                   className="relative size-[56%] object-contain"

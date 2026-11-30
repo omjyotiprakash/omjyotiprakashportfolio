@@ -34,7 +34,7 @@ This repository houses the personal engineering website and technical headquarte
    - Selected Work showcase with direct case-study jumps
    - The 6-layer MERN request lifecycle blueprint
    - Core engineering philosophy
-   - Currently exploring radar and recent technical articles
+   - Currently exploring radar
 
 2. **About (`/about`)**:
    - Editorial journey: B.Tech in CSE at Biju Patnaik University of Technology (BPUT), Odisha
@@ -60,15 +60,7 @@ This repository houses the personal engineering website and technical headquarte
    - Deep-dive technical pillars: Frontend state boundaries, REST API controller layering, MongoDB compound indexing, JWT auth pipelines, Web performance budgets, and Structured AI schema validation.
    - Syntax-highlighted code blocks with one-click copy and line numbering.
 
-6. **Writing / Engineering Journal (`/writing` & `/writing/:slug`)**:
-   - Practical, non-fabricated technical essays with reading progress bars, code examples, and related notes:
-     - *Building Production Authentication in MERN Without Shortcuts*
-     - *Preventing Over-Fetching: Schema Design and Compound Indexing in MongoDB*
-     - *State Management from Scratch: Modeling Shopping Carts Without Chaos*
-     - *Practical Patterns for Integrating LLMs into Web Applications*
-     - *The Discipline of Web Performance: What 100ms Means for User Trust*
-
-7. **Lab / Interactive Experiments (`/lab`)**:
+6. **Lab / Interactive Experiments (`/lab`)**:
    Six real working engineering tools:
    - **REST API Explorer:** Simulate real HTTP requests with customizable methods, latency simulation, and headers
    - **JSON Formatter & Validator:** Live parsing, syntax error line pointers, pretty-printing, and minification
@@ -77,26 +69,26 @@ This repository houses the personal engineering website and technical headquarte
    - **OKLCH Color Studio:** Dynamic sliders tuning Lightness, Chroma, and Hue for design tokens
    - **Database Schema Visualizer:** Interactive schema models and index relationships
 
-8. **Now (`/now`)**:
+7. **Now (`/now`)**:
    - Derek Sivers-inspired snapshot of current builds, active learning tracks, and literature list.
 
-9. **Experience (`/experience`)**:
+8. **Experience (`/experience`)**:
    - Verified timeline of B.Tech CSE degree at Biju Patnaik University of Technology (BPUT) and a web developer internship at Zidio Development.
 
-10. **Uses (`/uses`)**:
+9. **Uses (`/uses`)**:
     - Hardware workstation, VS Code setup, terminal workflow, database tools, and cloud platforms.
 
-11. **Contact (`/contact`)**:
+10. **Contact (`/contact`)**:
     - Validated form (Name, Email, Subject, Message) with toast feedback, direct email copy button, and social links.
 
 ---
 
 ## ⌨️ Interactive Features & Keyboard Shortcuts
 
-- **Command Palette:** Press `Ctrl+K` or `Cmd+K` anywhere to search routes, projects, articles, tools, and actions.
+- **Command Palette:** Press `Ctrl+K` or `Cmd+K` anywhere to search routes, projects, tools, and actions.
 - **Developer Terminal Emulator:** Press backtick (`` ` ``) or click the terminal button to launch the interactive shell (`help`, `about`, `projects`, `skills`, `theme`, `clear`, etc.).
 - **Theme Toggle:** Persistent light (`#F8F8F6`) and dark (`#101010`) modes saved to `localStorage`.
-- **Reading Progress Bar:** Real-time scroll indicator for long-form case studies and articles.
+- **Reading Progress Bar:** Real-time scroll indicator for long-form case studies.
 
 ---
 

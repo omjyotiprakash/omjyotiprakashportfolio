@@ -61,8 +61,10 @@ export const profile = {
   ],
 
   /* "Daily Drivers": app-icon tiles.
-     `slug` is a https://simpleicons.org slug, `bg` the tile colour, `fg` the logo colour. */
+     `slug` is a https://simpleicons.org slug, `bg` the tile colour, `fg` the logo colour.
+     For full-colour logos use `src` instead of `slug`/`fg`: a file in /public. */
   tools: [
+    { name: 'VS Code', src: '/images/logos/vscode.svg', bg: '#ffffff' },
     { name: 'GitHub', slug: 'github', bg: '#181717', fg: '#ffffff' },
     { name: 'Git', slug: 'git', bg: '#F05032', fg: '#ffffff' },
     { name: 'Postman', slug: 'postman', bg: '#FF6C37', fg: '#ffffff' },
@@ -71,7 +73,12 @@ export const profile = {
     { name: 'MongoDB Atlas', slug: 'mongodb', bg: '#001E2B', fg: '#00ED64' },
     { name: 'Vite', slug: 'vite', bg: '#646CFF', fg: '#ffffff' },
     { name: 'Notion', slug: 'notion', bg: '#ffffff', fg: '#000000' },
-  ],
+    { name: 'Chrome DevTools', src: '/images/logos/chrome.svg', bg: '#ffffff' },
+    { name: 'npm', slug: 'npm', bg: '#CB3837', fg: '#ffffff' },
+    { name: 'ESLint', slug: 'eslint', bg: '#4B32C3', fg: '#ffffff' },
+    { name: 'Claude Code', slug: 'claude', bg: '#D97757', fg: '#ffffff' },
+    { name: 'Gemini', src: '/images/logos/gemini.svg', bg: '#ffffff' },
+  ] as { name: string; slug?: string; src?: string; bg: string; fg?: string }[],
 
   /* Link-card groups near the bottom of the home page. */
   linkGroups: [

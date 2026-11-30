@@ -79,8 +79,6 @@ export function TerminalModal({ open, onClose }: TerminalModalProps) {
                 <span>Education and verified internships</span>
                 <span className="font-mono text-primary">lab</span>
                 <span>Navigate to interactive developer workbench</span>
-                <span className="font-mono text-primary">writing</span>
-                <span>Engineering journal articles and guides</span>
                 <span className="font-mono text-primary">now</span>
                 <span>Current explorations, learning, and goals</span>
                 <span className="font-mono text-primary">uses</span>
@@ -207,14 +205,6 @@ export function TerminalModal({ open, onClose }: TerminalModalProps) {
         setTimeout(() => {
           onClose()
           navigate('/lab')
-        }, 300)
-        break
-
-      case 'writing':
-        newOutputs.push({ type: 'response', text: 'Opening Engineering Journal...' })
-        setTimeout(() => {
-          onClose()
-          navigate('/writing')
         }, 300)
         break
 

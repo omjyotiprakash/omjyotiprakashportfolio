@@ -8,7 +8,6 @@ const filedRoutes = [
   { href: '/about', label: 'About — Background, transition to full-stack, cinema' },
   { href: '/projects', label: 'Projects — 5 deep case studies and architecture specs' },
   { href: '/engineering', label: 'Engineering — Systems architecture and code pillars' },
-  { href: '/writing', label: 'Writing — Technical journal and practical guides' },
   { href: '/lab', label: 'Lab — Interactive API explorer, JSON tools, JS playground' },
   { href: '/now', label: 'Now — Current explorations and reading list' },
   { href: '/experience', label: 'Experience — Education and verified internships' },
