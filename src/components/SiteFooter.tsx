@@ -8,7 +8,6 @@ const explore = [
   { to: '/about', label: 'About' },
   { to: '/projects', label: 'Projects' },
   { to: '/experience', label: 'Experience' },
-  { to: '/engineering', label: 'Engineering' },
   { to: '/lab', label: 'Lab' },
   { to: '/now', label: 'Now' },
   { to: '/uses', label: 'Uses' },

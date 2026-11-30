@@ -11,7 +11,6 @@ const pages = {
   About: () => import('@/pages/About'),
   Projects: () => import('@/pages/Projects'),
   ProjectCaseStudy: () => import('@/pages/ProjectCaseStudy'),
-  Engineering: () => import('@/pages/Engineering'),
   Lab: () => import('@/pages/Lab'),
   Now: () => import('@/pages/Now'),
   Experience: () => import('@/pages/Experience'),
@@ -22,7 +21,6 @@ const pages = {
 const About = lazy(pages.About)
 const Projects = lazy(pages.Projects)
 const ProjectCaseStudy = lazy(pages.ProjectCaseStudy)
-const Engineering = lazy(pages.Engineering)
 const Lab = lazy(pages.Lab)
 const Now = lazy(pages.Now)
 const Experience = lazy(pages.Experience)
@@ -75,7 +73,6 @@ export default function App() {
             <Route path="about" element={<About />} />
             <Route path="projects" element={<Projects />} />
             <Route path="projects/:slug" element={<ProjectCaseStudy />} />
-            <Route path="engineering" element={<Engineering />} />
             <Route path="lab" element={<Lab />} />
             <Route path="now" element={<Now />} />
             <Route path="experience" element={<Experience />} />

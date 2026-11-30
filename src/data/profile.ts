@@ -88,7 +88,6 @@ export const profile = {
     {
       title: 'Behind the Code',
       links: [
-        { title: 'Engineering', description: 'How I think about architecture, trade-offs and systems.', to: '/engineering' },
         { title: 'Lab', description: 'Interactive tools and experiments built along the way.', to: '/lab' },
         { title: 'Uses', description: 'Editor, hardware and software I use to get work done.', to: '/uses' },
       ],

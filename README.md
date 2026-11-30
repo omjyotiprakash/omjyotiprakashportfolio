@@ -56,11 +56,7 @@ This repository houses the personal engineering website and technical headquarte
    - **EDUQUIRK** (Modular learner progression & state-driven curriculum interface)
    - **SmartPark** (Real-time parking slot reservation and concurrency race condition simulator)
 
-5. **Engineering (`/engineering`)**:
-   - Deep-dive technical pillars: Frontend state boundaries, REST API controller layering, MongoDB compound indexing, JWT auth pipelines, Web performance budgets, and Structured AI schema validation.
-   - Syntax-highlighted code blocks with one-click copy and line numbering.
-
-6. **Lab / Interactive Experiments (`/lab`)**:
+5. **Lab / Interactive Experiments (`/lab`)**:
    Six real working engineering tools:
    - **REST API Explorer:** Simulate real HTTP requests with customizable methods, latency simulation, and headers
    - **JSON Formatter & Validator:** Live parsing, syntax error line pointers, pretty-printing, and minification
@@ -69,16 +65,16 @@ This repository houses the personal engineering website and technical headquarte
    - **OKLCH Color Studio:** Dynamic sliders tuning Lightness, Chroma, and Hue for design tokens
    - **Database Schema Visualizer:** Interactive schema models and index relationships
 
-7. **Now (`/now`)**:
+6. **Now (`/now`)**:
    - Derek Sivers-inspired snapshot of current builds, active learning tracks, and literature list.
 
-8. **Experience (`/experience`)**:
+7. **Experience (`/experience`)**:
    - Verified timeline of B.Tech CSE degree at Biju Patnaik University of Technology (BPUT) and a web developer internship at Zidio Development.
 
-9. **Uses (`/uses`)**:
+8. **Uses (`/uses`)**:
     - Hardware workstation, VS Code setup, terminal workflow, database tools, and cloud platforms.
 
-10. **Contact (`/contact`)**:
+9. **Contact (`/contact`)**:
     - Validated form (Name, Email, Subject, Message) with toast feedback, direct email copy button, and social links.
 
 ---

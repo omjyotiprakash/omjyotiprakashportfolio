@@ -6,7 +6,6 @@ import {
   Home,
   User,
   FolderGit2,
-  Cpu,
   FlaskConical,
   Clock,
   Briefcase,
@@ -95,16 +94,6 @@ export function CommandPalette({ open, onClose, onOpenTerminal }: CommandPalette
       icon: FolderGit2,
       action: () => {
         navigate('/projects')
-        onClose()
-      },
-    },
-    {
-      id: 'nav-engineering',
-      title: 'Engineering Architecture & Practice',
-      category: 'Navigation',
-      icon: Cpu,
-      action: () => {
-        navigate('/engineering')
         onClose()
       },
     },
