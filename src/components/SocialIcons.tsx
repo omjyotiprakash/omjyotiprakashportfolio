@@ -170,7 +170,7 @@ function Badge({
     >
       <Icon
         className={cn(
-          'size-[22px] overflow-visible transition-transform duration-300 ease-out group-hover/badge:scale-125 group-hover/badge:-rotate-12 group-focus-visible/badge:scale-125 group-focus-visible/badge:-rotate-12 group-data-[open=true]/badge:scale-125 group-data-[open=true]/badge:-rotate-12',
+          'size-5.5 overflow-visible transition-transform duration-300 ease-out group-hover/badge:scale-125 group-hover/badge:-rotate-12 group-focus-visible/badge:scale-125 group-focus-visible/badge:-rotate-12 group-data-[open=true]/badge:scale-125 group-data-[open=true]/badge:-rotate-12',
           t.glow,
         )}
       />
@@ -185,7 +185,7 @@ function Badge({
             <span className="text-[11px] leading-tight font-normal text-neutral-500 dark:text-neutral-400">{note}</span>
           </span>
           {/* pointer */}
-          <span className={cn('absolute right-[18px] -bottom-[5.5px] size-2.5 rotate-45 border-r border-b bg-white sm:right-1/2 sm:translate-x-1/2 dark:bg-neutral-900', t.pointer)} />
+          <span className={cn('absolute right-4.5 bottom-[-5.5px] size-2.5 rotate-45 border-r border-b bg-white sm:right-1/2 sm:translate-x-1/2 dark:bg-neutral-900', t.pointer)} />
         </span>
       </span>
     </button>

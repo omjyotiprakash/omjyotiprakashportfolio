@@ -53,7 +53,7 @@ export function LabSelect({
       <SelectTrigger
         aria-label={label}
         className={cn(
-          'w-full min-w-0 cursor-pointer gap-3 rounded-xl border-border bg-gradient-to-b from-card to-secondary/60 pr-3 pl-2.5 font-mono text-xs text-foreground shadow-raised transition-all duration-200 hover:border-foreground/25 focus-visible:ring-ring/30 data-[size=default]:h-11 data-[state=open]:border-foreground/30 data-[state=open]:ring-[3px] data-[state=open]:ring-ring/20 sm:w-[23rem] [&>svg]:transition-transform [&>svg]:duration-200 data-[state=open]:[&>svg]:rotate-180',
+          'w-full min-w-0 cursor-pointer gap-3 rounded-xl border-border bg-linear-to-b from-card to-secondary/60 pr-3 pl-2.5 font-mono text-xs text-foreground shadow-raised transition-all duration-200 hover:border-foreground/25 focus-visible:ring-ring/30 data-[size=default]:h-11 data-[state=open]:border-foreground/30 data-[state=open]:ring-[3px] data-[state=open]:ring-ring/20 sm:w-92 [&>svg]:transition-transform [&>svg]:duration-200 data-[state=open]:[&>svg]:rotate-180',
           className,
         )}
       >
@@ -68,7 +68,7 @@ export function LabSelect({
         position="popper"
         align="end"
         sideOffset={6}
-        className="z-[1000] w-[max(var(--radix-select-trigger-width),18rem)] max-w-[calc(100vw-2rem)] rounded-2xl border-border bg-popover/95 shadow-[0_24px_60px_-18px_rgb(0_0_0/0.45),0_4px_14px_-6px_rgb(0_0_0/0.25)] backdrop-blur-xl"
+        className="z-1000 w-[max(var(--radix-select-trigger-width),18rem)] max-w-[calc(100vw-2rem)] rounded-2xl border-border bg-popover/95 shadow-[0_24px_60px_-18px_rgb(0_0_0/0.45),0_4px_14px_-6px_rgb(0_0_0/0.25)] backdrop-blur-xl"
       >
         {groups.map((group) => (
           <SelectGroup key={group ?? 'all'}>
@@ -84,7 +84,7 @@ export function LabSelect({
                   key={o.value}
                   value={o.value}
                   textValue={o.label}
-                  className="cursor-pointer rounded-xl py-2.5 pr-9 pl-2.5 transition-colors data-[state=checked]:bg-accent/60 data-[highlighted]:bg-accent"
+                  className="cursor-pointer rounded-xl py-2.5 pr-9 pl-2.5 transition-colors data-[state=checked]:bg-accent/60 data-highlighted:bg-accent"
                 >
                   <span className="flex min-w-0 items-start gap-3">
                     {o.method && <Method method={o.method} />}
