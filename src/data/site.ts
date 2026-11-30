@@ -107,6 +107,7 @@ export const projects: Project[] = [
     githubUrl: 'https://github.com/omjyotiprakash/amdox-erp',
     liveUrl: 'https://amdox-erp-psi.vercel.app/',
     accent: '#3b82f6',
+    video: '/images/projects/amdox-erp.mp4',
     proof: ['120 automated tests', 'Role-based access', 'Installable app'],
   },
 ]
