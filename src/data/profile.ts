@@ -46,18 +46,19 @@ export const profile = {
   ] as { label: string; icon: SocialIcon; href: string }[],
 
   /* Scrolling "Stack I Trust" strip. `slug` is a https://simpleicons.org slug;
-     `invertInDark` flips black logos to white on the dark theme. */
+     `color` is the pill's glow, `invertInDark` flips black logos to white on the dark theme,
+     and `logoColor` recolours a logo that is too dim, and `note` is shown in the popup. */
   techStack: [
-    { name: 'React', slug: 'react' },
-    { name: 'TypeScript', slug: 'typescript' },
-    { name: 'JavaScript', slug: 'javascript' },
-    { name: 'Node.js', slug: 'nodedotjs' },
-    { name: 'Express.js', slug: 'express', invertInDark: true },
-    { name: 'MongoDB', slug: 'mongodb' },
-    { name: 'Tailwind CSS', slug: 'tailwindcss' },
-    { name: 'MySQL', slug: 'mysql' },
-    { name: 'Git', slug: 'git' },
-    { name: 'Vite', slug: 'vite' },
+    { name: 'React', slug: 'react', note: 'Hooks, Context, custom hooks and performance memoization', color: '#61DAFB' },
+    { name: 'TypeScript', slug: 'typescript', note: 'Type safety, interfaces, utility types and generic components', color: '#3178C6' },
+    { name: 'JavaScript', slug: 'javascript', note: 'Closures, async/await, the event loop and array transformations', color: '#F7DF1E' },
+    { name: 'Node.js', slug: 'nodedotjs', note: 'Event-driven I/O, asynchronous processing and file streams', color: '#5FA04E' },
+    { name: 'Express.js', slug: 'express', note: 'Router architecture, custom middleware and error handling', color: '#A3A3A3', invertInDark: true },
+    { name: 'MongoDB', slug: 'mongodb', note: 'Document databases, aggregation pipelines and replica sets', color: '#47A248' },
+    { name: 'Tailwind CSS', slug: 'tailwindcss', note: 'Design tokens, responsive design and custom variants', color: '#06B6D4' },
+    { name: 'MySQL', slug: 'mysql', note: 'Relational schemas, joins, normalization and ACID properties', color: '#38BDF8', logoColor: '38BDF8' },
+    { name: 'Git', slug: 'git', note: 'Branching, pull requests, semantic commits and code reviews', color: '#F05032' },
+    { name: 'Vite', slug: 'vite', note: 'Module bundling, fast HMR and asset optimization', color: '#9135FF' },
   ],
 
   /* "Daily Drivers": app-icon tiles.

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Link } from 'react-router'
 import {
   ArrowRight,
@@ -301,7 +301,7 @@ function ResumeMenu() {
 
 /* ─────────────────────────── Tech Stack ─────────────────────────── */
 
-function BrandIcon({ slug, name, invertInDark, className }: { slug: string; name: string; invertInDark?: boolean; className?: string }) {
+function BrandIcon({ slug, name, invertInDark, logoColor, className }: { slug: string; name: string; invertInDark?: boolean; logoColor?: string; className?: string }) {
   const [ok, setOk] = useState(true)
   if (!ok)
     return (
@@ -311,7 +311,7 @@ function BrandIcon({ slug, name, invertInDark, className }: { slug: string; name
     )
   return (
     <img
-      src={simpleIcon(slug)}
+      src={logoColor ? `${simpleIcon(slug)}/${logoColor}` : simpleIcon(slug)}
       alt=""
       loading="lazy"
       onError={() => setOk(false)}
@@ -320,26 +320,103 @@ function BrandIcon({ slug, name, invertInDark, className }: { slug: string; name
   )
 }
 
+/* Logos drifting past. Clicking one opens a card about it and holds the strip
+   still until the card is closed. */
 function TechStack() {
+  const count = profile.techStack.length
   const list = [...profile.techStack, ...profile.techStack, ...profile.techStack]
+  const wrap = useRef<HTMLDivElement>(null)
+  const anchor = useRef<HTMLButtonElement | null>(null)
+  /* index in `list`, the logo's centre, the card's centre and its distance from the bottom */
+  const [popup, setPopup] = useState<{ i: number; at: number; x: number; bottom: number } | null>(null)
+  const open = popup !== null
+  const tech = popup && list[popup.i]
+
+  const centre = (el: HTMLElement) => {
+    const r = el.getBoundingClientRect()
+    return r.left + r.width / 2 - wrap.current!.getBoundingClientRect().left
+  }
+
+  const toggle = (i: number, el: HTMLButtonElement) => {
+    if (popup?.i === i) return setPopup(null)
+    const box = wrap.current!.getBoundingClientRect()
+    const at = centre(el)
+    const half = 120 // half the card's width
+    anchor.current = el
+    setPopup({ i, at, x: Math.min(Math.max(at, half), box.width - half), bottom: box.bottom - el.getBoundingClientRect().top + 14 })
+  }
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('.stack-pill, [data-stack-card]')) setPopup(null)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPopup(null)
+    }
+    const onResize = () => setPopup(null)
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    window.addEventListener('resize', onResize)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('resize', onResize)
+    }
+  }, [open])
+
   return (
     <section className="mx-auto w-full max-w-3xl">
       <SectionTitle icon={<Cpu />}>Stack I Trust</SectionTitle>
-      <div className="relative w-full">
-        <DriftScroller count={profile.techStack.length}>
+      <div
+        ref={wrap}
+        className={cn('relative w-full', open && 'stack-paused')}
+        /* scrolling the strip by hand carries the logo away, so close the card */
+        onScrollCapture={() => {
+          if (popup && anchor.current && Math.abs(centre(anchor.current) - popup.at) > 12) setPopup(null)
+        }}
+      >
+        <DriftScroller count={count} paused={open}>
           {list.map((t, i) => (
-            <div
+            <button
               key={i}
-              aria-hidden={i >= profile.techStack.length}
-              className="flex h-10 w-fit shrink-0 items-center gap-2 rounded-full border border-neutral-300 bg-neutral-100 px-4 text-sm font-medium whitespace-nowrap text-neutral-500 transition-transform duration-200 hover:scale-105 dark:border-neutral-200/10 dark:bg-neutral-900"
+              type="button"
+              aria-label={t.name}
+              aria-expanded={popup?.i === i}
+              aria-hidden={i >= count}
+              tabIndex={i >= count ? -1 : 0}
+              onClick={(e) => toggle(i, e.currentTarget)}
+              className="stack-pill mx-1 flex size-14 shrink-0 cursor-pointer items-center justify-center rounded-2xl"
+              /* the delay repeats with each copy, so the wave has no seam */
+              style={{ '--brand': t.color, '--delay': `${(i % count) * -0.32}s` } as CSSProperties}
             >
-              <BrandIcon slug={t.slug} name={t.name} invertInDark={t.invertInDark} className="size-5 shrink-0" />
-              <span>{t.name}</span>
-            </div>
+              <BrandIcon slug={t.slug} name={t.name} invertInDark={t.invertInDark} logoColor={'logoColor' in t ? t.logoColor : undefined} className="size-7 shrink-0" />
+            </button>
           ))}
         </DriftScroller>
         <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-16 bg-linear-to-r from-background to-transparent sm:w-24" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-16 bg-linear-to-l from-background to-transparent sm:w-24" />
+
+        {popup && tech && (
+          <div
+            key={popup.i}
+            role="status"
+            data-stack-card
+            className="stack-card absolute z-30 w-60 -translate-x-1/2 rounded-2xl border bg-popover p-3.5 text-left"
+            style={{ left: popup.x, bottom: popup.bottom, '--brand': tech.color } as CSSProperties}
+          >
+            <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <BrandIcon slug={tech.slug} name={tech.name} invertInDark={tech.invertInDark} logoColor={'logoColor' in tech ? tech.logoColor : undefined} className="size-5 shrink-0" />
+              {tech.name}
+            </p>
+            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{tech.note}</p>
+            <span
+              aria-hidden
+              className="stack-card-pointer absolute -bottom-[5.5px] size-2.5 -translate-x-1/2 rotate-45 border-r border-b bg-popover"
+              style={{ left: `calc(50% + ${popup.at - popup.x}px)` }}
+            />
+          </div>
+        )}
       </div>
     </section>
   )

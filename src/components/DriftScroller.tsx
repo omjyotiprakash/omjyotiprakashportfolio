@@ -2,14 +2,19 @@ import { useEffect, useRef, type ReactNode } from 'react'
 
 const SPEED = 14 // pixels per second
 
-/* An endless strip that never stops drifting, and can be scrolled by hand at the
-   same time: swipe, sideways trackpad scroll or mouse drag. The drift moves the
+/* An endless strip that keeps drifting unless `paused`, and can be scrolled by
+   hand at the same time: swipe, sideways trackpad scroll or mouse drag. The drift moves the
    row with a transform and your hand moves the scroll position, so neither one
    interrupts the other. `children` must render exactly three identical copies of
    the items, so there is always room in both directions. */
-export function DriftScroller({ count, children }: { count: number; children: ReactNode }) {
+export function DriftScroller({ count, paused = false, children }: { count: number; paused?: boolean; children: ReactNode }) {
   const view = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
+  const held = useRef(paused)
+
+  useEffect(() => {
+    held.current = paused
+  }, [paused])
 
   useEffect(() => {
     const el = view.current
@@ -20,7 +25,7 @@ export function DriftScroller({ count, children }: { count: number; children: Re
     let frame = 0
     let last = performance.now()
     let drift = 0
-    let drag: { x: number; from: number } | null = null
+    let drag: { x: number; from: number; moved: boolean } | null = null
     let ready = false
 
     const tick = (now: number) => {
@@ -39,7 +44,7 @@ export function DriftScroller({ count, children }: { count: number; children: Re
           el.scrollLeft += shift
           if (drag) drag.from += shift
         }
-        if (!still) {
+        if (!still && !held.current) {
           drift += (SPEED * dt) / 1000
           if (drift >= width / 2) drift -= width
           row.style.transform = `translate3d(${-drift}px, 0, 0)`
@@ -51,11 +56,17 @@ export function DriftScroller({ count, children }: { count: number; children: Re
 
     const down = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse' || e.button !== 0) return
-      drag = { x: e.clientX, from: el.scrollLeft }
-      el.setPointerCapture(e.pointerId)
+      drag = { x: e.clientX, from: el.scrollLeft, moved: false }
     }
     const move = (e: PointerEvent) => {
-      if (drag) el.scrollLeft = drag.from - (e.clientX - drag.x)
+      if (!drag) return
+      // a few pixels of wobble is still a click; past that it is a drag
+      if (!drag.moved) {
+        if (Math.abs(e.clientX - drag.x) < 5) return
+        drag.moved = true
+        el.setPointerCapture(e.pointerId) // so releasing doesn't click an item
+      }
+      el.scrollLeft = drag.from - (e.clientX - drag.x)
     }
     const up = () => (drag = null)
     // sideways wheel scrolls the strip here, so page smooth-scrolling can't take it
@@ -68,14 +79,14 @@ export function DriftScroller({ count, children }: { count: number; children: Re
 
     el.addEventListener('pointerdown', down)
     el.addEventListener('pointermove', move)
-    el.addEventListener('pointerup', up)
+    window.addEventListener('pointerup', up)
     el.addEventListener('pointercancel', up)
     el.addEventListener('wheel', wheel, { passive: false })
     return () => {
       cancelAnimationFrame(frame)
       el.removeEventListener('pointerdown', down)
       el.removeEventListener('pointermove', move)
-      el.removeEventListener('pointerup', up)
+      window.removeEventListener('pointerup', up)
       el.removeEventListener('pointercancel', up)
       el.removeEventListener('wheel', wheel)
     }

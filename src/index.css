@@ -84,6 +84,105 @@
   }
 }
 
+/* "Stack I Trust" pills: lit in their brand colour (--brand), bobbing in a wave
+   with a shine passing across. --delay offsets each pill. */
+.stack-pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--brand) 55%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand) 26%, var(--background)), color-mix(in srgb, var(--brand) 6%, var(--background)) 75%);
+  box-shadow: 0 8px 22px -8px color-mix(in srgb, var(--brand) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / 0.12);
+  animation: stack-bob 3.2s ease-in-out var(--delay) infinite;
+  transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, box-shadow 0.3s;
+}
+
+.stack-pill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 35%, color-mix(in srgb, var(--brand) 45%, transparent) 50%, transparent 65%);
+  translate: -110% 0;
+  animation: stack-shine 3.2s ease-in-out var(--delay) infinite;
+}
+
+.stack-pill img,
+.stack-card img {
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--brand) 85%, transparent));
+  transition: rotate 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* black logos stay white on the dark theme */
+.dark .stack-pill img.dark\:invert,
+.dark .stack-card img.dark\:invert {
+  filter: invert(1) drop-shadow(0 0 6px rgb(255 255 255 / 0.35));
+}
+
+.stack-pill:hover {
+  scale: 1.1;
+  border-color: var(--brand);
+  box-shadow: 0 0 28px -4px var(--brand), inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+.stack-pill:hover img {
+  rotate: -12deg;
+  scale: 1.25;
+}
+
+.stack-paused .stack-pill,
+.stack-paused .stack-pill::after {
+  animation-play-state: paused;
+}
+
+.stack-card,
+.stack-card-pointer {
+  border-color: color-mix(in srgb, var(--brand) 55%, transparent);
+}
+
+.stack-card {
+  box-shadow: 0 16px 40px -12px color-mix(in srgb, var(--brand) 60%, transparent);
+  animation: stack-card-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes stack-card-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.9;
+  }
+}
+
+@keyframes stack-bob {
+  0%,
+  100% {
+    translate: 0 4px;
+  }
+
+  50% {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes stack-shine {
+  0%,
+  35% {
+    translate: -110% 0;
+  }
+
+  80%,
+  100% {
+    translate: 110% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-pill,
+  .stack-pill::after {
+    animation: none;
+  }
+}
+
 @keyframes hire-me-shake {
 
   0%,
