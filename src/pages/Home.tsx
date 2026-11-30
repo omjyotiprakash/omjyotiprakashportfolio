@@ -737,14 +737,52 @@ function ShowcaseCard({ p, index, total }: { p: Project; index: number; total: n
           </div>
         </div>
 
-        <div className="relative h-56 sm:h-72 md:h-auto">
-          <div className="showcase-shot absolute top-0 -right-8 -bottom-10 left-6 overflow-hidden rounded-xl md:top-10 md:left-0">
-            <ProjectCover p={p} />
+        {p.video ? (
+          /* a clip is shown whole, so nothing in it is cut off */
+          <div className="relative flex items-center px-6 pb-8 md:py-10 md:pr-8 md:pl-0">
+            <div className="showcase-shot relative aspect-video w-full overflow-hidden rounded-xl">
+              <ProjectVideo p={p} src={p.video} />
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="relative h-56 sm:h-72 md:h-auto">
+            <div className="showcase-shot absolute top-0 -right-8 -bottom-10 left-6 overflow-hidden rounded-xl md:top-10 md:left-0">
+              <ProjectCover p={p} />
+            </div>
+          </div>
+        )}
       </div>
       <div aria-hidden className="showcase-dim pointer-events-none absolute inset-0 bg-black" />
     </article>
+  )
+}
+
+/* A silent clip that loads and plays only while it is on screen. With reduced
+   motion it stays on its poster frame. */
+function ProjectVideo({ p, src }: { p: Project; src: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  useEffect(() => {
+    const video = ref.current
+    if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const seen = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {})
+      else video.pause()
+    })
+    seen.observe(video)
+    return () => seen.disconnect()
+  }, [])
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={src.replace(/.mp4$/, '-poster.webp')}
+      muted
+      loop
+      playsInline
+      preload="none"
+      aria-label={`${p.title} in action`}
+      className="absolute inset-0 size-full object-cover"
+    />
   )
 }
 

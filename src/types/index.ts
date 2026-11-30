@@ -17,6 +17,8 @@ export interface Project {
   demoNote?: string
   /** Colour of the project's card on the home page */
   accent?: string
+  /** Silent looping clip for the home page card, with a matching <name>-poster.webp beside it */
+  video?: string
   /** Short public facts shown as chips on the home page card */
   proof?: string[]
 }

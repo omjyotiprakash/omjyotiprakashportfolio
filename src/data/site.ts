@@ -48,6 +48,7 @@ export const projects: Project[] = [
       'Next.js on Vercel renders public pages and hosts the React app; an Express REST API with Socket.IO on Render stores data in MongoDB.',
     liveUrl: 'https://quicknote.co.in',
     accent: '#f97316',
+    video: '/images/projects/quicknote.mp4',
     proof: ['~330 API endpoints', 'Voice calls & live rooms', 'Installable app'],
   },
   {
