@@ -138,5 +138,4 @@
   --container-content: var(--content-width);
   --container-measure: var(--measure);
 
-  --animate-marquee: marquee 50s linear infinite;
 }

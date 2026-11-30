@@ -2,7 +2,6 @@ import type { Project, SkillCategory, ExperienceItem } from '@/types'
 
 export const site = {
   name: 'OM JYOTI PRAKASH',
-  shortName: 'Om',
   title: 'Full-Stack Developer · Software Engineer · AI Integration Enthusiast',
   headline: 'I build software that makes complex things feel simple.',
   supporting:
@@ -11,9 +10,7 @@ export const site = {
   email: 'omjyotiprakash4@gmail.com',
   github: 'https://github.com/omjyotiprakash',
   linkedin: 'https://linkedin.com/in/omjyotiprakash',
-  availability: 'Available for full-time engineering roles, internships & builds',
   degree: 'Bachelor of Technology in Computer Science and Engineering',
-  college: 'Biju Patnaik University of Technology (BPUT), Odisha',
   education: {
     degree: 'Bachelor of Technology in Computer Science and Engineering',
     institution: 'Biju Patnaik University of Technology (BPUT), Odisha',
@@ -21,33 +18,6 @@ export const site = {
     status: 'Graduated',
     focus: 'Data Structures, Algorithms, DBMS, Operating Systems, Computer Networks, Software Engineering',
   },
-  philosophy: [
-    {
-      title: 'Simplicity as a Discipline',
-      summary:
-        'Complex software is often the result of premature abstraction. I prioritize clear data flow, readable logic, and straightforward architectural boundaries over cleverness.',
-    },
-    {
-      title: 'Predictable State, Reliable Systems',
-      summary:
-        'Whether in a React component tree or an Express route handler, unpredictable state creates silent failures. Explicit validation and immutability yield confidence.',
-    },
-    {
-      title: 'End-to-End Mental Model',
-      summary:
-        'Understanding how a button click transforms into a network request, passes through middleware, executes a database query, and returns creates better frontend and backend engineers alike.',
-    },
-    {
-      title: 'Pragmatic AI Integration',
-      summary:
-        'AI is most valuable when integrated into the heart of application logic — augmenting user workflows, validating inputs, and accelerating decisions — not merely tacked on as a generic chat box.',
-    },
-    {
-      title: 'Honest Craft & Continuous Learning',
-      summary:
-        'I build things end-to-end to truly understand where they break. I believe in documenting trade-offs, owning bugs, and improving every iteration.',
-    },
-  ],
 } as const
 
 export const projects: Project[] = [
@@ -239,15 +209,6 @@ export const experience: ExperienceItem[] = [
     technologies: ['C++', 'Java', 'Python', 'SQL', 'MySQL', 'HTML/CSS', 'Data Structures', 'Algorithms'],
   },
 ]
-
-export const requestPath = [
-  { layer: '01 · Client', component: 'React 19 + TypeScript + Vite', role: 'State management, accessible DOM, optimistic UI updates' },
-  { layer: '02 · Transport', component: 'Axios + HTTP/2 + JSON', role: 'Request serialization, auth token header attachment, interceptors' },
-  { layer: '03 · Gateway & Routing', component: 'Node.js + Express.js Router', role: 'CORS policy verification, JSON body parsing, route matching' },
-  { layer: '04 · Security & Guard', component: 'JWT + bcrypt + Middleware', role: 'Signature verification, payload decoding, user authentication' },
-  { layer: '05 · Persistence', component: 'Mongoose + MongoDB Atlas', role: 'Schema validation, compound indexing, document persistence' },
-  { layer: '06 · Edge & Hosting', component: 'Vercel (UI) + Render (API)', role: 'Global CDN distribution, HTTPS termination, container execution' },
-] as const
 
 export const currentlyExploring = [
   {

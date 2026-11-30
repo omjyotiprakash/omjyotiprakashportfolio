@@ -3,9 +3,8 @@ import { useLocation } from 'react-router'
 import Lenis from 'lenis'
 import 'lenis/dist/lenis.css'
 
-/* The single Lenis instance, so in-page jumps (HashLink) glide with the same feel. */
+/* The single Lenis instance, so in-page jumps glide with the same feel. */
 let instance: Lenis | null = null
-export const getLenis = () => instance
 
 /* Header height to leave above a section when jumping to it. */
 const ANCHOR_OFFSET = -70
@@ -38,7 +37,7 @@ export function SmoothScroll() {
     observer.observe(document.body, { attributes: true, attributeFilter: ['data-scroll-locked'] })
 
     // Same-page "#section" links glide instead of jumping. Links that handle
-    // themselves (HashLink) call preventDefault first and are left alone.
+    // themselves call preventDefault first and are left alone.
     const onClick = (e: MouseEvent) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
       const link = (e.target as Element | null)?.closest?.('a[href*="#"]') as HTMLAnchorElement | null
