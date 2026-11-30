@@ -392,7 +392,7 @@ export default function Lab() {
                       Copy Output
                     </button>
                   </div>
-                  <div className="mt-2 h-[260px] overflow-auto rounded-xl border border-border bg-[#0d1117] p-4 font-mono text-xs text-[#c9d1d9]">
+                  <div className="mt-2 h-65 overflow-auto rounded-xl border border-border bg-[#0d1117] p-4 font-mono text-xs text-[#c9d1d9]">
                     <pre>{jsonFormatted}</pre>
                   </div>
                 </div>
@@ -425,7 +425,7 @@ export default function Lab() {
 
                 <div>
                   <label className="font-mono text-xs text-muted-foreground">Rendered HTML Output</label>
-                  <div className="mt-2 h-[260px] overflow-auto rounded-xl border border-border bg-card p-4 text-xs leading-relaxed text-foreground">
+                  <div className="mt-2 h-65 overflow-auto rounded-xl border border-border bg-card p-4 text-xs leading-relaxed text-foreground">
                     <div className="space-y-3">
                       {markdownInput.split('\n').map((line, i) => {
                         if (line.startsWith('# ')) {
@@ -481,7 +481,7 @@ export default function Lab() {
                         setPlaygroundCode(snippet.code)
                       }
                     }}
-                    className="pl-3.5 sm:w-[19rem]"
+                    className="pl-3.5 sm:w-76"
                   />
                 </div>
               </div>
@@ -516,7 +516,7 @@ export default function Lab() {
                       </span>
                     )}
                   </div>
-                  <div className="h-[235px] overflow-auto rounded-xl border border-border bg-[#0d1117] p-4 font-mono text-xs text-emerald-400">
+                  <div className="h-58.75 overflow-auto rounded-xl border border-border bg-[#0d1117] p-4 font-mono text-xs text-emerald-400">
                     <pre>{playgroundOutput}</pre>
                   </div>
                 </div>

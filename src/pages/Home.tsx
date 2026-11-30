@@ -412,7 +412,7 @@ function TechStack() {
             <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{tech.note}</p>
             <span
               aria-hidden
-              className="stack-card-pointer absolute -bottom-[5.5px] size-2.5 -translate-x-1/2 rotate-45 border-r border-b bg-popover"
+              className="stack-card-pointer absolute bottom-[-5.5px] size-2.5 -translate-x-1/2 rotate-45 border-r border-b bg-popover"
               style={{ left: `calc(50% + ${popup.at - popup.x}px)` }}
             />
           </div>
@@ -465,7 +465,7 @@ function ProjectCover({ p }: { p: Project }) {
     )
   return (
     <div className="absolute inset-0 flex flex-col justify-between bg-neutral-100 p-5 transition-transform duration-500 group-hover:scale-[1.03] dark:bg-neutral-900">
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(0,0,0,0.08)_1px,transparent_1px)] bg-[size:14px_14px] dark:bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(rgba(0,0,0,0.08)_1px,transparent_1px)] bg-size-[14px_14px] dark:bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)]" />
       <span className="relative font-mono text-[11px] tracking-widest text-neutral-500 uppercase">
         {p.category} · {p.year}
       </span>
@@ -561,7 +561,7 @@ function Cover({ p, index, className }: { p: Project; index: number; className?:
       )}
     >
       <ProjectCover p={p} />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-70" />
+      <div className="absolute inset-0 bg-linear-to-t from-black/50 via-transparent to-transparent opacity-70" />
       <span className="absolute top-3 left-3 rounded-full border border-white/20 bg-black/70 px-2.5 py-0.5 font-mono text-[11px] text-white">
         {String(index).padStart(2, '0')}
       </span>
@@ -589,7 +589,7 @@ function ReadMore({ p }: { p: Project }) {
 export function FeaturedProject({ p }: { p: Project }) {
   return (
     <article className="group grid gap-6 rounded-3xl border border-neutral-200 bg-neutral-50 p-3 md:grid-cols-[1.35fr_1fr] md:items-center md:p-4 dark:border-neutral-800 dark:bg-neutral-900/50">
-      <Cover p={p} index={1} className="aspect-[16/10]" />
+      <Cover p={p} index={1} className="aspect-16/10" />
       <div className="px-2 pb-3 md:px-0 md:pr-3 md:pb-0">
         <div className="flex items-center gap-3">
           <span className="font-mono text-[11px] tracking-widest text-neutral-500 uppercase">Featured · {p.year}</span>
@@ -614,7 +614,7 @@ export function FeaturedProject({ p }: { p: Project }) {
 export function ProjectCard({ p, index }: { p: Project; index: number }) {
   return (
     <article className="group w-full">
-      <Cover p={p} index={index} className="aspect-[16/10]" />
+      <Cover p={p} index={index} className="aspect-16/10" />
       <div className="flex items-start justify-between gap-4">
         <div>
           <h3 className="mt-6 font-serif text-2xl font-medium tracking-tight italic sm:text-3xl">{p.title}</h3>
@@ -809,7 +809,7 @@ function Tools() {
         <p className="mt-2 text-base text-neutral-500">The apps behind the work</p>
       </div>
       <div
-        className="mx-auto mt-12 flex max-w-[29rem] flex-wrap items-end justify-center gap-x-4 gap-y-6 sm:gap-x-5"
+        className="mx-auto mt-12 flex max-w-116 flex-wrap items-end justify-center gap-x-4 gap-y-6 sm:gap-x-5"
         onMouseLeave={() => setHover(null)}
       >
         {profile.tools.map((t, i) => {
@@ -840,7 +840,7 @@ function Tools() {
                 style={{ background: t.bg }}
               >
                 {/* glossy top highlight */}
-                <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-gradient-to-b from-white/25 to-transparent" />
+                <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-white/25 to-transparent" />
                 <img
                   src={t.src ?? `https://cdn.simpleicons.org/${t.slug}/${t.fg?.replace('#', '')}`}
                   alt=""
