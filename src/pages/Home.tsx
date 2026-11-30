@@ -798,10 +798,22 @@ function Timeline({ title, icon, items }: { title: string; icon: ReactNode; item
 
 /* ─────────────────────────── Tools ─────────────────────────── */
 
-/* App-icon tiles: only the hovered icon grows, and a white label pops up above it. */
+/* App-icon tiles, lit in their own colour; each logo takes its turn to perform. Only the
+   chosen icon grows and shows its name: hover with a mouse, tap on a phone. */
 function Tools() {
   const [hover, setHover] = useState<number | null>(null)
   const scaleFor = (i: number) => (hover === i ? 1.35 : 1)
+
+  /* a tap anywhere else puts the chosen icon back */
+  useEffect(() => {
+    if (hover === null) return
+    const onPointer = (e: PointerEvent) => {
+      if (!(e.target as Element).closest('[data-tool]')) setHover(null)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    return () => document.removeEventListener('pointerdown', onPointer)
+  }, [hover])
+
   return (
     <section className="mx-auto my-10 mb-20 w-full max-w-3xl">
       <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
@@ -815,10 +827,18 @@ function Tools() {
         {profile.tools.map((t, i) => {
           const s = scaleFor(i)
           return (
-            <div
+            <button
               key={t.name}
+              type="button"
+              data-tool
+              aria-label={t.name}
               onMouseEnter={() => canHover() && setHover(i)}
-              className="relative flex flex-col items-center"
+              /* touch and keyboard (detail 0) toggle; a mouse already hovers */
+              onClick={(e) => {
+                if (!canHover() || e.detail === 0) setHover(hover === i ? null : i)
+              }}
+              onBlur={() => setHover(null)}
+              className="relative flex cursor-pointer flex-col items-center"
               style={{
                 transform: `translateY(${(1 - s) * 22}px) scale(${s})`,
                 transformOrigin: 'bottom center',
@@ -835,9 +855,19 @@ function Tools() {
               >
                 {t.name}
               </span>
-              <div
-                className="relative flex size-12 items-center justify-center overflow-hidden rounded-[13px] shadow-[0_6px_16px_-6px_rgba(0,0,0,0.45)] ring-1 ring-black/10 dark:ring-white/10"
-                style={{ background: t.bg }}
+              <span
+                data-active={hover === i}
+                className="tool-tile flex size-12 items-center justify-center rounded-[13px]"
+                style={
+                  {
+                    background: t.bg,
+                    '--brand': t.glow,
+                    '--delay': `${i * -0.23}s`,
+                    '--move': `tool-${t.move}`,
+                    // negative, so the ripple is already running left to right on load
+                    '--turn': `${i * 0.34 - 4.8}s`,
+                  } as CSSProperties
+                }
               >
                 {/* glossy top highlight */}
                 <span className="pointer-events-none absolute inset-x-0 top-0 h-1/2 bg-linear-to-b from-white/25 to-transparent" />
@@ -847,9 +877,8 @@ function Tools() {
                   loading="lazy"
                   className="relative size-[56%] object-contain"
                 />
-              </div>
-              <span className="sr-only">{t.name}</span>
-            </div>
+              </span>
+            </button>
           )
         })}
       </div>

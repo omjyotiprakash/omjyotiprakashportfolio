@@ -125,6 +125,167 @@
   animation: stack-card-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/* "Daily Drivers" tiles stay put while each logo performs its --move keyframe,
+   one after another. The --brand glow shows only on the chosen tile. */
+.tool-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-shadow:
+    0 6px 16px -6px rgb(0 0 0 / 0.45),
+    inset 0 0 0 1px rgb(127 127 127 / 0.22);
+  transition: box-shadow 0.3s;
+}
+
+.tool-tile img {
+  animation: var(--move) 4.8s cubic-bezier(0.45, 0.05, 0.3, 1) var(--turn) infinite;
+}
+
+.tool-tile[data-active='true'] {
+  box-shadow:
+    0 0 30px -2px var(--brand),
+    0 0 12px -2px var(--brand),
+    inset 0 0 0 1px rgb(255 255 255 / 0.35);
+}
+
+/* the chosen logo repeats its move without waiting for a turn */
+.tool-tile[data-active='true'] img {
+  animation-duration: 2.2s;
+  animation-delay: 0s;
+}
+
+/* Each move happens in the first 30% and rests for the remainder. */
+
+/* VS Code: coin flip */
+@keyframes tool-flip {
+  0% { transform: perspective(160px) rotateY(0); }
+  30%, 100% { transform: perspective(160px) rotateY(360deg); }
+}
+
+/* GitHub: the cat waves */
+@keyframes tool-wave {
+  0%, 30%, 100% { transform: rotate(0); }
+  6% { transform: rotate(-22deg) scale(1.1); }
+  12% { transform: rotate(18deg) scale(1.1); }
+  18% { transform: rotate(-12deg); }
+  24% { transform: rotate(7deg); }
+}
+
+/* Git: snaps round a quarter at a time */
+@keyframes tool-quarter {
+  0% { transform: rotate(0); }
+  7% { transform: rotate(90deg); }
+  14% { transform: rotate(180deg); }
+  21% { transform: rotate(270deg); }
+  30%, 100% { transform: rotate(360deg); }
+}
+
+/* Postman: flies off to the top right and returns from the bottom left */
+@keyframes tool-launch {
+  0% { transform: translate(0, 0); }
+  5% { transform: translate(-12%, 12%); }
+  16% { transform: translate(140%, -140%); opacity: 1; }
+  17% { transform: translate(140%, -140%); opacity: 0; }
+  18% { transform: translate(-140%, 140%); opacity: 0; }
+  19% { opacity: 1; }
+  30%, 100% { transform: translate(0, 0); }
+}
+
+/* Vercel: shoots up and comes back from below */
+@keyframes tool-rise {
+  0% { transform: translateY(0); }
+  14% { transform: translateY(-160%); opacity: 1; }
+  15% { transform: translateY(-160%); opacity: 0; }
+  16% { transform: translateY(160%); opacity: 0; }
+  17% { opacity: 1; }
+  26% { transform: translateY(-10%); }
+  30%, 100% { transform: translateY(0); }
+}
+
+/* Render: slides out one side, in from the other */
+@keyframes tool-slide {
+  0% { transform: translateX(0) skewX(0); }
+  13% { transform: translateX(160%) skewX(-18deg); opacity: 1; }
+  14% { transform: translateX(160%); opacity: 0; }
+  15% { transform: translateX(-160%) skewX(-18deg); opacity: 0; }
+  16% { opacity: 1; }
+  25% { transform: translateX(8%) skewX(8deg); }
+  30%, 100% { transform: translateX(0) skewX(0); }
+}
+
+/* MongoDB: the leaf sways on its stem */
+@keyframes tool-sway {
+  0%, 30%, 100% { transform: rotate(0); transform-origin: 50% 100%; }
+  7% { transform: rotate(-24deg); transform-origin: 50% 100%; }
+  15% { transform: rotate(18deg); transform-origin: 50% 100%; }
+  23% { transform: rotate(-9deg); transform-origin: 50% 100%; }
+}
+
+/* Vite: lightning strike */
+@keyframes tool-zap {
+  0%, 30%, 100% { transform: scale(1); filter: brightness(1); }
+  5% { transform: scale(0.6); }
+  9% { transform: scale(1.4); filter: brightness(1.6) drop-shadow(0 0 6px #fff); }
+  12% { filter: brightness(0.7); }
+  15% { transform: scale(1.25); filter: brightness(1.8) drop-shadow(0 0 9px #fff); }
+}
+
+/* Notion: turns like a page */
+@keyframes tool-page {
+  0%, 30%, 100% { transform: perspective(120px) rotateY(0); transform-origin: 0 50%; }
+  14% { transform: perspective(120px) rotateY(-75deg); transform-origin: 0 50%; }
+  22% { transform: perspective(120px) rotateY(14deg); transform-origin: 0 50%; }
+}
+
+/* Chrome: spins like its loading wheel */
+@keyframes tool-spin {
+  0% { transform: rotate(0) scale(1); }
+  15% { transform: rotate(420deg) scale(1.2); }
+  30%, 100% { transform: rotate(720deg) scale(1); }
+}
+
+/* npm: the box hops and squashes on landing */
+@keyframes tool-hop {
+  0%, 30%, 100% { transform: translateY(0) scale(1); }
+  4% { transform: translateY(8%) scale(1.18, 0.78); }
+  11% { transform: translateY(-34%) scale(0.88, 1.14); }
+  18% { transform: translateY(8%) scale(1.2, 0.76); }
+  23% { transform: translateY(-10%) scale(0.96, 1.05); }
+}
+
+/* ESLint: ticks round its hexagon */
+@keyframes tool-tick {
+  0% { transform: rotate(0); }
+  9% { transform: rotate(132deg); }
+  11% { transform: rotate(120deg); }
+  19% { transform: rotate(252deg); }
+  21% { transform: rotate(240deg); }
+  28% { transform: rotate(372deg); }
+  30%, 100% { transform: rotate(360deg); }
+}
+
+/* Claude: the starburst blooms while turning */
+@keyframes tool-burst {
+  0% { transform: rotate(0) scale(1); }
+  8% { transform: rotate(40deg) scale(0.45); }
+  20% { transform: rotate(150deg) scale(1.35); }
+  30%, 100% { transform: rotate(180deg) scale(1); }
+}
+
+/* Gemini: twinkles */
+@keyframes tool-twinkle {
+  0%, 30%, 100% { transform: rotate(0) scale(1); filter: brightness(1); }
+  7% { transform: rotate(45deg) scale(0.35); }
+  15% { transform: rotate(90deg) scale(1.35); filter: brightness(1.35) drop-shadow(0 0 5px #7cb0ff); }
+  21% { transform: rotate(90deg) scale(0.85); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-tile img {
+    animation: none;
+  }
+}
+
 @keyframes stack-card-in {
   from {
     opacity: 0;
