@@ -1,4 +1,6 @@
-import type { SVGProps } from 'react'
+import { cn } from '@/lib/utils'
+import { canHover } from '@/lib/canHover'
+import { useEffect, useId, useRef, useState, type SVGProps } from 'react'
 import { Mail } from 'lucide-react'
 import type { SocialIcon } from '@/data/profile'
 
@@ -36,18 +38,137 @@ export function SocialGlyph({ icon, ...props }: { icon: SocialIcon } & P) {
   )
 }
 
-/* Blue "verified" rosette that sits next to the name. */
-export function VerifiedBadge(props: P) {
+/* The rosette outline shared by the badges next to the name. */
+const rosette =
+  'M22.5 12.5c0-1.58-.88-2.95-2.18-3.65.15-.44.23-.92.23-1.4 0-2.45-1.92-4.43-4.3-4.43-.53 0-1.03.1-1.5.27C14.08 1.97 12.73 1 11.25 1S8.42 1.97 7.75 3.3a4.25 4.25 0 0 0-1.5-.27C3.86 3.03 1.95 5 1.95 7.45c0 .48.08.96.23 1.4A4.13 4.13 0 0 0 0 12.5c0 1.5.8 2.8 1.98 3.52-.03.2-.05.4-.05.62 0 2.45 1.92 4.43 4.3 4.43.53 0 1.04-.1 1.5-.28.67 1.33 2.02 2.3 3.52 2.3 1.5 0 2.84-.97 3.5-2.3.48.18.98.28 1.5.28 2.4 0 4.3-1.98 4.3-4.43 0-.22-.01-.42-.04-.62A4.12 4.12 0 0 0 22.5 12.5z'
+
+function VerifiedRosette({ className }: { className: string }) {
+  const id = useId()
   return (
-    <svg viewBox="0 0 24 24" width="22" height="22" aria-label="Verified" {...props}>
-      <path
-        fill="#1d9bf0"
-        d="M22.5 12.5c0-1.58-.88-2.95-2.18-3.65.15-.44.23-.92.23-1.4 0-2.45-1.92-4.43-4.3-4.43-.53 0-1.03.1-1.5.27C14.08 1.97 12.73 1 11.25 1S8.42 1.97 7.75 3.3a4.25 4.25 0 0 0-1.5-.27C3.86 3.03 1.95 5 1.95 7.45c0 .48.08.96.23 1.4A4.13 4.13 0 0 0 0 12.5c0 1.5.8 2.8 1.98 3.52-.03.2-.05.4-.05.62 0 2.45 1.92 4.43 4.3 4.43.53 0 1.04-.1 1.5-.28.67 1.33 2.02 2.3 3.52 2.3 1.5 0 2.84-.97 3.5-2.3.48.18.98.28 1.5.28 2.4 0 4.3-1.98 4.3-4.43 0-.22-.01-.42-.04-.62A4.12 4.12 0 0 0 22.5 12.5z"
-        transform="translate(.75 -.25)"
-      />
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#7dd3fc" />
+          <stop offset="0.5" stopColor="#1d9bf0" />
+          <stop offset="1" stopColor="#2563eb" />
+        </linearGradient>
+      </defs>
+      <path fill={`url(#${id})`} d={rosette} transform="translate(.75 -.25)" />
       <path fill="#fff" d="M10.2 16.6 6.6 13l1.4-1.4 2.2 2.2 5.4-5.4 1.4 1.4z" />
     </svg>
   )
+}
+
+function VegRosette({ className }: { className: string }) {
+  const id = useId()
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#bef264" />
+          <stop offset="0.5" stopColor="#4ade80" />
+          <stop offset="1" stopColor="#10b981" />
+        </linearGradient>
+      </defs>
+      <path fill={`url(#${id})`} d={rosette} transform="translate(.75 -.25)" />
+      <path fill="#fff" d="M17.8 6.4c-6.9-.1-11 2.9-11 7.5 0 1.2.4 2.3 1.1 3.1 1 .6 2 .9 3.1.9 4.7 0 7.3-4.5 6.8-11.5z" />
+      <path d="M6.4 18.4c1.8-3.4 4.3-5.7 7.4-7.2" fill="none" stroke="#22c55e" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  )
+}
+
+/* Class names are written out in full so Tailwind can find them. */
+const badgeTones = {
+  blue: {
+    glow: 'drop-shadow-[0_0_6px_rgba(56,189,248,0.75)]',
+    card: 'border-sky-500/30 shadow-[0_14px_36px_-12px_rgba(29,155,240,0.55)] dark:border-sky-400/30',
+    title: 'from-sky-600 to-blue-600 dark:from-sky-300 dark:to-blue-400',
+    pointer: 'border-sky-500/30 dark:border-sky-400/30',
+  },
+  green: {
+    glow: 'drop-shadow-[0_0_6px_rgba(74,222,128,0.75)]',
+    card: 'border-emerald-500/30 shadow-[0_14px_36px_-12px_rgba(16,185,129,0.55)] dark:border-emerald-400/30',
+    title: 'from-lime-600 to-emerald-600 dark:from-lime-300 dark:to-emerald-400',
+    pointer: 'border-emerald-500/30 dark:border-emerald-400/30',
+  },
+}
+
+/* A glowing badge with a card above it. With a mouse the card opens on hover; on
+   touch screens a tap opens it, and a second tap or a tap elsewhere closes it.
+   The card hangs from the right edge on phones so it can't run off the screen. */
+function Badge({
+  Icon,
+  tone,
+  title,
+  note,
+}: {
+  Icon: (p: { className: string }) => React.JSX.Element
+  tone: keyof typeof badgeTones
+  title: string
+  note: string
+}) {
+  const t = badgeTones[tone]
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onPointer = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open])
+
+  return (
+    <button
+      ref={ref}
+      type="button"
+      aria-label={`${title}: ${note}`}
+      data-open={open}
+      onClick={() => {
+        if (!canHover()) setOpen((o) => !o)
+      }}
+      className="group/badge relative inline-flex cursor-pointer rounded-full"
+    >
+      <Icon
+        className={cn(
+          'size-[22px] overflow-visible transition-transform duration-300 ease-out group-hover/badge:scale-125 group-hover/badge:-rotate-12 group-focus-visible/badge:scale-125 group-focus-visible/badge:-rotate-12 group-data-[open=true]/badge:scale-125 group-data-[open=true]/badge:-rotate-12',
+          t.glow,
+        )}
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none invisible absolute -right-3 bottom-full z-20 mb-3.5 origin-bottom translate-y-2 scale-90 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/badge:visible group-hover/badge:translate-y-0 group-hover/badge:scale-100 group-hover/badge:opacity-100 group-focus-visible/badge:visible group-focus-visible/badge:translate-y-0 group-focus-visible/badge:scale-100 group-focus-visible/badge:opacity-100 group-data-[open=true]/badge:visible group-data-[open=true]/badge:translate-y-0 group-data-[open=true]/badge:scale-100 group-data-[open=true]/badge:opacity-100 sm:right-1/2 sm:translate-x-1/2"
+      >
+        <span className={cn('relative flex items-center gap-2.5 rounded-2xl border bg-white py-2 pr-4 pl-2 whitespace-nowrap dark:bg-neutral-900', t.card)}>
+          <Icon className="size-8" />
+          <span className="flex flex-col text-left font-sans not-italic">
+            <span className={cn('bg-linear-to-r bg-clip-text text-sm leading-tight font-semibold text-transparent', t.title)}>{title}</span>
+            <span className="text-[11px] leading-tight font-normal text-neutral-500 dark:text-neutral-400">{note}</span>
+          </span>
+          {/* pointer */}
+          <span className={cn('absolute right-[18px] -bottom-[5.5px] size-2.5 rotate-45 border-r border-b bg-white sm:right-1/2 sm:translate-x-1/2 dark:bg-neutral-900', t.pointer)} />
+        </span>
+      </span>
+    </button>
+  )
+}
+
+/* Blue "verified" rosette that sits next to the name. */
+export function VerifiedBadge() {
+  return <Badge Icon={VerifiedRosette} tone="blue" title="Verified" note="Yes, it's really me" />
+}
+
+export function VegBadge() {
+  return <Badge Icon={VegRosette} tone="green" title="Pure Vegetarian" note="Plant-powered, always" />
 }
 
 /* Hand-drawn curved arrow under "HIRE ME". */

@@ -19,6 +19,7 @@ import {
   type MockEndpoint,
 } from '@/data/labTools'
 import { Meta } from '@/components/Meta'
+import { LabSelect } from '@/components/LabSelect'
 import { toast } from 'sonner'
 
 export default function Lab() {
@@ -80,6 +81,7 @@ export default function Lab() {
   const [markdownInput, setMarkdownInput] = useState(sampleMarkdown)
 
   /* ---------------- 4. JS PLAYGROUND STATE ---------------- */
+  const [snippetName, setSnippetName] = useState(safePlaygroundSnippets[0].name)
   const [playgroundCode, setPlaygroundCode] = useState(safePlaygroundSnippets[0].code)
   const [playgroundOutput, setPlaygroundOutput] = useState<string>('Click "Run Code" to execute.')
   const [playgroundExecutionTime, setPlaygroundExecutionTime] = useState<number | null>(null)
@@ -234,10 +236,18 @@ export default function Lab() {
                 {/* Preset Endpoint Selector */}
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs text-muted-foreground">Endpoint:</span>
-                  <select
+                  <LabSelect
+                    label="Endpoint"
                     value={selectedEndpoint.id}
-                    onChange={(e) => {
-                      const found = mockEndpoints.find((m) => m.id === e.target.value)
+                    options={mockEndpoints.map((ep) => ({
+                      value: ep.id,
+                      label: ep.path,
+                      hint: ep.description,
+                      method: ep.method,
+                      group: ep.category,
+                    }))}
+                    onChange={(id) => {
+                      const found = mockEndpoints.find((m) => m.id === id)
                       if (found) {
                         setSelectedEndpoint(found)
                         setApiResponse(found.responseBody)
@@ -245,14 +255,7 @@ export default function Lab() {
                         setApiLatency(found.responseLatencyMs)
                       }
                     }}
-                    className="h-9 w-full min-w-0 max-w-full rounded-lg border border-border bg-secondary/60 px-3 font-mono text-xs text-foreground sm:w-auto outline-none focus:border-primary"
-                  >
-                    {mockEndpoints.map((ep) => (
-                      <option key={ep.id} value={ep.id}>
-                        [{ep.method}] {ep.path}
-                      </option>
-                    ))}
-                  </select>
+                  />
                 </div>
               </div>
 
@@ -467,19 +470,19 @@ export default function Lab() {
                 {/* Preset switcher */}
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-xs text-muted-foreground">Snippet:</span>
-                  <select
-                    onChange={(e) => {
-                      const snippet = safePlaygroundSnippets.find((s) => s.name === e.target.value)
-                      if (snippet) setPlaygroundCode(snippet.code)
+                  <LabSelect
+                    label="Snippet"
+                    value={snippetName}
+                    options={safePlaygroundSnippets.map((s) => ({ value: s.name, label: s.name }))}
+                    onChange={(name) => {
+                      const snippet = safePlaygroundSnippets.find((s) => s.name === name)
+                      if (snippet) {
+                        setSnippetName(name)
+                        setPlaygroundCode(snippet.code)
+                      }
                     }}
-                    className="h-9 w-full min-w-0 max-w-full rounded-lg border border-border bg-secondary/60 px-3 font-mono text-xs text-foreground sm:w-auto outline-none"
-                  >
-                    {safePlaygroundSnippets.map((s) => (
-                      <option key={s.name} value={s.name}>
-                        {s.name}
-                      </option>
-                    ))}
-                  </select>
+                    className="pl-3.5 sm:w-[19rem]"
+                  />
                 </div>
               </div>
 

@@ -17,7 +17,7 @@ import {
 import { Meta } from '@/components/Meta'
 import { CodeBanner } from '@/components/CodeBanner'
 import { GithubActivity } from '@/components/GithubActivity'
-import { SocialGlyph, ScribbleArrow, VerifiedBadge } from '@/components/SocialIcons'
+import { SocialGlyph, ScribbleArrow, VegBadge, VerifiedBadge } from '@/components/SocialIcons'
 import { profile, simpleIcon } from '@/data/profile'
 import { experience, projects, site } from '@/data/site'
 import { cn } from '@/lib/utils'
@@ -196,7 +196,10 @@ function Hero() {
       <div className="mt-5 md:mt-20">
         <div className="flex items-center justify-center gap-3 md:justify-start">
           <h1 className="font-serif text-3xl font-bold italic">{profile.displayName}</h1>
-          <VerifiedBadge />
+          <span className="flex items-center gap-2">
+            <VerifiedBadge />
+            <VegBadge />
+          </span>
         </div>
         {/* Two phrases that each stay on one line; on phones they stack neatly. */}
         <p className="my-2 flex flex-wrap items-center justify-center gap-x-2 gap-y-2 text-sm text-neutral-500 md:justify-start md:text-xl">
