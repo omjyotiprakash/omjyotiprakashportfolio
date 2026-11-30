@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 import { canHover } from '@/lib/canHover'
 import { useEffect, useId, useRef, useState, type SVGProps } from 'react'
-import { Mail } from 'lucide-react'
+import { ArrowUpRight, Mail } from 'lucide-react'
 import type { SocialIcon } from '@/data/profile'
 
 type P = SVGProps<SVGSVGElement>
@@ -125,21 +125,24 @@ const badgeTones = {
 
 /* A glowing badge with a card above it. With a mouse the card opens on hover; on
    touch screens a tap opens it, and a second tap or a tap elsewhere closes it.
-   The card hangs from the right edge on phones so it can't run off the screen. */
+   The card hangs from the right edge on phones so it can't run off the screen.
+   With `href`, the card itself is a link to that site. */
 function Badge({
   Icon,
   tone,
   title,
   note,
+  href,
 }: {
   Icon: (p: { className: string }) => React.JSX.Element
   tone: keyof typeof badgeTones
   title: string
   note: string
+  href?: string
 }) {
   const t = badgeTones[tone]
   const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLButtonElement>(null)
+  const ref = useRef<HTMLSpanElement>(null)
 
   useEffect(() => {
     if (!open) return
@@ -157,38 +160,57 @@ function Badge({
     }
   }, [open])
 
+  const card = (
+    <span className={cn('relative flex items-center gap-2.5 rounded-2xl border bg-white py-2 pr-4 pl-2 whitespace-nowrap dark:bg-neutral-900', t.card)}>
+      <Icon className="size-8" />
+      <span className="flex flex-col text-left font-sans not-italic">
+        <span className={cn('bg-linear-to-r bg-clip-text text-sm leading-tight font-semibold text-transparent', t.title)}>{title}</span>
+        <span className="flex items-center gap-1 text-[11px] leading-tight font-normal text-neutral-500 dark:text-neutral-400">
+          {note}
+          {href && <ArrowUpRight className="size-3" />}
+        </span>
+      </span>
+      {/* pointer */}
+      <span className={cn('absolute right-4.5 bottom-[-5.5px] size-2.5 rotate-45 border-r border-b bg-white sm:right-1/2 sm:translate-x-1/2 dark:bg-neutral-900', t.pointer)} />
+    </span>
+  )
+  const cardBox =
+    'invisible absolute -right-3 bottom-full z-20 mb-3.5 origin-bottom translate-y-2 scale-90 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/badge:visible group-hover/badge:translate-y-0 group-hover/badge:scale-100 group-hover/badge:opacity-100 group-focus-within/badge:visible group-focus-within/badge:translate-y-0 group-focus-within/badge:scale-100 group-focus-within/badge:opacity-100 group-data-[open=true]/badge:visible group-data-[open=true]/badge:translate-y-0 group-data-[open=true]/badge:scale-100 group-data-[open=true]/badge:opacity-100 sm:right-1/2 sm:translate-x-1/2'
+
   return (
-    <button
-      ref={ref}
-      type="button"
-      aria-label={`${title}: ${note}`}
-      data-open={open}
-      onClick={() => {
-        if (!canHover()) setOpen((o) => !o)
-      }}
-      className="group/badge relative inline-flex cursor-pointer rounded-full"
-    >
+    <span ref={ref} data-open={open} className="group/badge relative inline-flex">
+      <button
+        type="button"
+        aria-label={`${title}: ${note}`}
+        onClick={() => {
+          if (!canHover()) setOpen((o) => !o)
+        }}
+        className="inline-flex cursor-pointer rounded-full"
+      >
       <Icon
         className={cn(
           'size-5.5 overflow-visible transition-transform duration-300 ease-out group-hover/badge:scale-125 group-hover/badge:-rotate-12 group-focus-visible/badge:scale-125 group-focus-visible/badge:-rotate-12 group-data-[open=true]/badge:scale-125 group-data-[open=true]/badge:-rotate-12',
           t.glow,
         )}
       />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none invisible absolute -right-3 bottom-full z-20 mb-3.5 origin-bottom translate-y-2 scale-90 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover/badge:visible group-hover/badge:translate-y-0 group-hover/badge:scale-100 group-hover/badge:opacity-100 group-focus-visible/badge:visible group-focus-visible/badge:translate-y-0 group-focus-visible/badge:scale-100 group-focus-visible/badge:opacity-100 group-data-[open=true]/badge:visible group-data-[open=true]/badge:translate-y-0 group-data-[open=true]/badge:scale-100 group-data-[open=true]/badge:opacity-100 sm:right-1/2 sm:translate-x-1/2"
-      >
-        <span className={cn('relative flex items-center gap-2.5 rounded-2xl border bg-white py-2 pr-4 pl-2 whitespace-nowrap dark:bg-neutral-900', t.card)}>
-          <Icon className="size-8" />
-          <span className="flex flex-col text-left font-sans not-italic">
-            <span className={cn('bg-linear-to-r bg-clip-text text-sm leading-tight font-semibold text-transparent', t.title)}>{title}</span>
-            <span className="text-[11px] leading-tight font-normal text-neutral-500 dark:text-neutral-400">{note}</span>
-          </span>
-          {/* pointer */}
-          <span className={cn('absolute right-4.5 bottom-[-5.5px] size-2.5 rotate-45 border-r border-b bg-white sm:right-1/2 sm:translate-x-1/2 dark:bg-neutral-900', t.pointer)} />
+      </button>
+      {href ? (
+        /* the strip below the card bridges the gap, so the mouse can reach it */
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Visit ${note}`}
+          className={cn(cardBox, 'cursor-pointer after:absolute after:inset-x-0 after:top-full after:h-4')}
+        >
+          {card}
+        </a>
+      ) : (
+        <span aria-hidden="true" className={cn(cardBox, 'pointer-events-none')}>
+          {card}
         </span>
-      </span>
-    </button>
+      )}
+    </span>
   )
 }
 
@@ -202,7 +224,7 @@ export function VegBadge() {
 }
 
 export function FounderBadge() {
-  return <Badge Icon={QuickNoteRosette} tone="orange" title="Founder of QuickNote" note="quicknote.co.in" />
+  return <Badge Icon={QuickNoteRosette} tone="orange" title="Founder of QuickNote" note="quicknote.co.in" href="https://quicknote.co.in" />
 }
 
 /* Hand-drawn curved arrow under "HIRE ME". */
