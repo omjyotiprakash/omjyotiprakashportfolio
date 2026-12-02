@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark" style="color-scheme: dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,16 +22,17 @@
     <meta property="og:image:alt" content="Om Jyoti Prakash — Full-Stack Developer &amp; Software Engineer" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/images/og.jpg" />
-    <meta name="theme-color" content="#ffffff" />
-    <!-- Apply a stored dark theme before the first paint, so returning visitors who
-         chose dark never see a white flash. Same key as src/lib/theme.ts. -->
+    <meta name="theme-color" content="#0a0a0a" />
+    <!-- Dark is the default (class="dark" on <html>). Apply a stored light choice
+         before the first paint, so visitors who picked light never see a dark
+         flash. Same key as src/lib/theme.ts. -->
     <script>
       try {
         var t = localStorage.getItem('ojp-theme') || localStorage.getItem('theme')
-        if (t === 'dark') {
-          document.documentElement.classList.add('dark')
-          document.documentElement.style.colorScheme = 'dark'
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0a0a0a')
+        if (t === 'light') {
+          document.documentElement.classList.remove('dark')
+          document.documentElement.style.colorScheme = 'light'
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
         }
       } catch (e) {}
     </script>

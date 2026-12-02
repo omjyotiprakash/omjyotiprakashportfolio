@@ -38,14 +38,15 @@ Everything lives in `src/theme.css`. Warm paper (`oklch` L 0.975) and a near-bla
 ink L 0.225, one blue primary at L 0.44 (a link and action colour, 7:1 on paper),
 and the same blue lifted to L 0.795 as `--ink-primary` for the dark band. The dark band (`--ink`) exists for the one section that changes key.
 
-**A visitor may switch the site to dark.** `:root.dark` in `theme.css` is a second
+**The site opens in dark; a visitor may switch it to light.** `:root.dark` in `theme.css` is a second
 walk of the same roles — warm charcoal paper L 0.205, a dimmer blue at L 0.79
 (dark ink on it), hairline borders, shadows that barely register. In dark `--ink`
 becomes the *raised* light surface, so the stack band turns from the darkest
 ground on the page to the lightest, and its labels use the darker `--ink-primary`
-and `--ink-muted` for contrast there. Nothing reads the OS setting: the toggle in
-the header (and in the mobile sheet) writes `dark` on `<html>` and stores the
-choice, so the first paint is always the scheme the visitor last picked.
+and `--ink-muted` for contrast there. Nothing reads the OS setting: `<html>` ships with
+`class="dark"`, and the toggle in the header (and in the mobile sheet) switches
+it and stores the choice, so the first paint is dark unless the visitor last
+picked light.
 
 - Display: **Fraunces** (optical sizing, 500) — a serif that carries an essayist's
   voice, and reads as a person rather than a product.

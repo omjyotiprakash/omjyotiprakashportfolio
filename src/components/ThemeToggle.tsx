@@ -4,8 +4,8 @@ import { cn } from '@/lib/utils'
 import { applyTheme, currentTheme, onThemeChange, storedTheme, toggleTheme, type Theme } from '@/lib/theme'
 
 /* The visitor's choice is theirs: it is stored, and it survives a reload. With
-   nothing stored the site stays on the light scheme it was designed around.
-   index.html applies a stored choice before first paint; this keeps the icon in
+   nothing stored the site opens in dark. index.html starts dark and applies a
+   stored light choice before first paint; this keeps the icon in
    sync when the palette or terminal switches the theme too. */
 export function ThemeToggle({ className }: { className?: string }) {
   const [theme, setThemeState] = useState<Theme>(() => storedTheme() ?? currentTheme())
