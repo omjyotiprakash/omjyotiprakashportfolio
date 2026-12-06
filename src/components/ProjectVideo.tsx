@@ -26,7 +26,7 @@ export function ProjectVideo({ src, title, className }: { src: string; title: st
       playsInline
       preload="none"
       aria-label={`${title} in action`}
-      className={cn('size-full object-cover', className)}
+      className={cn('skeleton size-full object-cover', className)}
     />
   )
 }

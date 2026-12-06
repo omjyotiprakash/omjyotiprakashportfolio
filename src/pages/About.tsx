@@ -116,7 +116,7 @@ export default function About() {
                 src="/images/portrait.webp"
                 alt="Om Jyoti Prakash"
                 loading="lazy"
-                className="size-40 rounded-full object-cover object-[center_35%] shadow-xl ring-4 ring-background"
+                className="skeleton size-40 rounded-full object-cover object-[center_35%] shadow-xl ring-4 ring-background"
               />
               <figcaption className="mt-5">
                 <p className="font-serif text-2xl italic">Om Jyoti Prakash</p>

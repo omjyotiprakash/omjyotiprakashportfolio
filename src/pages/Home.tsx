@@ -477,7 +477,7 @@ function ProjectCover({ p }: { p: Project }) {
         loading="lazy"
         decoding="async"
         onError={() => setI((n) => n + 1)}
-        className="absolute inset-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+        className="skeleton absolute inset-0 size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
       />
     )
   return (
