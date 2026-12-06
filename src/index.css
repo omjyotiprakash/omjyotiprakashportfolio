@@ -58,6 +58,33 @@
     font-style: italic;
   }
 
+  /* Large display type reads looser than it is, so the bigger the heading the
+     tighter it is set. Utility classes (leading-*, tracking-*) still win. */
+  h1 {
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+
+  h2 {
+    letter-spacing: -0.018em;
+  }
+
+  /* Better kerning and ligatures on headings; body copy avoids a lone word on
+     its last line. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-rendering: optimizeLegibility;
+  }
+
+  p,
+  li,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+  }
+
   ::selection {
     background: var(--foreground);
     color: var(--background);
