@@ -36,10 +36,13 @@ export function RevealOnScroll() {
       { rootMargin: '0px 0px -8% 0px', threshold: 0.05 },
     )
 
+    // Per-run bookkeeping: StrictMode and HMR re-run this effect, and state kept on
+    // the elements would leave blocks hidden with nothing observing them.
+    const seen = new WeakSet<Element>()
     const scan = () => {
       for (const el of root.querySelectorAll<HTMLElement>(SELECTOR)) {
-        if (el.dataset.revealInit) continue
-        el.dataset.revealInit = '1'
+        if (seen.has(el)) continue
+        seen.add(el)
         if (
           el.hasAttribute('data-no-reveal') ||
           el.parentElement?.closest('.reveal') || // nested: the outer block carries it
@@ -65,6 +68,11 @@ export function RevealOnScroll() {
       cancelAnimationFrame(frame)
       mo.disconnect()
       io.disconnect()
+      // Undo any hidden-but-unrevealed state so a re-run starts clean.
+      root.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
+        el.classList.remove('reveal', 'is-revealed')
+        el.style.transitionDelay = ''
+      })
     }
   }, [pathname])
 
