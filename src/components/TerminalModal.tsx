@@ -324,7 +324,7 @@ export function TerminalModal({ open, onClose }: TerminalModalProps) {
       aria-modal="true"
       aria-labelledby="terminal-title"
       data-lenis-prevent
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
@@ -332,7 +332,7 @@ export function TerminalModal({ open, onClose }: TerminalModalProps) {
       <div
         className={[
           'flex flex-col overflow-hidden rounded-xl border border-border bg-[#0c1017] text-[#e6edf3] shadow-2xl transition-all duration-200',
-          fullscreen ? 'h-[95vh] w-[95vw]' : 'h-[32rem] w-full max-w-3xl',
+          fullscreen ? 'h-[95dvh] w-[95vw]' : 'h-[min(32rem,calc(100dvh-2rem))] w-full max-w-3xl',
         ].join(' ')}
       >
         {/* Terminal Titlebar */}
@@ -347,7 +347,7 @@ export function TerminalModal({ open, onClose }: TerminalModalProps) {
             <button
               type="button"
               onClick={() => setFullscreen(!fullscreen)}
-              className="rounded p-1 text-[#8b949e] hover:bg-[#21262d] hover:text-[#c9d1d9]"
+              className="rounded p-1 text-[#8b949e] hover:bg-[#21262d] hover:text-[#c9d1d9] max-sm:p-2.5"
               aria-label={fullscreen ? 'Restore window size' : 'Maximize terminal'}
             >
               {fullscreen ? <Minimize2 className="size-3.5" /> : <Maximize2 className="size-3.5" />}
@@ -355,7 +355,7 @@ export function TerminalModal({ open, onClose }: TerminalModalProps) {
             <button
               type="button"
               onClick={onClose}
-              className="rounded p-1 text-[#8b949e] hover:bg-red-950/60 hover:text-red-400"
+              className="rounded p-1 text-[#8b949e] hover:bg-red-950/60 hover:text-red-400 max-sm:p-2.5"
               aria-label="Close terminal"
             >
               <X className="size-4" />
@@ -407,8 +407,12 @@ export function TerminalModal({ open, onClose }: TerminalModalProps) {
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="flex-1 bg-transparent font-mono text-xs text-[#e6edf3] outline-none placeholder:text-[#484f58]"
+            className="flex-1 bg-transparent font-mono text-base text-[#e6edf3] outline-none placeholder:text-[#484f58] sm:text-xs"
             placeholder="Type 'help' for commands..."
+            autoCapitalize="off"
+            autoCorrect="off"
+            autoComplete="off"
+            spellCheck={false}
             autoFocus
             aria-label="Terminal command input"
           />

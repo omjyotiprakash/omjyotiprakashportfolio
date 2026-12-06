@@ -240,7 +240,7 @@ export function CommandPalette({ open, onClose, onOpenTerminal }: CommandPalette
       aria-modal="true"
       aria-labelledby="command-palette-title"
       data-lenis-prevent
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/60 p-4 pt-16 backdrop-blur-sm sm:pt-24"
+      className="fixed inset-0 z-[1000] flex items-start justify-center bg-black/60 p-4 pt-16 backdrop-blur-sm sm:pt-24"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
@@ -260,13 +260,13 @@ export function CommandPalette({ open, onClose, onOpenTerminal }: CommandPalette
             }}
             onKeyDown={handleKeyDown}
             placeholder="Type a command, page name, or project..."
-            className="flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
+            className="flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground sm:text-sm"
             aria-label="Command palette search"
           />
           <button
             type="button"
             onClick={onClose}
-            className="rounded p-1 text-muted-foreground hover:bg-secondary hover:text-foreground"
+            className="rounded p-1 text-muted-foreground hover:bg-secondary hover:text-foreground max-sm:p-2.5"
             aria-label="Close command palette"
           >
             <X className="size-4" />
@@ -274,7 +274,7 @@ export function CommandPalette({ open, onClose, onOpenTerminal }: CommandPalette
         </div>
 
         {/* Results List */}
-        <div className="max-h-80 overflow-y-auto p-2">
+        <div className="max-h-[min(20rem,50dvh)] overflow-y-auto p-2">
           {filteredItems.length === 0 ? (
             <div className="py-8 text-center text-xs text-muted-foreground">
               No matching pages or commands found for "{query}".
