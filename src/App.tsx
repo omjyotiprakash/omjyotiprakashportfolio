@@ -4,6 +4,7 @@ import Home from '@/pages/Home'
 import { Dock } from '@/components/Dock'
 import { SiteFooter } from '@/components/SiteFooter'
 import { SmoothScroll } from '@/components/SmoothScroll'
+import { RevealOnScroll } from '@/components/RevealOnScroll'
 import { Toaster } from '@/components/ui/sonner'
 
 // Code-split pages: the first visit only downloads the home page…
@@ -65,6 +66,7 @@ export default function App() {
       </a>
 
       <SmoothScroll />
+      <RevealOnScroll />
       <Dock />
 
       <div id="main-content" key={pathname} className="route-enter flex-1">
