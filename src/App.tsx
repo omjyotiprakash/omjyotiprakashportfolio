@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { Route, Routes } from 'react-router'
+import { Route, Routes, useLocation } from 'react-router'
 import Home from '@/pages/Home'
 import { Dock } from '@/components/Dock'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -53,6 +53,7 @@ function RouteFallback() {
 
 export default function App() {
   usePrefetchPages()
+  const { pathname } = useLocation()
   return (
     <div className="mx-auto flex min-h-dvh max-w-[110rem] flex-col bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary">
       {/* Skip to Content for Accessibility */}
@@ -66,7 +67,7 @@ export default function App() {
       <SmoothScroll />
       <Dock />
 
-      <div id="main-content" className="flex-1">
+      <div id="main-content" key={pathname} className="route-enter flex-1">
         <Suspense fallback={<RouteFallback />}>
           <Routes>
             <Route index element={<Home />} />
