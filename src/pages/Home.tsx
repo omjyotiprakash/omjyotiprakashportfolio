@@ -29,7 +29,7 @@ import type { Project } from '@/types'
 
 const sectionTitle = 'mt-7 font-serif font-semibold italic text-3xl sm:text-4xl flex items-center gap-2'
 const outlineButton =
-  'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium whitespace-nowrap transition-all hover:bg-muted active:translate-y-px dark:border-input dark:bg-input/30 dark:hover:bg-input/50'
+  'inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-2.5 text-sm font-medium whitespace-nowrap transition-all hover:bg-muted hover:shadow-sm motion-safe:hover:-translate-y-px active:translate-y-px dark:border-input dark:bg-input/30 dark:hover:bg-input/50'
 
 function SectionTitle({ icon, children, className }: { icon?: ReactNode; children: ReactNode; className?: string }) {
   return (
@@ -961,7 +961,7 @@ function LinkGroup({ title, links }: (typeof profile.linkGroups)[number]) {
           <Link
             key={l.to}
             to={l.to}
-            className="group flex items-center justify-between rounded-xl bg-neutral-100 p-3 px-5 ring ring-neutral-300 transition-colors hover:ring-neutral-400 dark:bg-neutral-900 dark:ring-neutral-700 dark:hover:ring-neutral-500"
+            className="group flex items-center justify-between rounded-xl bg-neutral-100 p-3 px-5 ring ring-neutral-300 transition-all duration-200 hover:ring-neutral-400 motion-safe:hover:-translate-y-0.5 hover:shadow-md dark:bg-neutral-900 dark:ring-neutral-700 dark:hover:ring-neutral-500"
           >
             <div>
               <h4 className="font-sans text-base font-semibold tracking-normal">{l.title}</h4>
