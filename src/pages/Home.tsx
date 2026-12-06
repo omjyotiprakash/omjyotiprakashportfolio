@@ -18,6 +18,7 @@ import { Meta } from '@/components/Meta'
 import { CodeBanner } from '@/components/CodeBanner'
 import { DriftScroller } from '@/components/DriftScroller'
 import { ProjectVideo } from '@/components/ProjectVideo'
+import { Magnetic } from '@/components/Magnetic'
 import { LockedCaseStudyButton, isConfidential } from '@/components/LockedCaseStudy'
 import { GithubActivity } from '@/components/GithubActivity'
 import { SocialGlyph, ScribbleArrow, VegBadge, VerifiedBadge, FounderBadge } from '@/components/SocialIcons'
@@ -265,17 +266,19 @@ function ResumeMenu() {
 
   return (
     <div ref={box} className="relative ml-1">
-      <button
-        type="button"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-        className={outlineButton}
-      >
-        <FileText className="size-4" />
-        Résumé
-        <ChevronDown className={cn('size-3.5 transition-transform duration-200', open && 'rotate-180')} />
-      </button>
+      <Magnetic>
+        <button
+          type="button"
+          aria-haspopup="menu"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          className={outlineButton}
+        >
+          <FileText className="size-4" />
+          Résumé
+          <ChevronDown className={cn('size-3.5 transition-transform duration-200', open && 'rotate-180')} />
+        </button>
+      </Magnetic>
       {open && (
         <div
           role="menu"
@@ -599,6 +602,7 @@ function ShowcaseCard({ p, index, total }: { p: Project; index: number; total: n
           </div>
         )}
       </div>
+      <div aria-hidden className="showcase-glow pointer-events-none absolute inset-0" />
       <div aria-hidden className="showcase-dim pointer-events-none absolute inset-0 bg-black" />
     </article>
   )
@@ -625,6 +629,18 @@ export function orderedProjects() {
     ...projectOrder.map((slug) => projects.find((p) => p.slug === slug)).filter((p): p is Project => Boolean(p)),
     ...projects.filter((p) => !projectOrder.includes(p.slug)),
   ]
+}
+
+/* Points each card's spotlight at the mouse. The two variables are set on the
+   glow layer only, so nothing else in the card is restyled. */
+function trackGlow(e: React.PointerEvent<HTMLElement>) {
+  if (e.pointerType !== 'mouse') return
+  const card = (e.target as Element).closest<HTMLElement>('.showcase-card')
+  const glow = card?.querySelector<HTMLElement>('.showcase-glow')
+  if (!card || !glow) return
+  const r = card.getBoundingClientRect()
+  glow.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`)
+  glow.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`)
 }
 
 /* The stacking project cards, used on the home page and on /projects. */
@@ -686,7 +702,7 @@ export function Showcase({ items, className }: { items: Project[]; className?: s
   }, [items.length])
 
   return (
-    <div ref={list} className={cn('flex flex-col gap-8', className)}>
+    <div ref={list} onPointerMove={trackGlow} className={cn('flex flex-col gap-8', className)}>
       {items.map((p, i) => (
         <ShowcaseCard key={p.slug} p={p} index={i} total={items.length} />
       ))}
@@ -709,9 +725,11 @@ function ProjectsSection() {
       </div>
       <Showcase items={shown} className="mt-8" />
       <div className="mt-7 flex justify-center">
-        <Link to="/projects" className={cn(outlineButton, 'my-5')}>
-          Browse every project
-        </Link>
+        <Magnetic className="my-5">
+          <Link to="/projects" className={outlineButton}>
+            Browse every project
+          </Link>
+        </Magnetic>
       </div>
     </section>
   )

@@ -328,6 +328,23 @@
   will-change: transform;
 }
 
+/* Soft light that follows the mouse across a card (see trackGlow in Home.tsx).
+   Hidden until hover, and only on devices with a real pointer. */
+.showcase-glow {
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-water);
+  background: radial-gradient(
+    380px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--accent) 22%, rgb(255 255 255 / 0.1)),
+    transparent 70%
+  );
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .showcase-card:hover .showcase-glow {
+    opacity: 1;
+  }
+}
+
 .showcase-dim {
   opacity: 0;
   will-change: opacity;
